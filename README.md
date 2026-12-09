@@ -52,6 +52,16 @@ Cada jogo vai para a sua subpasta junto com a capa. Jogos que começam com núme
 
 Se alguma pasta passaria do limite, o programa **não grava** e mostra o que precisa ser corrigido antes.
 
+### 4. Deixar os jogos em ordem alfabética
+
+O EverDrive mostra os arquivos na ordem em que foram gravados no cartão, e não em ordem alfabética. Em **Gravar no cartão**, marque **Deixar jogos em ordem alfabética no cartão**. Com isso, ao gravar as capas ou organizar os jogos, o programa também põe em ordem as pastas que estiverem fora de ordem, sem precisar do FatSorter.
+
+- Fica assim: primeiro as pastas, depois os jogos, de A a Z.
+- Os arquivos só mudam de lugar dentro do cartão. Nada é apagado nem copiado, e leva poucos segundos.
+- A tabela de pastas mostra **Fora de ordem alfabética** nas pastas que precisam ser ordenadas. Se não houver capas para gravar, o programa pergunta se quer só pôr em ordem.
+- Funciona em cartões **FAT32** (ou FAT16), que é o formato que o EverDrive usa.
+- Se o cartão for retirado no meio, na próxima vez que você abrir o cartão o programa avisa e devolve os arquivos para o lugar.
+
 ## Limites do EverDrive
 
 Por causa do hardware do Master System e do EverDrive:
@@ -68,7 +78,6 @@ A página **Gravar no cartão** mostra cada pasta do cartão com as capas e iten
 - A capa de `Jogo.sms` é o arquivo `Jogo.cov`, na mesma pasta da ROM. Funciona com ROMs `.sms`, `.sg`, `.sc` e `.gg`.
 - Na tela, a capa tem 112x144 pixels e 16 cores. O programa faz a conversão sozinho.
 - ROMs com nome curto do DOS, como `SONIC.SMS`, não mostram capa. O programa avisa e corrige o nome (`Sonic.sms`) com **Corrigir todos os nomes**.
-- O EverDrive lista os arquivos na ordem em que foram gravados no cartão. **Organizar jogos** cria as pastas e move os jogos em ordem alfabética. Para pôr em ordem uma pasta que você já copiou, use o FatSorter (incluso neste repositório).
 - O programa também grava a capa de um jogo só, apaga capas sem jogo, apaga todas as capas do cartão (com cópia de segurança) e exporta a lista de jogos sem capa.
 - As capas que você escolhe ficam guardadas no PC, em `%LOCALAPPDATA%\EDMS-Cover-Tools`.
 
@@ -88,7 +97,7 @@ Durante o desenvolvimento, diversas limitações de hardware precisaram ser supe
 
 # Tutoriais ilustrados
 
-Os tutoriais abaixo mostram o jeito manual, sem o EDMS Cover Tools.
+Os tutoriais abaixo mostram o jeito manual, sem o EDMS Cover Tools. O FatSorter continua neste repositório, mas não é mais necessário: o programa já deixa os jogos em ordem alfabética.
 
 ### Atualização da firmware e inclusão das capas
 

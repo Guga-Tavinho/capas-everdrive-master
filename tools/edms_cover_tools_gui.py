@@ -319,6 +319,8 @@ class App:
         self.report_var = tk.StringVar(value=self.settings.get("report_dir", str(eng.app_data_dir() / "relatorios")))
         self.variants_var = tk.BooleanVar(value=self.settings.get("variants", True))
         self.backup_var = tk.BooleanVar(value=self.settings.get("backup", True))
+        self.sort_var = tk.BooleanVar(value=self.settings.get("sort_alpha", False))
+        self.card_fs = ""
         self.search_var = tk.StringVar()
         self.search_var.trace_add("write", lambda *_: self._schedule_refresh())
         self._refresh_after: str | None = None
@@ -732,9 +734,10 @@ class App:
         opts.grid_columnconfigure(1, weight=1)
         ttk.Checkbutton(opts, text=self.t("opt_backup"), variable=self.backup_var, style="Card.TCheckbutton", command=lambda: self.settings.set("backup", self.backup_var.get())).grid(row=0, column=0, columnspan=3, sticky="w")
         ttk.Checkbutton(opts, text=self.t("opt_variants"), variable=self.variants_var, style="Card.TCheckbutton", command=self.on_match_options).grid(row=1, column=0, columnspan=3, sticky="w", pady=(self.s(6), 0))
-        tk.Label(opts, text=self.t("report_dir"), bg=Theme.Card, fg=Theme.Text, anchor="w").grid(row=2, column=0, sticky="w", padx=(0, self.s(10)), pady=(self.s(10), 0))
-        ttk.Entry(opts, textvariable=self.report_var).grid(row=2, column=1, sticky="ew", pady=(self.s(10), 0))
-        FlatButton(opts, self.t("open"), lambda: self.open_dir(self.report_root(), create=True)).grid(row=2, column=2, padx=(self.s(8), 0), pady=(self.s(10), 0))
+        ttk.Checkbutton(opts, text=self.t("opt_sort"), variable=self.sort_var, style="Card.TCheckbutton", command=self.on_sort_option).grid(row=2, column=0, columnspan=3, sticky="w", pady=(self.s(6), 0))
+        tk.Label(opts, text=self.t("report_dir"), bg=Theme.Card, fg=Theme.Text, anchor="w").grid(row=3, column=0, sticky="w", padx=(0, self.s(10)), pady=(self.s(10), 0))
+        ttk.Entry(opts, textvariable=self.report_var).grid(row=3, column=1, sticky="ew", pady=(self.s(10), 0))
+        FlatButton(opts, self.t("open"), lambda: self.open_dir(self.report_root(), create=True)).grid(row=3, column=2, padx=(self.s(8), 0), pady=(self.s(10), 0))
 
         folders = self._section(content, self.t("sec_folders", covers=eng.MAX_COVERS_DIR, entries=eng.MAX_ENTRIES_DIR, rec=eng.RECOMMENDED_GAMES), fill_y=True)
         frame = tk.Frame(folders, bg=Theme.Border)
@@ -1043,6 +1046,19 @@ class App:
         eng.rematch(self.lib, self.variants_var.get())
         self.refresh_all()
 
+    def on_sort_option(self) -> None:
+        self.settings.set("sort_alpha", self.sort_var.get())
+        if self.sort_var.get() and self.rom_root() is not None and not self.sort_possible():
+            messagebox.showinfo(APP_NAME, self.t("sort_not_fat", fs=self.card_fs or "?"))
+        self.refresh_folders()
+
+    def sort_possible(self) -> bool:
+        return self.card_fs.upper() in ("FAT", "FAT12", "FAT16", "FAT32")
+
+    def sort_enabled(self) -> bool:
+        """Ordenar o cartao depois de gravar/organizar: caixa marcada e cartao FAT."""
+        return self.sort_var.get() and self.rom_root() is not None and self.sort_possible()
+
     def rescan(self) -> None:
         if self.busy:
             return
@@ -1055,20 +1071,36 @@ class App:
         def work() -> None:
             try:
                 lib = eng.build_library(rom, cover, map_path, crop_path, variants)
-                self.post(self._scan_done, gen, lib, None)
+                fs = eng.filesystem(rom) if rom is not None else ""
+                pending = eng.pending_sort(rom) if fs.upper().startswith("FAT") else []
+                self.post(self._scan_done, gen, lib, None, fs, pending)
             except Exception as exc:  # noqa: BLE001
                 traceback.print_exc()
                 self.post(self._scan_done, gen, None, exc)
 
         threading.Thread(target=work, daemon=True).start()
 
-    def _scan_done(self, gen: int, lib: eng.Library | None, error: Exception | None) -> None:
+    def _scan_done(self, gen: int, lib: eng.Library | None, error: Exception | None, fs: str = "", pending: list | None = None) -> None:
         if gen != self.scan_gen:
             return
         self.hide_banner()
         if error is not None or lib is None:
             self.log(str(error), "error")
             return
+        self.card_fs = fs
+        if pending and lib.root is not None:
+            # Ordenacao anterior nao terminou (cartao tirado no meio): devolve os arquivos.
+            self.log(self.t("sort_pending", n=len(pending)), "warn")
+            if messagebox.askyesno(APP_NAME, self.t("sort_recover_confirm", list="\n".join(str(p) for p in pending[:8]))):
+                errors = eng.recover_sort(lib.root, lambda t: self.log(t))
+                for err in errors:
+                    self.log(err, "error")
+                if errors:
+                    messagebox.showerror(APP_NAME, self.t("sort_recover_failed", n=len(errors)))
+                else:
+                    self.log(self.t("sort_recovered"), "ok")
+                self.rescan()
+                return
         previous = self.selected.rel if self.selected else None
         self.lib = lib
         self.selected = next((g for g in lib.games if g.rel == previous), None)
@@ -1210,6 +1242,9 @@ class App:
             if not notes and f.games > eng.RECOMMENDED_GAMES:
                 notes.append(self.t("st_slow", rec=eng.RECOMMENDED_GAMES))
                 tag = ("warn",)
+            if not f.ordered and self.sort_var.get() and self.sort_possible():
+                notes.append(self.t("st_unsorted"))
+                tag = tag or ("warn",)
             if not notes:
                 notes.append(self.t("st_ok"))
             covers = f"{len(f.covers)}" if covers_after == len(f.covers) else f"{len(f.covers)} → {covers_after}"
@@ -1876,10 +1911,14 @@ class App:
             self.log(str(error), "error")
             messagebox.showerror(APP_NAME, self.t("write_error", error=error))
             return
+        to_sort = eng.folders_to_sort(self.lib) if single is None and self.sort_enabled() else []
         if not changes:
             self._set_busy(False)
             self.log(self.t("write_nothing"), "ok")
-            if single is None:
+            if to_sort:
+                if messagebox.askokcancel(APP_NAME, self.t("write_nothing") + "\n\n" + self.t("sort_only_confirm", n=len(to_sort))):
+                    self._run_sort(lambda text: messagebox.showinfo(APP_NAME, text))
+            elif single is None:
                 messagebox.showinfo(APP_NAME, self.t("write_nothing"))
             return
         add = sum(1 for c in changes if c.action == "add")
@@ -1919,6 +1958,8 @@ class App:
                 msg += "\n\n" + self.t("warn_short", n=short)
             if failures:
                 msg += "\n\n" + self.t("write_failures", n=len(failures))
+            if to_sort:
+                msg += "\n\n" + self.t("sort_line", n=len(to_sort))
             if not messagebox.askokcancel(APP_NAME, msg, icon="warning" if (rem or rep) else "question"):
                 self._set_busy(False)
                 return
@@ -1954,8 +1995,45 @@ class App:
         self.log(msg.replace("\n\n", " "), "ok" if not report["failures"] else "warn")
         if report.get("backup_dir"):
             self.log(self.t("backup_log", path=report["backup_dir"]))
-        if single is None or report["failures"]:
+        if single is None and self.sort_enabled() and eng.folders_to_sort(self.lib):
+            self._run_sort(lambda text: messagebox.showinfo(APP_NAME, msg + "\n\n" + text))
+        elif single is None or report["failures"]:
             messagebox.showinfo(APP_NAME, msg)
+
+    # ----- ordem alfabetica no cartao -------------------------------------------
+
+    def _run_sort(self, then: Callable[[str], None], lib: eng.Library | None = None) -> None:
+        """Ordena as pastas fora de ordem em segundo plano; `then` recebe o texto do resultado."""
+        self._set_busy(True)
+        self.show_banner(self.t("sort_progress", done=0, total=1), 0)
+        lib = lib or self.lib
+
+        def progress(done: int, total: int) -> None:
+            self.post(self.show_banner, self.t("sort_progress", done=done, total=max(1, total)), round(done * 100 / max(1, total)))
+
+        def work() -> None:
+            try:
+                self.post(done, eng.sort_card(lib, progress, lambda t: self.post(self.log, t)), None)
+            except Exception as exc:  # noqa: BLE001
+                traceback.print_exc()
+                self.post(done, None, exc)
+
+        def done(report: dict | None, error: Exception | None) -> None:
+            self._set_busy(False)
+            self.hide_banner()
+            if report is None:
+                text = self.t("sort_failed", error=error)
+            else:
+                text = self.t("sort_done", n=len(report["sorted"]))
+                if report["still"]:
+                    text += " " + self.t("sort_still", n=len(report["still"]))
+                if report["errors"]:
+                    text = self.t("sort_failed", error=report["errors"][0])
+            self.log(text, "ok" if report and not report["still"] and not report["errors"] else "warn")
+            self.rescan()
+            then(text)
+
+        threading.Thread(target=work, daemon=True).start()
 
     def action_delete_all(self) -> None:
         """Apaga todos os .cov do cartao: o EverDrive fica sem nenhuma capa."""
@@ -2034,6 +2112,13 @@ class App:
                 msg += "\n\n" + self.t("organize_failed", n=len(report["failures"]))
             self.log(msg.replace("\n\n", " "), "ok" if not report["failures"] else "warn")
             self.log(self.t("organize_report", path=report["run_dir"]))
+            if self.sort_enabled():
+                # As pastas novas ja nascem em ordem; a pasta de cima pode ter ficado fora de ordem.
+                games, folders = eng.scan_card(self.lib.root)
+                fresh = eng.Library(root=self.lib.root, games=games, folders=folders)
+                if eng.folders_to_sort(fresh):
+                    self._run_sort(lambda text: messagebox.showinfo(APP_NAME, msg + "\n\n" + text), fresh)
+                    return
             self.rescan()
             messagebox.showinfo(APP_NAME, msg)
 

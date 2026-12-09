@@ -131,6 +131,7 @@ class Folder:
     games: int = 0
     entries: int = 0  # itens que a firmware conta (pastas, jogos, capas, outros)
     covers: dict[str, Path] = field(default_factory=dict)  # nome em minusculas -> arquivo .cov
+    ordered: bool = True  # itens em ordem alfabetica no cartao (como o EverDrive vai listar)
 
     @property
     def label(self) -> str:
@@ -231,7 +232,7 @@ def scan_card(root: Path | None, stop: Callable[[], bool] | None = None) -> tupl
             except OSError:
                 continue
             if is_dir:
-                if e.name.lower() not in SKIP_DIRS:
+                if e.name.lower() not in SKIP_DIRS and not e.name.lower().endswith(".edms-sort"):
                     subdirs.append((Path(e.path), f"{rel}/{e.name}" if rel else e.name))
                 continue
             ext = os.path.splitext(e.name)[1].lower()
@@ -244,6 +245,7 @@ def scan_card(root: Path | None, stop: Callable[[], bool] | None = None) -> tupl
             games.append(Game(rom=rom, rel=f"{rel}/{rom.name}" if rel else rom.name, stem=rom.stem, folder=folder, cov_name=cov,
                               sd_cov=folder.covers.get(cov.lower()), short_name=is_short_name(rom.name)))
         folder.games = len(roms)
+        folder.ordered = in_order(path)
         for sub, sub_rel in subdirs:
             walk(sub, sub_rel)
 
@@ -257,7 +259,7 @@ def folder_entries(folder: Path) -> list[tuple[str, bool]]:
     out = []
     try:
         for e in os.scandir(folder):
-            if _hidden(e) or e.name.lower().endswith(".cov"):
+            if _hidden(e) or e.name.lower().endswith((".cov", ".edms-sort")) or e.name.lower() in SKIP_DIRS:
                 continue
             try:
                 out.append((e.name, e.is_dir(follow_symlinks=False)))
@@ -775,8 +777,229 @@ def apply_organize(lib: Library, folder: Folder, moves: list[Move], report_root:
     return report
 
 
+# ---------------------------------------------------------------------------
+# Ordem alfabetica no cartao (o que o FatSorter faz)
+#
+# O EverDrive lista os itens na ordem em que estao gravados na pasta (FAT).
+# Sem mexer direto no disco, so movendo (renomeando) dentro do mesmo cartao:
+#   - subpasta: cria uma pasta nova ao lado ("Nome.edms-sort"), move os itens
+#     para ela ja em ordem, apaga a pasta antiga (vazia) e da o nome antigo a
+#     nova. Pasta nova nao tem buracos de arquivos apagados, entao o Windows grava
+#     cada item logo depois do anterior. A pasta de cima muda de ordem: por isso
+#     as pastas sao ordenadas da mais funda para a raiz.
+#   - raiz (nao pode ser trocada): tira tudo para uma pasta temporaria e devolve em
+#     ordem. Funciona quando a raiz ainda tem espaco livre no fim, o normal; depois
+#     a ordem e conferida.
+
+SORT_SUFFIX = ".edms-sort"
+SORT_ORIGIN = "origin.txt"
+SORT_ITEMS = "items"
+
+
+def filesystem(path: Path) -> str:
+    """Sistema de arquivos do volume ("FAT32", "exFAT", "NTFS"...), ou "" se nao souber."""
+    try:
+        import ctypes
+        name = ctypes.create_unicode_buffer(64)
+        anchor = Path(path).anchor or str(path)
+        if not ctypes.windll.kernel32.GetVolumeInformationW(ctypes.c_wchar_p(anchor), None, 0, None, None, None, name, 64):
+            return ""
+        return name.value
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def can_sort(path: Path | None) -> bool:
+    return path is not None and filesystem(path).upper() in ("FAT", "FAT12", "FAT16", "FAT32")
+
+
+def sort_key(name: str, is_dir: bool, hidden: bool = False) -> tuple:
+    """Pastas primeiro, depois arquivos pelo nome sem extensao ("Jogo" antes de "Jogo 2"),
+    com a capa logo depois da ROM; ocultos no fim."""
+    if is_dir:
+        return (2 if hidden else 0, name.casefold(), 0, name)
+    stem, ext = os.path.splitext(name)
+    return (2 if hidden else 1, stem.casefold(), 1 if ext.lower() == ".cov" else 0, name.casefold())
+
+
+def in_order(folder: Path) -> bool:
+    items = folder_entries(folder)
+    return items == sorted(items, key=lambda it: sort_key(it[0], it[1]))
+
+
+def _sort_candidates(lib: Library) -> list[Path]:
+    """Pastas que o EverDrive mostra com jogos (as que tem ROMs e as de cima), da mais funda para a raiz."""
+    if lib.root is None:
+        return []
+    wanted: set[str] = set()
+    for f in lib.folders.values():
+        if f.games:
+            parts = f.rel.split("/") if f.rel else []
+            for i in range(len(parts) + 1):
+                wanted.add("/".join(parts[:i]))
+    out = [lib.folders[rel].path for rel in wanted if rel in lib.folders]
+    out.sort(key=lambda p: (-len(p.parts), str(p).casefold()))
+    return out
+
+
+def folders_to_sort(lib: Library) -> list[Path]:
+    return [p for p in _sort_candidates(lib) if not in_order(p)]
+
+
+def _entries(folder: Path) -> list[tuple[str, bool, bool]]:
+    out = []
+    for e in os.scandir(folder):
+        if e.name.lower() in SKIP_DIRS:
+            continue
+        out.append((e.name, e.is_dir(follow_symlinks=False), _hidden(e)))
+    return sorted(out, key=lambda it: sort_key(*it))
+
+
+def _move_all(src: Path, dest: Path, log: Log) -> list[str]:
+    """Move os itens de `src` para `dest`, em ordem. Nao sobrescreve nada."""
+    errors = []
+    for name, _d, _h in _entries(src):
+        try:
+            os.rename(src / name, dest / name)
+        except OSError as exc:
+            errors.append(f"{src / name}: {exc}")
+            log(f"ERRO {src / name}: {exc}")
+    return errors
+
+
+def _root_tmp(vol: Path) -> tuple[Path, Path]:
+    return vol / ("EDMS-SORT" + SORT_SUFFIX), vol / ("EDMS-SORT1" + SORT_SUFFIX)
+
+
+def pending_sort(root: Path | None) -> list[Path]:
+    """Pastas de uma ordenacao que nao terminou (cartao tirado no meio)."""
+    if root is None or not root.is_dir():
+        return []
+    found = [p for p in _root_tmp(Path(root.anchor)) if p.is_dir()]
+    for dirpath, dirnames, _files in os.walk(root):
+        for d in list(dirnames):
+            if d.lower().endswith(SORT_SUFFIX):
+                p = Path(dirpath) / d
+                if p not in found:
+                    found.append(p)
+                dirnames.remove(d)
+            elif d.lower() in SKIP_DIRS:
+                dirnames.remove(d)
+    return found
+
+
+def recover_sort(root: Path, log: Log | None = None) -> list[str]:
+    """Termina uma ordenacao interrompida: tudo volta para a pasta de origem."""
+    log = log or (lambda _t: None)
+    vol = Path(root.anchor)
+    errors: list[str] = []
+    tmp, tmp1 = _root_tmp(vol)
+    for p in pending_sort(root):
+        if p == tmp1:  # parou antes de virar EDMS-SORT.edms-sort\items: tudo era da raiz
+            errs = _move_all(p, vol, log)
+        elif p == tmp:
+            items = p / SORT_ITEMS
+            errs = _move_all(items, vol, log) if items.is_dir() else []
+            if not errs:
+                (p / SORT_ORIGIN).unlink(missing_ok=True)
+                if items.is_dir():
+                    items.rmdir()
+        else:
+            target = p.with_name(p.name[: -len(SORT_SUFFIX)])
+            if target.exists():
+                errs = _move_all(p, target, log)
+            else:  # parou entre apagar a pasta antiga e renomear a nova
+                os.rename(p, target)
+                errs = []
+                p = None  # type: ignore[assignment]
+        errors += errs
+        if not errs and p is not None:
+            try:
+                p.rmdir()
+            except OSError as exc:
+                errors.append(f"{p}: {exc}")
+    return errors
+
+
+def sort_folder(folder: Path, log: Log | None = None) -> bool:
+    """Deixa os itens desta pasta em ordem alfabetica no cartao. True se ficou em ordem."""
+    log = log or (lambda _t: None)
+    vol = Path(folder.anchor)
+    if folder.resolve() == vol.resolve():
+        _sort_root(vol, log)
+    else:
+        new = folder.with_name(folder.name + SORT_SUFFIX)
+        new.mkdir()
+        try:
+            for name, _d, _h in _entries(folder):
+                os.rename(folder / name, new / name)
+        except OSError:
+            _move_all(new, folder, log)
+            new.rmdir()
+            raise
+        if any(os.scandir(folder)):  # sobrou algo que nao pode ser movido: volta tudo
+            _move_all(new, folder, log)
+            new.rmdir()
+            return in_order(folder)
+        folder.rmdir()
+        os.rename(new, folder)
+    return in_order(folder)
+
+
+def _sort_root(vol: Path, log: Log) -> None:
+    # A pasta temporaria e criada depois de tirar tudo, no primeiro espaco livre,
+    # e os itens voltam depois dela.
+    tmp, tmp1 = _root_tmp(vol)
+    tmp1.mkdir()
+    try:
+        for name, _d, _h in _entries(vol):
+            if vol / name != tmp1:
+                os.rename(vol / name, tmp1 / name)
+        tmp.mkdir()
+        (tmp / SORT_ORIGIN).write_text("", encoding="utf-8")
+        os.rename(tmp1, tmp / SORT_ITEMS)
+    except OSError:
+        errors = recover_sort(vol, log)
+        if errors:
+            raise RuntimeError("; ".join(errors))
+        raise
+    errors = _move_all(tmp / SORT_ITEMS, vol, log)
+    if errors:
+        raise RuntimeError("; ".join(errors))
+    (tmp / SORT_ORIGIN).unlink()
+    (tmp / SORT_ITEMS).rmdir()
+    tmp.rmdir()
+
+
+def sort_card(lib: Library, progress: Progress | None = None, log: Log | None = None) -> dict:
+    """Ordena as pastas fora de ordem. Devolve {"sorted": [...], "still": [...], "errors": [...]}."""
+    progress = progress or (lambda *_a: None)
+    log = log or (lambda _t: None)
+    report: dict[str, list] = {"sorted": [], "still": [], "errors": []}
+    if lib.root is None:
+        return report
+    if pending_sort(lib.root):
+        report["errors"] += recover_sort(lib.root, log)
+        if report["errors"]:
+            return report
+    todo = _sort_candidates(lib)
+    progress(0, len(todo))
+    for i, path in enumerate(todo, start=1):
+        if not in_order(path):  # conferido agora: ordenar uma subpasta muda a ordem da pasta de cima
+            try:
+                ok = sort_folder(path, log)
+                (report["sorted"] if ok else report["still"]).append(path)
+                log(f"{'↕' if ok else '!'} {path}")
+            except Exception as exc:  # noqa: BLE001
+                report["errors"].append(f"{path}: {exc}")
+                log(f"ERRO {path}: {exc}")
+                break  # o cartao pode ter saido: para aqui
+        progress(i, len(todo))
+    return report
+
+
 __all__ = ["CROP_FILE_NAME", "MAP_FILE_NAME", "MAX_COVERS_DIR", "MAX_ENTRIES_DIR", "RECOMMENDED_GAMES", "ROM_EXTS",
            "Change", "ConvertCache", "Folder", "FolderWarning", "Game", "Library", "Move", "ORGANIZE_MODES", "apply_organize", "organize_group", "plan_organize", "all_sd_covers", "app_data_dir",
-           "apply_write", "build_library", "clear_manual", "cover_name_for", "crop_for", "fix_short_name", "fixed_rom_name", "delete_covers", "folder_entries",
+           "apply_write", "build_library", "can_sort", "filesystem", "folders_to_sort", "in_order", "pending_sort", "recover_sort", "sort_card", "sort_folder", "clear_manual", "cover_name_for", "crop_for", "fix_short_name", "fixed_rom_name", "delete_covers", "folder_entries",
            "is_short_name", "looks_like_everdrive", "prepare_write", "read_crops", "read_sd_cover", "rematch", "save_crop",
            "scan_card", "scan_images", "set_manual", "suggest_covers"]
