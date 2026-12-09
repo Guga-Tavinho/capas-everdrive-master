@@ -1,8 +1,10 @@
-"""Firmware de capas do EverDrive Master System: acha a versao publicada no
-repositorio do projeto (Firmware/MSOS.mso), baixa e copia para a raiz do cartao.
+"""Firmware de capas do EverDrive Master System: acha a versao publicada nas
+releases do repositorio do projeto (arquivo MSOS.mso anexado a uma release),
+baixa e copia para a raiz do cartao.
 
-A atualizacao de verdade e feita no proprio EverDrive: abra o MSOS.mso no
-menu do cartucho e escolha atualizar o sistema.
+Vale a release publicada mais recente que tenha o MSOS.mso (rascunhos e
+pre-releases nao contam). A atualizacao de verdade e feita no proprio EverDrive:
+abra o MSOS.mso no menu do cartucho e escolha atualizar o sistema.
 """
 
 from __future__ import annotations
@@ -11,7 +13,6 @@ import hashlib
 import json
 import os
 import urllib.error
-import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -20,12 +21,11 @@ from typing import Callable
 from edms_online import USER_AGENT, OnlineError
 
 REPO = "Guga-Tavinho/capas-everdrive-master"
-BRANCH = "main"
-REPO_PATH = "Firmware/MSOS.mso"
 FILE_NAME = "MSOS.mso"
 PAGE_URL = f"https://github.com/{REPO}"
 RELEASES_URL = f"https://github.com/{REPO}/releases"
-RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{REPO_PATH}"
+API_URL = f"https://api.github.com/repos/{REPO}/releases?per_page=50"
+CACHE_FILE = "firmware-release.json"
 TIMEOUT = 25
 MAX_SIZE = 4 * 1024 * 1024
 
@@ -34,18 +34,21 @@ MAX_SIZE = 4 * 1024 * 1024
 class Firmware:
     file: str
     size: int
-    blob: str  # sha1 do git (identifica a versao)
+    sha256: str  # do GitHub ("digest" do arquivo); "" se a release nao informar
     url: str
-    date: str  # ISO 8601 do ultimo commit do arquivo
-    message: str = ""
+    date: str  # ISO 8601 de quando o arquivo foi enviado
+    release: str = ""  # titulo da release, ex.: "Firmware V 1.0"
+    tag: str = ""
+    page: str = ""  # pagina da release
+    asset_id: int = 0
 
     @property
     def day(self) -> str:
         return self.date[:10]
 
 
-def git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
 def _get(url: str) -> bytes:
@@ -54,34 +57,46 @@ def _get(url: str) -> bytes:
         return resp.read()
 
 
+def pick_release(releases: list[dict]) -> Firmware | None:
+    """A release publicada mais recente que tem o MSOS.mso anexado."""
+    published = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
+    published.sort(key=lambda r: r.get("published_at") or r.get("created_at") or "", reverse=True)
+    for r in published:
+        for a in r.get("assets") or []:
+            if (a.get("name") or "").lower() == FILE_NAME.lower() and a.get("state", "uploaded") == "uploaded":
+                digest = a.get("digest") or ""
+                return Firmware(
+                    file=a.get("name") or FILE_NAME,
+                    size=int(a.get("size") or 0),
+                    sha256=digest.split(":", 1)[1].lower() if digest.startswith("sha256:") else "",
+                    url=a.get("browser_download_url") or "",
+                    date=a.get("updated_at") or r.get("published_at") or "",
+                    release=r.get("name") or r.get("tag_name") or "",
+                    tag=r.get("tag_name") or "",
+                    page=r.get("html_url") or RELEASES_URL,
+                    asset_id=int(a.get("id") or 0),
+                )
+    return None
+
+
 def _from_github() -> Firmware:
-    api = f"https://api.github.com/repos/{REPO}"
     try:
-        info = json.loads(_get(f"{api}/contents/{urllib.parse.quote(REPO_PATH)}?ref={BRANCH}"))
-        commits = json.loads(_get(f"{api}/commits?path={urllib.parse.quote(REPO_PATH)}&sha={BRANCH}&per_page=1"))
+        releases = json.loads(_get(API_URL))
     except urllib.error.HTTPError as exc:
         if exc.code in (403, 429):
             raise OnlineError("online_rate") from exc
-        if exc.code == 404:
-            raise OnlineError("fw_none", PAGE_URL) from exc
         raise OnlineError("online_net", str(exc)) from exc
     except (urllib.error.URLError, OSError, ValueError) as exc:
         raise OnlineError("online_net", str(exc)) from exc
-    commit = commits[0] if commits else {}
-    c = commit.get("commit", {})
-    return Firmware(
-        file=info.get("name") or FILE_NAME,
-        size=int(info.get("size") or 0),
-        blob=info.get("sha", ""),
-        url=info.get("download_url") or RAW_URL,
-        date=(c.get("committer") or c.get("author") or {}).get("date", ""),
-        message=(c.get("message") or "").splitlines()[0] if c.get("message") else "",
-    )
+    fw = pick_release(releases if isinstance(releases, list) else [])
+    if fw is None or not fw.url:
+        raise OnlineError("fw_none", RELEASES_URL)
+    return fw
 
 
 def fetch_firmware(cache_dir: Path) -> tuple[Firmware, str]:
     """Versao publicada. Retorna (firmware, origem: "github" ou "cache")."""
-    cache_file = cache_dir / "firmware.json"
+    cache_file = cache_dir / CACHE_FILE
     try:
         fw = _from_github()
     except OnlineError as exc:
@@ -97,19 +112,31 @@ def fetch_firmware(cache_dir: Path) -> tuple[Firmware, str]:
     return fw, "github"
 
 
+def _matches(fw: Firmware, data: bytes) -> bool:
+    if not data or len(data) > MAX_SIZE:
+        return False
+    if fw.sha256:
+        return sha256(data) == fw.sha256
+    return not fw.size or len(data) == fw.size
+
+
 def _cache_target(fw: Firmware, cache_dir: Path) -> Path:
-    return cache_dir / "firmware" / (fw.blob[:12] or "latest") / FILE_NAME
+    key = fw.sha256[:12] or f"asset-{fw.asset_id}" or "latest"
+    return cache_dir / "firmware" / key / FILE_NAME
 
 
 def cached_path(fw: Firmware, cache_dir: Path) -> Path | None:
     target = _cache_target(fw, cache_dir)
-    if target.is_file() and (not fw.blob or git_blob_sha(target.read_bytes()) == fw.blob):
-        return target
+    try:
+        if target.is_file() and _matches(fw, target.read_bytes()):
+            return target
+    except OSError:
+        pass
     return None
 
 
 def download(fw: Firmware, cache_dir: Path, progress: Callable[[int, int], None] | None = None) -> Path:
-    """Baixa o MSOS.mso para o cache local e confere se e a versao publicada."""
+    """Baixa o MSOS.mso da release para o cache local e confere se e o arquivo publicado."""
     cached = cached_path(fw, cache_dir)
     if cached is not None:
         return cached
@@ -142,8 +169,7 @@ def download(fw: Firmware, cache_dir: Path, progress: Callable[[int, int], None]
     except OnlineError:
         part.unlink(missing_ok=True)
         raise
-    data = part.read_bytes()
-    if not data or (fw.blob and git_blob_sha(data) != fw.blob):
+    if not _matches(fw, part.read_bytes()):
         part.unlink(missing_ok=True)
         raise OnlineError("fw_bad", fw.file)
     part.replace(target)
@@ -166,9 +192,10 @@ def card_status(fw: Firmware, sd_root: Path) -> str:
     if dest is None:
         return "missing"
     try:
-        return "same" if git_blob_sha(dest.read_bytes()) == fw.blob else "different"
+        data = dest.read_bytes()
     except OSError:
         return "different"
+    return "same" if _matches(fw, data) else "different"  # sem hash publicado, compara o tamanho
 
 
 def install(local: Path, sd_root: Path) -> dict:
@@ -194,4 +221,4 @@ def install(local: Path, sd_root: Path) -> dict:
     return {"path": dest, "sha256": hashlib.sha256(data).hexdigest(), "status": "replaced" if replaced else "new"}
 
 
-__all__ = ["FILE_NAME", "Firmware", "PAGE_URL", "RELEASES_URL", "card_status", "cached_path", "download", "fetch_firmware", "install"]
+__all__ = ["FILE_NAME", "Firmware", "PAGE_URL", "RELEASES_URL", "card_status", "cached_path", "download", "fetch_firmware", "install", "pick_release"]

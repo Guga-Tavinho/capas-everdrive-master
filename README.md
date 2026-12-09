@@ -12,7 +12,7 @@ Junto vem o **EDMS Cover Tools**, um programa para Windows que instala a firmwar
 ## Download
 
 - **EDMS Cover Tools:** baixe o `EDMS-Cover-Tools.exe` nas [releases](https://github.com/Guga-Tavinho/capas-everdrive-master/releases/latest). Não precisa instalar, é só abrir. O programa está em português, inglês e espanhol.
-- **Firmware:** o próprio EDMS Cover Tools baixa e instala. Se preferir fazer à mão, o arquivo é o [`Firmware/MSOS.mso`](Firmware/MSOS.mso).
+- **Firmware:** o próprio EDMS Cover Tools baixa e instala a versão mais recente. Se preferir fazer à mão, baixe o `MSOS.mso` da release de firmware mais recente, nas [releases](https://github.com/Guga-Tavinho/capas-everdrive-master/releases).
 
 Como o `.exe` não é assinado, o Windows pode mostrar o aviso do SmartScreen. Clique em **Mais informações → Executar assim mesmo**.
 
@@ -21,7 +21,7 @@ Como o `.exe` não é assinado, o Windows pode mostrar o aviso do SmartScreen. C
 ### 1. Instalar a firmware
 
 1. Coloque o cartão SD do EverDrive no PC e abra o **EDMS Cover Tools**. No topo da janela, escolha o cartão.
-2. Em **Instalar firmware**, clique em **Instalar no cartão**. O `MSOS.mso` é copiado para a raiz do SD.
+2. Em **Instalar firmware**, clique em **Instalar no cartão**. O programa baixa o `MSOS.mso` da release mais recente e copia para a raiz do SD.
 3. Coloque o SD no EverDrive, ligue o Master System, abra o arquivo `MSOS.mso` no menu e escolha atualizar o sistema.
 
 Só é preciso fazer isso uma vez. Para adicionar ou trocar capas depois, não é preciso atualizar a firmware de novo.

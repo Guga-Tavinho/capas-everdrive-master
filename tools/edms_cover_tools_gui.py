@@ -803,7 +803,7 @@ class App:
         self.b_fw_install.pack(side="left")
         FlatButton(actions, self.t("open_card"), lambda: self.open_dir(self.rom_root()), pady=self.s(9)).pack(side="left", padx=(self.s(8), 0))
         FlatButton(actions, self.t("fw_check"), lambda: self.fw_load(force=True), pady=self.s(9)).pack(side="left", padx=(self.s(8), 0))
-        FlatButton(actions, self.t("fw_open_page"), lambda: self.open_url(fwm.PAGE_URL), pady=self.s(9)).pack(side="left", padx=(self.s(8), 0))
+        FlatButton(actions, self.t("fw_open_page"), lambda: self.open_url(self.fw.page if self.fw and self.fw.page else fwm.RELEASES_URL), pady=self.s(9)).pack(side="left", padx=(self.s(8), 0))
 
         steps = self._section(content, self.t("fw_sec_after"))
         self._wrap_label(steps, self.t("fw_steps")).pack(fill="x")
@@ -850,7 +850,7 @@ class App:
         elif f is None:
             info, color = (self.fw_error, Theme.Error) if self.fw_error else ("", Theme.Muted)
         else:
-            info = self.t("fw_info", file=f.file, kb=max(1, (f.size + 1023) // 1024), date=self._fw_date(f))
+            info = self.t("fw_info", release=f.release or f.tag, file=f.file, kb=max(1, (f.size + 1023) // 1024), date=self._fw_date(f))
             if self.fw_source == "cache":
                 info += "\n" + self.t("fw_from_cache")
             color = Theme.Text
