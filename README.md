@@ -54,7 +54,7 @@ Se alguma pasta passaria do limite, o programa **não grava** e mostra o que pre
 
 ### 4. Deixar os jogos em ordem alfabética
 
-O EverDrive mostra os arquivos na ordem em que foram gravados no cartão, e não em ordem alfabética. Em **Gravar no cartão**, marque **Deixar jogos em ordem alfabética no cartão**. Com isso, ao gravar as capas ou organizar os jogos, o programa também põe em ordem as pastas que estiverem fora de ordem, sem precisar do FatSorter.
+O EverDrive mostra os arquivos na ordem em que foram gravados no cartão, e não em ordem alfabética. Por isso, em **Gravar no cartão**, a opção **Deixar jogos em ordem alfabética no cartão** já vem marcada. Ao gravar as capas ou organizar os jogos, o programa também põe em ordem as pastas que estiverem fora de ordem, sem precisar do FatSorter. Se não quiser, é só desmarcar.
 
 - Fica assim: primeiro as pastas, depois os jogos, de A a Z.
 - Os arquivos só mudam de lugar dentro do cartão. Nada é apagado nem copiado, e leva poucos segundos.

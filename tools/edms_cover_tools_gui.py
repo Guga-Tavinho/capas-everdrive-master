@@ -319,7 +319,7 @@ class App:
         self.report_var = tk.StringVar(value=self.settings.get("report_dir", str(eng.app_data_dir() / "relatorios")))
         self.variants_var = tk.BooleanVar(value=self.settings.get("variants", True))
         self.backup_var = tk.BooleanVar(value=self.settings.get("backup", True))
-        self.sort_var = tk.BooleanVar(value=self.settings.get("sort_alpha", False))
+        self.sort_var = tk.BooleanVar(value=self.settings.get("sort_alpha", True))
         self.card_fs = ""
         self.search_var = tk.StringVar()
         self.search_var.trace_add("write", lambda *_: self._schedule_refresh())
