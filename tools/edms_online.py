@@ -1,9 +1,8 @@
 """Capas online e locais: lista as capas disponiveis, acha a capa de cada jogo
 pelo nome e baixa.
 
-Fontes online, nesta ordem:
-  1. a pasta covers-pack do repositorio do projeto (se existir), com .cov ou imagens;
-  2. as capas (box art) do libretro-thumbnails para Master System e SG-1000.
+Fonte online: so a pasta "covers" do repositorio do projeto
+(Guga-Tavinho/capas-everdrive-master), com as subpastas dela; aceita imagens e .cov.
 
 A lista vem da API do GitHub; se o GitHub recusar (limite de 60 consultas por
 hora sem login), usa o espelho do jsDelivr; sem internet, usa a ultima lista
@@ -52,12 +51,12 @@ class Source:
         return f"https://raw.githubusercontent.com/{self.repo}/{self.branch}/{urllib.parse.quote(self.folder)}/"
 
 
+# As capas online vem so da pasta "covers" do repositorio do projeto (com subpastas,
+# como "Master System" e "SG-1000").
 SOURCES = [
-    Source("project", PROJECT_REPO, "main", "covers-pack"),
-    Source("libretro", "libretro-thumbnails/Sega_-_Master_System_-_Mark_III", "master", "Named_Boxarts"),
-    Source("libretro", "libretro-thumbnails/Sega_-_SG-1000", "master", "Named_Boxarts"),
+    Source("project", PROJECT_REPO, "main", "covers"),
 ]
-PAGE_URL = SOURCES[1].page
+PAGE_URL = SOURCES[0].page
 
 
 class OnlineError(Exception):
@@ -108,9 +107,10 @@ def tags(name: str) -> set[str]:
 class OnlineCover:
     name: str  # "Ace of Aces (Europe, Brazil) (En).png"
     size: int
-    source: str = "libretro"
+    source: str = "project"
     base: str = ""  # endereco da pasta (raw)
     page: str = ""
+    folder: str = ""  # subpasta dentro da pasta de capas ("Master System")
 
     @property
     def title(self) -> str:
@@ -186,6 +186,15 @@ def _get(url: str, accept: str | None = None) -> bytes:
         return resp.read()
 
 
+def _cover(src: Source, rel: str, size: int) -> OnlineCover:
+    """Capa no caminho `rel`, relativo a pasta de capas ("Master System/Zillion (USA).png")."""
+    sub, _, name = rel.rpartition("/")
+    if not sub:
+        return OnlineCover(name, size, src.code, src.raw, src.page)
+    quoted = urllib.parse.quote(sub)
+    return OnlineCover(name, size, src.code, src.raw + quoted + "/", src.page + "/" + quoted, sub)
+
+
 def _from_github(src: Source) -> list[OnlineCover]:
     api = f"https://api.github.com/repos/{src.repo}"
     accept = "application/vnd.github+json"
@@ -194,7 +203,7 @@ def _from_github(src: Source) -> list[OnlineCover]:
         sha = next((e["sha"] for e in root.get("tree", []) if e.get("type") == "tree" and e.get("path") == src.folder), None)
         if sha is None:
             return []
-        tree = json.loads(_get(f"{api}/git/trees/{sha}", accept))
+        tree = json.loads(_get(f"{api}/git/trees/{sha}?recursive=1", accept))
     except urllib.error.HTTPError as exc:
         if exc.code in (403, 429):
             raise OnlineError("online_rate") from exc
@@ -203,8 +212,7 @@ def _from_github(src: Source) -> list[OnlineCover]:
         raise OnlineError("online_net", str(exc)) from exc
     except (urllib.error.URLError, OSError, ValueError) as exc:
         raise OnlineError("online_net", str(exc)) from exc
-    return [OnlineCover(e["path"], int(e.get("size") or 0), src.code, src.raw, src.page)
-            for e in tree.get("tree", []) if e.get("type") == "blob" and "/" not in e["path"]]
+    return [_cover(src, e["path"], int(e.get("size") or 0)) for e in tree.get("tree", []) if e.get("type") == "blob"]
 
 
 def _from_jsdelivr(src: Source) -> list[OnlineCover]:
@@ -217,13 +225,13 @@ def _from_jsdelivr(src: Source) -> list[OnlineCover]:
     except (urllib.error.URLError, OSError, ValueError) as exc:
         raise OnlineError("online_net", f"jsDelivr: {exc}") from exc
     prefix = f"/{src.folder}/"
-    return [OnlineCover(e["name"][len(prefix):], int(e.get("size") or 0), src.code, src.raw, src.page)
-            for e in data.get("files", []) if e.get("name", "").startswith(prefix) and "/" not in e["name"][len(prefix):]]
+    return [_cover(src, e["name"][len(prefix):], int(e.get("size") or 0))
+            for e in data.get("files", []) if e.get("name", "").startswith(prefix)]
 
 
 def fetch_catalog(cache_dir: Path) -> tuple[list[OnlineCover], str]:
     """Todas as capas online. Retorna (capas, origem: "github", "jsdelivr" ou "cache")."""
-    cache_file = cache_dir / "online-covers.json"
+    cache_file = cache_dir / "online-covers-v2.json"  # v1 era a lista antiga (libretro)
     covers: list[OnlineCover] | None = None
     source = ""
     error: Exception | None = None
@@ -240,7 +248,7 @@ def fetch_catalog(cache_dir: Path) -> tuple[list[OnlineCover], str]:
     if covers:
         try:
             cache_dir.mkdir(parents=True, exist_ok=True)
-            cache_file.write_text(json.dumps([[c.name, c.size, c.source, c.base, c.page] for c in covers], ensure_ascii=False), encoding="utf-8")
+            cache_file.write_text(json.dumps([[c.name, c.size, c.source, c.base, c.page, c.folder] for c in covers], ensure_ascii=False), encoding="utf-8")
         except OSError:
             pass
     else:
@@ -278,6 +286,8 @@ def download(cover: OnlineCover, cache_dir: Path, progress: Callable[[int, int],
              stop: Callable[[], bool] | None = None) -> Path:
     """Baixa a capa para o cache local (uma vez) e retorna o caminho."""
     folder = cache_dir / "online" / cover.source
+    if cover.folder:
+        folder = folder / safe_file_name(cover.folder)
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / safe_file_name(cover.name)
     if target.is_file() and (not cover.size or target.stat().st_size == cover.size):

@@ -21,6 +21,7 @@ import re
 import shutil
 import stat
 import threading
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -674,8 +675,108 @@ def all_sd_covers(lib: Library) -> list[Path]:
     return [p for f in lib.folders.values() for p in f.covers.values()]
 
 
+# ---------------------------------------------------------------------------
+# Organizar jogos em subpastas por letra
+
+
+ORGANIZE_MODES = ("letter", "pair")
+DIGITS_GROUP = "0-9"
+
+
+def first_letter(name: str) -> str:
+    """Primeira letra ou numero do nome, sem acento ("Éxito" -> "E"); "" se nao tiver."""
+    for ch in name:
+        base = unicodedata.normalize("NFKD", ch)[:1].upper()
+        if base.isascii() and base.isalnum():
+            return base
+    return ""
+
+
+def organize_group(name: str, mode: str) -> str:
+    """Subpasta do jogo: "A", "B"... (mode "letter") ou "A-B", "C-D"... (mode "pair").
+    Numeros e simbolos vao para "0-9"."""
+    c = first_letter(name)
+    if not c.isalpha():
+        return DIGITS_GROUP
+    if mode == "pair":
+        i = (ord(c) - ord("A")) // 2 * 2
+        a, b = chr(ord("A") + i), chr(min(ord("Z"), ord("A") + i + 1))
+        return f"{a}-{b}"
+    return c
+
+
+@dataclass
+class Move:
+    game: Game
+    group: str
+    error: str = ""  # motivo para nao mover (nome repetido na pasta de destino)
+
+
+def plan_organize(lib: Library, folder: Folder, mode: str) -> list[Move]:
+    """Para onde vai cada jogo que esta direto nesta pasta. Nao mexe em nada."""
+    games = sorted((g for g in lib.games if g.folder is folder), key=lambda g: g.rom.name.casefold())
+    moves = []
+    for g in games:
+        group = organize_group(g.stem, mode)
+        dest_dir = folder.path / group
+        error = ""
+        if (dest_dir / g.rom.name).exists():
+            error = "rom"
+        elif g.sd_cov is not None and (dest_dir / g.sd_cov.name).exists():
+            error = "cov"
+        moves.append(Move(g, group, error))
+    return moves
+
+
+def apply_organize(lib: Library, folder: Folder, moves: list[Move], report_root: Path, map_path: Path | None,
+                   progress: Progress | None = None, log: Log | None = None) -> dict:
+    """Cria as subpastas e move cada ROM (e a capa dela) para la.
+
+    As pastas sao criadas em ordem alfabetica e os jogos movidos em ordem de nome,
+    porque o EverDrive lista os itens na ordem em que foram gravados na pasta."""
+    progress = progress or (lambda *_a: None)
+    log = log or (lambda _t: None)
+    todo = [m for m in moves if not m.error]
+    done: list[dict[str, str]] = []
+    failures: list[dict[str, str]] = [{"rom": m.game.rel, "error": m.error} for m in moves if m.error]
+    progress(0, len(todo))
+    for group in sorted({m.group for m in todo}):
+        (folder.path / group).mkdir(exist_ok=True)
+    for i, m in enumerate(sorted(todo, key=lambda m: (m.group, m.game.rom.name.casefold())), start=1):
+        g = m.game
+        dest_dir = folder.path / m.group
+        try:
+            os.rename(g.rom, dest_dir / g.rom.name)  # rename nao sobrescreve: falha se ja existir
+            if g.sd_cov is not None:
+                try:
+                    os.rename(g.sd_cov, dest_dir / g.sd_cov.name)
+                except OSError:
+                    os.rename(dest_dir / g.rom.name, g.rom)  # desfaz: o jogo fica onde estava, com a capa
+                    raise
+            new_rel = f"{folder.rel}/{m.group}/{g.rom.name}" if folder.rel else f"{m.group}/{g.rom.name}"
+            if g.rel.upper() in lib.manual:  # a capa escolhida a mao acompanha o jogo
+                lib.manual[new_rel.upper()] = lib.manual.pop(g.rel.upper())
+            done.append({"from": g.rel, "to": new_rel, "cover": g.sd_cov.name if g.sd_cov else ""})
+            log(f"{g.rel}  →  {m.group}/")
+            g.rom, g.rel = dest_dir / g.rom.name, new_rel
+            if g.sd_cov is not None:
+                g.sd_cov = dest_dir / g.sd_cov.name
+        except OSError as exc:
+            failures.append({"rom": g.rel, "error": str(exc)})
+            log(f"ERRO {g.rel}: {exc}")
+        progress(i, len(todo))
+    if map_path is not None and done:
+        _save_manual(lib, map_path)
+    run_dir = report_root / datetime.now().strftime("organize-%Y%m%d-%H%M%S")
+    run_dir.mkdir(parents=True, exist_ok=True)
+    report = {"tool": "EDMS Cover Tools", "root": str(lib.root), "folder": folder.rel, "moved": done, "failures": failures}
+    (run_dir / "organize-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    report["run_dir"] = str(run_dir)
+    return report
+
+
 __all__ = ["CROP_FILE_NAME", "MAP_FILE_NAME", "MAX_COVERS_DIR", "MAX_ENTRIES_DIR", "RECOMMENDED_GAMES", "ROM_EXTS",
-           "Change", "ConvertCache", "Folder", "FolderWarning", "Game", "Library", "all_sd_covers", "app_data_dir",
+           "Change", "ConvertCache", "Folder", "FolderWarning", "Game", "Library", "Move", "ORGANIZE_MODES", "apply_organize", "organize_group", "plan_organize", "all_sd_covers", "app_data_dir",
            "apply_write", "build_library", "clear_manual", "cover_name_for", "crop_for", "fix_short_name", "fixed_rom_name", "delete_covers", "folder_entries",
            "is_short_name", "looks_like_everdrive", "prepare_write", "read_crops", "read_sd_cover", "rematch", "save_crop",
            "scan_card", "scan_images", "set_manual", "suggest_covers"]

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ctypes
 import json
+import math
 import os
 import queue
 import subprocess
@@ -139,13 +140,17 @@ def show_in_explorer(path: Path) -> None:
 
 
 def fit_image(img: Image.Image, width: int, height: int, nearest: bool = False) -> Image.Image:
+    """Ajusta a imagem ao espaco, mantendo a proporcao. Com `nearest` (pixel art, como o
+    menu do console), amplia antes por um fator inteiro com pixels nitidos e so depois
+    reduz suavemente ao tamanho exato: preenche o espaco sem borrar os pixels."""
     scale = min(width / img.width, height / img.height)
-    if nearest and scale >= 1:
-        scale = max(1, int(scale))
-    else:
-        nearest = False
     size = (max(1, round(img.width * scale)), max(1, round(img.height * scale)))
-    return img.resize(size, Image.Resampling.NEAREST if nearest else Image.Resampling.LANCZOS)
+    if nearest and scale > 1:
+        k = math.ceil(scale)
+        img = img.resize((img.width * k, img.height * k), Image.Resampling.NEAREST)
+        if img.size == size:
+            return img
+    return img.resize(size, Image.Resampling.LANCZOS)
 
 
 def crop_image(img: Image.Image, crop: eng.Crop | None) -> Image.Image:
@@ -252,9 +257,7 @@ class PreviewCanvas(tk.Canvas):
             if self.message:
                 self.create_text(w // 2, h // 2, text=self.message, fill="#8a909c", width=max(50, w - 20), justify="center")
             return
-        img = fit_image(self.src, w - 8, h - 8, nearest=self.nearest)
-        if img.width > w or img.height > h:
-            img = fit_image(self.src, w - 8, h - 8)
+        img = fit_image(self.src, w - 4, h - 4, nearest=self.nearest)
         self.photo = ImageTk.PhotoImage(img)
         self.create_image(w // 2, h // 2, image=self.photo)
 
@@ -387,6 +390,7 @@ class App:
         style.map("TCombobox", fieldbackground=[("readonly", Theme.Card)], selectbackground=[("readonly", Theme.Card)], selectforeground=[("readonly", Theme.Text)])
         style.configure("TCheckbutton", background=Theme.PageBack, font=self.f_base)
         style.configure("Card.TCheckbutton", background=Theme.Card, font=self.f_base)
+        style.configure("TRadiobutton", background=Theme.PageBack, font=self.f_base)
         style.configure("Banner.Horizontal.TProgressbar", troughcolor="#d3e2f3", background=Theme.Accent, bordercolor=Theme.Banner, lightcolor=Theme.Accent, darkcolor=Theme.Accent, thickness=self.s(10))
         style.configure("Vertical.TScrollbar", background="#e3e6eb", troughcolor=Theme.Card, bordercolor=Theme.Card, arrowcolor=Theme.Muted, gripcount=0)
 
@@ -674,7 +678,7 @@ class App:
         self.d_warn.pack(fill="x", pady=(self.s(2), 0))
 
         tk.Label(card, text=self.t("ed_hint"), bg=Theme.Card, fg=Theme.Muted, font=self.f_small, anchor="w").pack(side="bottom", fill="x", padx=pad, pady=(self.s(2), 0))
-        self.canvas = PreviewCanvas(card, self.cw, self.s(160), cursor="hand2")
+        self.canvas = PreviewCanvas(card, self.cw, self.cw * 3 // 4, cursor="hand2")  # 4:3 como a tela do console
         self.canvas.pack(fill="both", expand=True, padx=pad)
         self.canvas.bind("<Button-1>", lambda _e: self.open_zoom())
 
@@ -717,6 +721,7 @@ class App:
         summary = self._section(left, self.t("sec_summary"))
         self.w_summary = tk.Label(summary, text="", bg=Theme.Card, fg=Theme.Text, justify="left", anchor="w")
         self.w_summary.pack(fill="x")
+        self.w_summary.bind("<Configure>", lambda e: self.w_summary.configure(wraplength=max(1, e.width - 4)))
         row = tk.Frame(summary, bg=Theme.Card)
         row.pack(fill="x", pady=(self.s(10), 0))
         self.b_write_all = FlatButton(row, self.t("write_all"), self.action_write_all, kind="accent", font=self.f_bold, padx=self.s(22), pady=self.s(8))
@@ -756,7 +761,7 @@ class App:
         self.ftree.bind("<Double-1>", lambda _e: self._folder_open_games())
 
         extra = tk.Frame(folders, bg=Theme.Card)
-        extra.pack(fill="x", pady=(self.s(10), 0))
+        extra.pack(side="bottom", fill="x", pady=(self.s(10), 0), before=frame)  # sempre visivel, a tabela encolhe
         self.w_short = tk.Label(extra, text="", bg=Theme.Card, fg=Theme.Text, anchor="w")
         self.w_short.grid(row=0, column=0, sticky="w")
         self.b_fix_all = FlatButton(extra, self.t("fix_all"), self.action_fix_all)
@@ -765,6 +770,10 @@ class App:
         self.w_orphans.grid(row=1, column=0, sticky="w", pady=(self.s(6), 0))
         self.b_orphans = FlatButton(extra, self.t("orphans_delete"), self.action_delete_orphans)
         self.b_orphans.grid(row=1, column=1, sticky="w", padx=(self.s(10), 0), pady=(self.s(6), 0))
+        self.w_organize = tk.Label(extra, text="", bg=Theme.Card, fg=Theme.Text, anchor="w")
+        self.w_organize.grid(row=2, column=0, sticky="w", pady=(self.s(6), 0))
+        self.b_organize = FlatButton(extra, self.t("organize"), self.action_organize)
+        self.b_organize.grid(row=2, column=1, sticky="w", padx=(self.s(10), 0), pady=(self.s(6), 0))
 
     # ----- pagina: firmware -------------------------------------------------
 
@@ -1082,10 +1091,18 @@ class App:
         ok = root is not None and eng.looks_like_everdrive(root)
         self.top_status.configure(text="● EverDrive Master System" if ok else "", fg=Theme.Success)
 
+    def folder_name(self, folder: eng.Folder) -> str:
+        """Nome da pasta para mostrar: a subpasta, ou o nome da pasta escolhida no topo."""
+        if folder.rel:
+            return folder.rel
+        root = self.lib.root
+        return root.name if root is not None and root.name else self.t("folder_root")
+
     def _update_folder_combo(self) -> None:
         current = self.folder_combo.get()
         self.folder_names = [f.rel for f in sorted(self.lib.folders.values(), key=lambda f: f.rel.casefold()) if f.games]
-        labels = [self.t("folder_all")] + [rel or self.t("folder_root") for rel in self.folder_names]
+        by_rel = {f.rel: f for f in self.lib.folders.values()}
+        labels = [self.t("folder_all")] + [self.folder_name(by_rel[rel]) for rel in self.folder_names]
         self.folder_combo.configure(values=labels)
         self.folder_combo.current(labels.index(current) if current in labels else 0)
 
@@ -1178,16 +1195,17 @@ class App:
         self.w_summary.configure(text=self.t("write_summary", total=len(lib.games), with_cover=with_cover, on_sd=sum(1 for g in lib.games if g.on_sd),
                                              add=pending_add, rem=pending_rem, images=len(lib.images)))
         self.b_write_all.set_enabled(not self.busy and bool(lib.games) and self.rom_root() is not None)
+        self.ftree_rel: dict[str, str] = {}
         for i, f in enumerate(sorted(lib.folders.values(), key=lambda f: f.rel.casefold())):
             if not f.games and not f.covers:
                 continue
             covers_after, entries_after = lib.folder_after(f)
             notes, tag = [], ()
             if covers_after > eng.MAX_COVERS_DIR:
-                notes.append(self.t("st_covers_over", n=covers_after - eng.MAX_COVERS_DIR))
+                notes.append(self.t("st_covers_over", n=covers_after - eng.MAX_COVERS_DIR, limit=eng.MAX_COVERS_DIR))
                 tag = ("error",)
             if entries_after > eng.MAX_ENTRIES_DIR:
-                notes.append(self.t("st_entries_over"))
+                notes.append(self.t("st_entries_over", limit=eng.MAX_ENTRIES_DIR))
                 tag = ("error",)
             if not notes and f.games > eng.RECOMMENDED_GAMES:
                 notes.append(self.t("st_slow", rec=eng.RECOMMENDED_GAMES))
@@ -1196,7 +1214,8 @@ class App:
                 notes.append(self.t("st_ok"))
             covers = f"{len(f.covers)}" if covers_after == len(f.covers) else f"{len(f.covers)} → {covers_after}"
             entries = f"{f.entries}" if entries_after == f.entries else f"{f.entries} → {entries_after}"
-            self.ftree.insert("", "end", iid=f"f{i}", text="  " + (f.rel or self.t("folder_root")), tags=tag,
+            self.ftree_rel[f"f{i}"] = f.rel
+            self.ftree.insert("", "end", iid=f"f{i}", text="  " + self.folder_name(f), tags=tag,
                               values=(f.games, f"{covers} / {eng.MAX_COVERS_DIR}", f"{entries} / {eng.MAX_ENTRIES_DIR}", "  ".join(notes)))
         short = [g for g in lib.games if g.short_name]
         self.w_short.configure(text=self.t("short_summary", n=len(short)) if short else self.t("short_none"), fg=Theme.Error if short else Theme.Muted)
@@ -1204,13 +1223,16 @@ class App:
         orphans = lib.orphans()
         self.w_orphans.configure(text=self.t("orphans_summary", n=len(orphans)) if orphans else self.t("orphans_none"), fg=Theme.Text if orphans else Theme.Muted)
         self.b_orphans.set_enabled(bool(orphans) and not self.busy)
+        crowded = [f for f in lib.folders.values() if f.games > eng.RECOMMENDED_GAMES]
+        self.w_organize.configure(text=self.t("organize_summary_many", n=len(crowded), rec=eng.RECOMMENDED_GAMES) if crowded else self.t("organize_summary"),
+                                  fg=Theme.Error if crowded else Theme.Muted)
+        self.b_organize.set_enabled(any(f.games for f in lib.folders.values()) and not self.busy)
 
     def _folder_open_games(self) -> None:
         sel = self.ftree.selection()
         if not sel:
             return
-        label = self.ftree.item(sel[0], "text").strip()
-        rel = "" if label == self.t("folder_root") else label
+        rel = self.ftree_rel.get(sel[0])
         if rel in self.folder_names:
             self.folder_combo.current(self.folder_names.index(rel) + 1)
             self.show_page("games")
@@ -1389,7 +1411,7 @@ class App:
         self.d_source.configure(text=source)
         covers_after, entries_after = self.lib.folder_after(g.folder)
         over = covers_after > eng.MAX_COVERS_DIR or entries_after > eng.MAX_ENTRIES_DIR
-        self.d_folder.configure(text=self.t("info_folder", folder=g.folder.label, games=g.folder.games, covers=covers_after, limit=eng.MAX_COVERS_DIR),
+        self.d_folder.configure(text=self.t("info_folder", folder=self.folder_name(g.folder), games=g.folder.games, covers=covers_after, limit=eng.MAX_COVERS_DIR),
                                 fg=Theme.Error if over else Theme.Muted)
         self.d_warn.configure(text=self.t("info_short", name=g.rom.name, new=eng.fixed_rom_name(g.rom.name) or "?") if g.short_name else "")
         self._set_sd_status(None)
@@ -1816,10 +1838,7 @@ class App:
         g = self.selected
         if g is None or not self._guard() or not self._can_write(g):
             return
-        key = "write_confirm" if g.has_cover else "write_confirm_remove"
-        if not messagebox.askokcancel(APP_NAME, self.t(key, name=g.stem, file=g.target.name, folder=g.folder.label)):
-            return
-        self._run_write([g], single=g)
+        self._run_write([g], single=g)  # confirma depois de checar os limites da pasta
 
     def action_write_all(self) -> None:
         if not self._guard():
@@ -1866,22 +1885,41 @@ class App:
         add = sum(1 for c in changes if c.action == "add")
         rep = sum(1 for c in changes if c.action == "replace")
         rem = sum(1 for c in changes if c.action == "remove")
+        # Pasta que passaria do limite do EverDrive: nao grava nada, o usuario arruma a pasta antes.
+        # So apagar capas nunca e bloqueado, porque isso ajuda a voltar para dentro do limite.
         warn_lines = []
         for w in warnings:
+            if all(c.action == "remove" for c in changes if c.game.folder is w.folder):
+                continue
+            name = self.folder_name(w.folder)
             if w.covers > eng.MAX_COVERS_DIR:
-                warn_lines.append(self.t("warn_covers", folder=w.folder.label, n=w.covers, limit=eng.MAX_COVERS_DIR))
+                warn_lines.append(self.t("warn_covers", folder=name, n=w.covers, limit=eng.MAX_COVERS_DIR, over=w.covers - eng.MAX_COVERS_DIR))
             if w.entries > eng.MAX_ENTRIES_DIR:
-                warn_lines.append(self.t("warn_entries", folder=w.folder.label, n=w.entries, limit=eng.MAX_ENTRIES_DIR))
+                warn_lines.append(self.t("warn_entries", folder=name, n=w.entries, limit=eng.MAX_ENTRIES_DIR, over=w.entries - eng.MAX_ENTRIES_DIR))
+        if warn_lines:
+            self._set_busy(False)
+            msg = (self.t("warn_title") + "\n\n" + "\n\n".join(warn_lines)
+                   + "\n\n" + self.t("warn_fix", limit=eng.MAX_COVERS_DIR, rec=eng.RECOMMENDED_GAMES)
+                   + "\n\n" + self.t("warn_blocked"))
+            self.log(self.t("warn_title"), "error")
+            for line in warn_lines:
+                self.log(line.lstrip("• "), "error")
+            self.log(self.t("warn_blocked"), "error")
+            messagebox.showerror(APP_NAME, msg)
+            return
         short = sum(1 for c in changes if c.game.short_name and c.action != "remove")
-        if single is None or warn_lines:
+        if single is not None:
+            key = "write_confirm" if single.has_cover else "write_confirm_remove"
+            if not messagebox.askokcancel(APP_NAME, self.t(key, name=single.stem, file=single.target.name, folder=self.folder_name(single.folder))):
+                self._set_busy(False)
+                return
+        else:
             msg = self.t("write_confirm_all", dir=self.rom_root(), add=add, rep=rep, rem=rem, folders=len({id(c.game.folder) for c in changes}))
-            if warn_lines:
-                msg += "\n\n" + self.t("warn_title") + "\n" + "\n".join(warn_lines)
             if short:
                 msg += "\n\n" + self.t("warn_short", n=short)
             if failures:
                 msg += "\n\n" + self.t("write_failures", n=len(failures))
-            if not messagebox.askokcancel(APP_NAME, msg, icon="warning" if (warn_lines or rem or rep) else "question"):
+            if not messagebox.askokcancel(APP_NAME, msg, icon="warning" if (rem or rep) else "question"):
                 self._set_busy(False)
                 return
         backup = self.backup_var.get()
@@ -1948,6 +1986,60 @@ class App:
             return
         self._delete(paths, backup, "orphans")
 
+    # ----- organizar jogos em subpastas ------------------------------------------
+
+    def action_organize(self) -> None:
+        if not self._guard() or self.rom_root() is None:
+            return
+        folders = [f for f in self.lib.folders.values() if f.games]
+        if not folders:
+            return
+        start = max(folders, key=lambda f: f.games)
+        sel = self.ftree.selection() if self.ftree.winfo_exists() else ()
+        picked = self.lib.folders.get(self.ftree_rel.get(sel[0])) if sel else None
+        if picked is not None and picked.games:
+            start = picked
+        OrganizeDialog(self, folders, start, self._run_organize)
+
+    def _run_organize(self, folder: eng.Folder, moves: list[eng.Move]) -> None:
+        self._set_busy(True)
+        self.log("—" * 40)
+        self.log(self.t("organize_start", folder=self.folder_name(folder)))
+        lib, report_root, map_path = self.lib, self.report_root(), self.map_path()
+
+        def progress(done: int, total: int) -> None:
+            self.post(self.show_banner, self.t("organize_moving", done=done, total=max(1, total)), round(done * 100 / max(1, total)))
+
+        def work() -> None:
+            try:
+                report = eng.apply_organize(lib, folder, moves, report_root, map_path, progress, lambda t: self.post(self.log, t))
+                self.post(done, report, None)
+            except Exception as exc:  # noqa: BLE001
+                traceback.print_exc()
+                self.post(done, None, exc)
+
+        def done(report: dict | None, error: Exception | None) -> None:
+            self._set_busy(False)
+            self.hide_banner()
+            if report is None:
+                self.log(str(error), "error")
+                messagebox.showerror(APP_NAME, self.t("write_error", error=error))
+                self.rescan()
+                return
+            groups = len({Path(m["to"]).parent.name for m in report["moved"]})
+            msg = self.t("organize_done", n=len(report["moved"]), groups=groups)
+            if report["failures"]:
+                for f in report["failures"]:
+                    self.log(f"{f['rom']}: {self.t('organize_err_' + f['error']) if f['error'] in ('rom', 'cov') else f['error']}", "error")
+                msg += "\n\n" + self.t("organize_failed", n=len(report["failures"]))
+            self.log(msg.replace("\n\n", " "), "ok" if not report["failures"] else "warn")
+            self.log(self.t("organize_report", path=report["run_dir"]))
+            self.rescan()
+            messagebox.showinfo(APP_NAME, msg)
+
+        self.show_banner(self.t("organize_moving", done=0, total=len(moves)), 0)
+        threading.Thread(target=work, daemon=True).start()
+
     def _delete(self, paths: list[Path], backup: bool, tag: str) -> None:
         result = eng.delete_covers(self.lib, paths, self.report_root(), backup, tag)
         self.log("—" * 40)
@@ -1989,6 +2081,108 @@ class Dialog(tk.Toplevel):
             self.focus_force()
         except tk.TclError:
             pass
+
+
+class OrganizeDialog(Dialog):
+    """Escolhe a pasta e o jeito de separar os jogos em subpastas por letra, com previa."""
+
+    def __init__(self, app: App, folders: list[eng.Folder], start: eng.Folder, on_ok: Callable[[eng.Folder, list[eng.Move]], None]) -> None:
+        super().__init__(app, app.t("organize_title"), (680, 600))
+        self.folders = sorted(folders, key=lambda f: f.rel.casefold())
+        self.on_ok = on_ok
+        self.moves: list[eng.Move] = []
+        s = app.s
+
+        tk.Label(self, text=app.t("organize_hint"), bg=Theme.PageBack, fg=Theme.Muted, anchor="w", justify="left",
+                 wraplength=s(630)).pack(fill="x", padx=s(18), pady=(s(14), s(8)))
+        row = tk.Frame(self, bg=Theme.PageBack)
+        row.pack(fill="x", padx=s(18))
+        tk.Label(row, text=app.t("organize_folder"), bg=Theme.PageBack, fg=Theme.Text).pack(side="left")
+        self.combo = ttk.Combobox(row, state="readonly", width=40,
+                                  values=[f"{app.folder_name(f)}  ({app.t('organize_n_games', n=f.games)})" for f in self.folders])
+        self.combo.pack(side="left", padx=(s(8), 0))
+        self.combo.current(self.folders.index(start))
+        self.combo.bind("<<ComboboxSelected>>", lambda _e: self.refresh())
+
+        self.mode = tk.StringVar(value=app.settings.get("organize_mode", "letter"))
+        if self.mode.get() not in eng.ORGANIZE_MODES:
+            self.mode.set("letter")
+        modes = tk.Frame(self, bg=Theme.PageBack)
+        modes.pack(fill="x", padx=s(18), pady=(s(10), 0))
+        for m in eng.ORGANIZE_MODES:
+            ttk.Radiobutton(modes, text=app.t("organize_mode_" + m), value=m, variable=self.mode, command=self.refresh).pack(anchor="w", pady=(0, s(2)))
+
+        frame = tk.Frame(self, bg=Theme.Border)
+        frame.pack(fill="both", expand=True, padx=s(18), pady=(s(10), 0))
+        inner = tk.Frame(frame, bg=Theme.Card)
+        inner.pack(fill="both", expand=True, padx=1, pady=1)
+        self.tree = ttk.Treeview(inner, columns=("games", "state"), show="tree headings", selectmode="none", style="Plain.Treeview")
+        self.tree.heading("#0", text=app.t("organize_col_folder"), anchor="w")
+        self.tree.heading("games", text=app.t("col_games"), anchor="w")
+        self.tree.heading("state", text=app.t("col_state"), anchor="w")
+        self.tree.column("#0", width=s(110), stretch=False)
+        self.tree.column("games", width=s(60), stretch=False)
+        self.tree.column("state", width=s(440), stretch=True)
+        self.tree.tag_configure("error", foreground=Theme.Error)
+        self.tree.tag_configure("warn", foreground=Theme.Warning)
+        sb = ttk.Scrollbar(inner, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        self.tree.pack(side="left", fill="both", expand=True)
+
+        self.info = tk.Label(self, text="", bg=Theme.PageBack, fg=Theme.Text, anchor="w", justify="left", wraplength=s(630))
+        self.info.pack(fill="x", padx=s(18), pady=(s(8), 0))
+        buttons = tk.Frame(self, bg=Theme.PageBack)
+        buttons.pack(fill="x", padx=s(18), pady=s(12))
+        self.b_ok = FlatButton(buttons, app.t("organize_go"), self.ok, kind="accent", font=app.f_bold)
+        self.b_ok.pack(side="right")
+        FlatButton(buttons, app.t("cancel"), self.destroy).pack(side="right", padx=(0, s(8)))
+        self.refresh()
+
+    @property
+    def folder(self) -> eng.Folder:
+        return self.folders[max(0, self.combo.current())]
+
+    def refresh(self) -> None:
+        app, folder = self.app, self.folder
+        self.moves = eng.plan_organize(app.lib, folder, self.mode.get())
+        self.tree.delete(*self.tree.get_children())
+        groups: dict[str, list[eng.Move]] = {}
+        for m in self.moves:
+            groups.setdefault(m.group, []).append(m)
+        for group in sorted(groups):
+            ms = groups[group]
+            dest = folder.path / group
+            existing = app.lib.folders.get(f"{folder.rel}/{group}" if folder.rel else group)
+            total = len(ms) + (existing.games if existing else 0)
+            notes, tag = [app.t("organize_exists") if dest.is_dir() else app.t("organize_new")], ()
+            bad = sum(1 for m in ms if m.error)
+            if bad:
+                notes.append(app.t("organize_skip", n=bad))
+                tag = ("error",)
+            if total > eng.MAX_COVERS_DIR:
+                notes.append(app.t("organize_still_big", limit=eng.MAX_COVERS_DIR))
+                tag = ("error",)
+            elif total > eng.RECOMMENDED_GAMES and not tag:
+                notes.append(app.t("st_slow", rec=eng.RECOMMENDED_GAMES))
+                tag = ("warn",)
+            self.tree.insert("", "end", text="  " + group, values=(total, "  ".join(notes)), tags=tag)
+        ok = sum(1 for m in self.moves if not m.error)
+        self.info.configure(text=app.t("organize_info", n=ok, groups=len({m.group for m in self.moves if not m.error}), folder=app.folder_name(folder)))
+        self.b_ok.set_enabled(ok > 0)
+
+    def ok(self) -> None:
+        app, folder = self.app, self.folder
+        moves = [m for m in self.moves if not m.error]
+        if not moves:
+            return
+        groups = sorted({m.group for m in moves})
+        if not messagebox.askyesno(APP_NAME, app.t("organize_confirm", n=len(moves), folder=app.folder_name(folder), path=folder.path,
+                                                   groups=", ".join(groups)), icon="warning", default="no", parent=self):
+            return
+        app.settings.set("organize_mode", self.mode.get())
+        self.destroy()
+        self.on_ok(folder, self.moves)
 
 
 class ZoomWindow(Dialog):
@@ -2262,7 +2456,8 @@ class OnlineCoverPicker(Dialog):
         if c is not None:
             self.current = c
         self.b_use.set_enabled(c is not None)
-        self.name.configure(text=f"{c.name}\n{self.app.t('online_src_' + c.source)}" if c else "")
+        where = self.app.t("online_src_" + c.source) + (f" · {c.folder}" if c.folder else "") if c else ""
+        self.name.configure(text=f"{c.name}\n{where}" if c else "")
         if self.after_id:
             self.after_cancel(self.after_id)
         self.token += 1
