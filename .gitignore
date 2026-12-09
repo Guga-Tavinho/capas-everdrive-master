@@ -1,0 +1,5 @@
+# Saidas do build
+build/
+dist/
+__pycache__/
+*.pyc
