@@ -95,22 +95,6 @@ Inicialmente, existia uma grande preocupação em não danificar o cartucho dura
 
 Durante o desenvolvimento, diversas limitações de hardware precisaram ser superadas. O Master System possui recursos bastante restritos, especialmente em relação à quantidade de memória disponível e ao número de cores que podem ser exibidas simultaneamente. Para viabilizar o suporte às capas, foi necessário redesenhar parte da interface gráfica do sistema, otimizando o uso de tiles e preservando o máximo possível dos recursos gráficos para a exibição das imagens.
 
-# Tutoriais ilustrados
-
-Os tutoriais abaixo mostram o jeito manual, sem o EDMS Cover Tools. O FatSorter continua neste repositório, mas não é mais necessário: o programa já deixa os jogos em ordem alfabética.
-
-### Atualização da firmware e inclusão das capas
-
-<img width="1408" height="768" alt="Tutorial" src="https://github.com/user-attachments/assets/8c1bdbc5-1952-4306-8fe5-fcb948467a16" />
-
-### Conversor de capas antigo
-
-<img width="1408" height="768" alt="Tutorial" src="https://github.com/user-attachments/assets/392dace8-8362-4f09-8b35-6f8e12d88e6a" />
-
-### FatSorter
-
-<img width="1408" height="768" alt="Tutorial" src="https://github.com/user-attachments/assets/10adbaec-d93a-42e1-b9e6-736b1e540342" />
-
 # Créditos
 
 Firmware de capas e ferramenta por: **Tavinho Games**
