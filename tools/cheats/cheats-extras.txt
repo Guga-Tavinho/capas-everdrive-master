@@ -1,0 +1,264 @@
+# Cheats acrescentados depois. Entram no fim da lista de cada jogo, sem tirar nenhum dos que ja estavam.
+# O formato e o mesmo do cheats.txt, e mais este:
+#   BUSCA*:2125C0[01>00]  troca em todos os lugares em que os bytes aparecem
+#
+# Os codigos 00... e os Game Genie sao do SMS Power! (www.smspower.org/Cheats), trazidos pelo dono do projeto.
+# Os BUSCA foram feitos aqui: trocam a instrucao do jogo que desconta a vida, a energia ou o tempo. Servem para os
+# jogos sem espaco livre para um Action Replay.
+
+[Alex Kidd in Miracle World]
+108-27F-E6A Comecar com 1000000 pts
+
+[Alex Kidd in Shinobi World]
+00C22C03 Espada automatica
+
+[Bank Panic]
+00C02960 Tempo infinito
+00C19963 Bomba parada
+00C02C00 Bonus de tempo maximo
+
+[Simpsons, The - Bart vs. The Space Mutants]
+00C3A800 Energia infinita
+00C01199 Moedas infinitas
+00C01D00 Objetivos completos
+
+[Simpsons, The - Bart vs. The World]
+00D0F4FF Sempre com a capa
+
+# O codigo do site (00DB6B12) mexe no passo da senha e nao funciona gravado o tempo todo. DB6A e a chave que a senha liga.
+[Black Belt|Hokuto no Ken]
+00DB6AFF Escolher fase
+
+[Alex Kidd BMX Trial]
+00C41001 Jato infinito
+
+[Captain Silver]
+00C02903 Tiro de 5 estrelas
+
+[Fantasy Zone]
+00C0CC08 Bomba inteligente
+00C0CD08 Bomba de fogo infinita
+00C0CE08 Bomba pesada infinita
+00C0CB01 Ter bomba dupla
+00C0C801 Ter laser
+00C0C701 Ter tiro largo
+00C0C201 Ter asas grandes
+00C0C301 Ter motor a jato
+00C0C401 Ter motor turbo
+00C0C501 Ter motor de foguete
+00C09C47 Sempre com laser
+00C09C48 Sempre tiro de 7 lados
+
+[Opa Opa|Fantasy Zone - The Maze]
+00C06705 Vidas infinitas
+
+[Doki Doki Penguin Land - Uchuu Daibouken]
+00C11903 Vidas infinitas
+
+[Great Football]
+00C01400 Rival nao pontua
+00C01199 Pontos altos
+
+[Jungle Book, The]
+00C80E01 Escolher fase
+
+[Laser Ghost]
+00C00E09 Especial infinito
+
+[Lemmings]
+7E9-C5F-3B7 Tempo infinito
+00C-C4D-19E Lemmings a vontade
+00DB5C64 Sempre salva 100%
+
+[Masters of Combat]
+63C-79B-E66 Ate 99 continues
+05C-36B-E62 Libera o Alien
+00C4B102 Mais opcoes no menu
+
+[Ms. Pac-man]
+0FB-02D-E66 Comecar com 15 vidas
+
+[Sitio do Picapau Amarelo]
+00C9B503 Vidas - Pedrinho
+00C9B603 Vidas - Emilia
+
+[Slap Shot]
+00C61500 Sem goleiro rival
+00C2D5FB+00C322FB+00C372FB+00C3C2FB+00C412FB Super chutes
+
+[Space Harrier 3-D|Space Harrier 3D]
+00C0D400 Dificuldade facil
+00C0D402 Dificuldade dificil
+
+[Super Monaco GP]
+00C30B08 Carro nao quebra
+
+[Super Space Invaders]
+09D-BAC-E66 Comecar com 9 vidas
+09D-C8C-E66 Comecar com 9 vidas J2
+09C-32E-E66 Comecar com 9 escudos
+09C-8BE-E66 Comecar com 9 escudos J2
+
+[Teddy Boy]
+00C01C05 Vidas infinitas J2
+
+[Time Soldiers]
+00D31403 Municao infinita
+00CEF200 Mata o chefe num golpe
+
+[Toto World 3]
+00C27619 Vidas infinitas
+00C27505 Energia infinita
+
+[Virtua Fighter Animation]
+00C42232 Energia infinita
+00C40963 Tempo infinito
+
+[Xenon 2|Xenon 2 - Megablast]
+00DCD420 Energia infinita
+
+[Zillion]
+00C14508 Comecar no nivel 9
+
+[Heroes of the Lance @ sempre]
+00DBB513 Energia Goldmoon
+00DBDD1D Energia Sturm
+00DC0524 Energia Caramon
+00DC5523 Energia Tanis
+00DC7D0F Energia Tasslehoff
+
+[Ferias Frustradas do Picapau @ sempre]
+00C72A09 Vidas infinitas
+00C72B18 Energia infinita
+
+[ALF]
+BUSCA:CDF2163E[04>63] Comecar com 99 vidas
+
+[Sapo Xule vs. os Invasores do Brejo | Treinamento Do Mymo]
+BUSCA:C02116C0[35>B6] Vidas infinitas
+
+[Sonic Spinball]
+BUSCA:C83A2FDA[3D>B7] Vidas infinitas
+BUSCA:DA3A34DA[3D>B7] Continues infinitos
+
+[Teddy Boy Blues | Geraldinho | Teddy Boy e Geraldinho]
+BUSCA:28023813[35>B6] Vidas infinitas
+
+[James Bond 007 - The Duel]
+BUSCA:F33A35C7[3D>B7] Vidas infinitas
+BUSCA:C1B7280C[3D>B7] Energia infinita
+BUSCA:F33A44C7[3D>B7] Vidas infinitas
+
+[Great Basketball]
+BUSCA:C92A56C6[2B>00] Energia infinita
+BUSCA:C93ABAC3E60F473AC0C3[80>B7]+BUSCA:163ABAC3E60F473AC0C3[80>B7] Rival nao pontua
+
+[Fushigi no Oshiro Pit Pot]
+BUSCA:0F3805FD[35>B6] Vidas infinitas
+
+[Wolf Child]
+BUSCA:CD6C32FD[35>BE]+BUSCA:32FD350C[F2>C3] Vidas infinitas
+BUSCA:B72006FD[35>BE]+BUSCA:093E11FD[35>B6] Energia infinita
+
+[Schtroumpfs Autour du Monde, Les]
+BUSCA:3A17D8D6[01>00] Vidas infinitas
+
+[American Pro Football]
+BUSCA:C1CD0A08[22>2A] Tempo infinito
+
+[Running Battle]
+BUSCA:C93ABECE[3D>B7] Vidas infinitas
+BUSCA:643AB8CE[93>B7]+BUSCA:C93AB8CE[93>B7]+BUSCA:653AB8CE[93>B7] Energia infinita
+BUSCA:2CAF3283CD3AE0CE[3D>B7]+BUSCA:033AE0CE[3D>B7]+BUSCA:65AF3283CD3AE0CE[3D>B7] Municao infinita
+
+[Assault City - Light Phaser Version]
+BUSCA:5421D9C0[35>00]+BUSCA:00CD8400CD800021D9C0[35>00]+BUSCA:07CD8400CD800021D9C0[35>00] Energia infinita
+
+[Home Alone]
+BUSCA:103A18C0[3D>B7] Vidas infinitas
+BUSCA:15C0180D[3D>B7] Tempo parado
+
+[Super Kick Off]
+BUSCA:94CF7ED6[02>00] Tempo parado
+
+[Superman - The Man of Steel]
+BUSCA:9ACD8A52C93AF3CBB7C83A24C4B7C03AC2D5835F3A15CC[93>B7]+BUSCA:14CD8A52C93AF3CBB7C83A24C4B7C03AC2D5835F3A15CC[93>B7] Energia infinita
+
+[Sapo Xule - O Mestre do Kung Fu | Makai Retsuden]
+BUSCA:F63A81C0[3D>B7]+BUSCA:B63A81C0[3D>B7]+BUSCA:0B3A81C0[3D>B7] Vidas infinitas
+BUSCA:19F2D814[80>78]+BUSCA:F2D81480[38>18] Energia infinita
+BUSCA:19F24C14[80>78]+BUSCA:F24C1480[38>18] Energia infinita
+BUSCA:DD7E1CDE[01>00] Tempo infinito
+
+[World Grand Prix | Circuit, The]
+BUSCA:C0237EC6[01>00] Tempo parado
+
+[Ultima IV - Quest of the Avatar | Ultima 4 - Quest of the Avatar]
+BUSCA:802113C9[35>00] Tochas infinitas
+BUSCA:802114C9[35>00] Gemas infinitas
+BUSCA:802115C9[35>00] Chaves infinitas
+
+[Seishyun Scandal]
+BUSCA:C52145C0[35>00] Vidas infinitas
+
+[Choplifter]
+BUSCA:42219BC2[35>00] Vidas infinitas
+
+[WWF Wrestlemania - Steel Cage Challenge]
+BUSCA:00DD361D01DD3628[EF>00]+BUSCA:38DD361D01DD3628[EF>00] Rival com meia energia
+
+[Great Soccer]
+BUSCA:302121C1[35>00] Tempo infinito
+
+[Fantasy Zone II - The Tears of Opa-Opa | Fantasy Zone 2 - The Tears of Opa-Opa]
+BUSCA:C121A3C0[35>B6] Vidas infinitas
+BUSCA:043AABC0[90>B7] Energia infinita
+BUSCA:053AACC0[90>B7] Escudo infinito
+BUSCA:C12C7ED6[01>00] Armas infinitas
+BUSCA:3AB2C0D6[01>00] Bombas infinitas
+
+[Global Gladiators | Mick & Mack As The Global Gladiators | Mick & Mack as the Global Gladiators]
+BUSCA*:D5E640C2271121B9D0[35>B6] Vidas infinitas
+BUSCA*:1D7E201221BAD07ED6[08>00] Energia infinita
+BUSCA*:033AE9D4A7C821EAD4[35>B6] Tempo infinito
+
+[Danan the Jungle Fighter]
+BUSCA:473A38D4[90>B7] Energia infinita
+
+[Astro Flash]
+BUSCA:063E01323FC1323EC13A5DC1[3D>B7]+BUSCA:073E01323FC1323EC13A5DC1[3D>B7] Vidas infinitas
+
+[Hook]
+BUSCA:0C3A08DB[3D>B7] Vidas infinitas
+BUSCA:DAA72834[3D>B7] Energia infinita
+BUSCA:DA3AB7DA[3D>B7] Voo infinito
+
+[Terminator 2 - Judgment Day]
+BUSCA:CFA72805[3D>B7] Energia infinita
+BUSCA:3A5DCFD6[01>00] Tempo infinito
+
+[Strider 2]
+BUSCA:0A3AE8D4D6[01>00]+BUSCA:7B3AE8D4D6[01>00] Vidas infinitas
+BUSCA:D53AF2D4[93>B7] Energia infinita
+
+[Shadow of the Beast]
+BUSCA:C03A51DAA7C8[3D>B7] Energia infinita
+
+[Alien Syndrome]
+BUSCA:193A54C0[3D>B7]+BUSCA:2A3A54C0[3D>B7] Vidas infinitas
+BUSCA:E136002B[35>00] Tempo infinito
+
+[Dinobasher Starring Bignose the Caveman]
+BUSCA:A8CD3A58CD[3D>B7]+BUSCA:59CD3A58CD[3D>B7] Vidas infinitas
+
+[Rainbow Islands - The Story of Bubble Bobble 2]
+BUSCA:343A2EC0[3D>B7] Vidas infinitas
+
+[Zillion]
+BUSCA:073A29C1[3D>B7]+BUSCA:203A29C1[3D>B7] Cartoes infinitos
+
+[Indiana Jones and the Last Crusade]
+BUSCA:C93E003273C93E[06>09] Comecar com 9 vidas
+
+[20 em 1]
+BUSCA*:DD5EFB1600CD4A02DD[75>5E] Tempo parado (10 jogos)

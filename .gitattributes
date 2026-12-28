@@ -1,0 +1,2 @@
+# Os scripts de teste precisam de LF para rodar no bash
+*.sh text eol=lf

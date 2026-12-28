@@ -1,0 +1,696 @@
+﻿Jogo;Sistema;Tamanho (KB);Situação na versão 5;O jogo guarda as cores na memória?;Solução;v4: cargas testadas;v4: cargas certas;v4: defeitos;v5: cargas testadas;v5: cargas certas;v5: defeitos;Observação
+20 em 1 (Brazil);Master System;256;Ainda erra;não guarda;nenhuma;16;3;cores 13, ajustes de vídeo 5;16;3;cores 13, ajustes de vídeo 5;o remendo atrasaria o vídeo
+64 Color Palette Test (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Ace of Aces (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Action Fighter (BR);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;0;cores 16, ajustes de vídeo 1;16;16;;
+Action Fighter (J) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;1;cores 15, ajustes de vídeo 4;16;16;;
+Action Fighter (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;7;cores 9, ajustes de vídeo 2;16;16;;
+Addams Family, The (UE) [!];Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;0;cores 12, ajustes de vídeo 11, imagem 3;16;5;ajustes de vídeo 11;sem espaço livre no jogo para o remendo
+Aerial Assault (BR);Master System;256;Ainda erra;não guarda;remendo das cores e de parte dos ajustes;16;11;cores 4, ajustes de vídeo 4;16;11;ajustes de vídeo 5;o espaço livre fica fora do alcance do remendo
+Aerial Assault (UE) [!];Master System;256;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;10;cores 4, ajustes de vídeo 2;16;13;ajustes de vídeo 3;
+After Burner (UE) [!];Master System;512;Melhorou;não guarda;remendo das cores e dos ajustes;16;7;cores 9, ajustes de vídeo 8;16;14;ajustes de vídeo 2;
+After Burner (UE) [!];Master System;512;Ainda erra;não guarda;remendo das cores e dos ajustes;16;11;cores 4, ajustes de vídeo 5;16;12;ajustes de vídeo 4;o remendo não acompanhou as cores do jogo
+Air Rescue (BR);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;13;cores 3, ajustes de vídeo 3;16;16;;
+Air Rescue (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 3, ajustes de vídeo 3;16;16;;
+Aladdin (BR) (Saty) (T2.0);Master System;512;Ainda erra;não guarda;nenhuma;16;8;ajustes de vídeo 8;16;8;ajustes de vídeo 8;o jogo manda as cores por código que roda na memória
+Aladdin (UE) [!];Master System;512;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Aladdin (UE) [T+Fre_GenerationIX];Master System;512;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;13;ajustes de vídeo 3;16;16;;
+Aleste (JUE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11;16;16;;
+Alex Kidd - High-Tech World (BR);Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;9;ajustes de vídeo 7;16;16;;
+Alex Kidd - High-Tech World (USA, Europe);Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;3;ajustes de vídeo 13;16;16;;
+Alex Kidd - The Lost Stars (UE) [!];Master System;256;Quase sempre certo;guarda;nenhuma;16;15;ajustes de vídeo 1;16;15;ajustes de vídeo 1;sem espaço livre no jogo para o remendo
+Alex Kidd BMX Trial (UE) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;13;ajustes de vídeo 3;16;16;;
+Alex Kidd in High Tech World (UE) [T+Ger1.00_Star-trans];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;8;ajustes de vídeo 8;16;16;;
+Alex Kidd in Miracle World (BR);Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Alex Kidd in Miracle World (BR) [pause];Master System;256;Sem save state;;;;;;;;;arquivo já modificado com pause
+Alex Kidd in Miracle World (Brazil) [p1][!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Alex Kidd in Miracle World (Brazil) [p1][!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Alex Kidd in Miracle World (J) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;4;cores 11, ajustes de vídeo 9;16;4;cores 11, ajustes de vídeo 9;sem espaço livre no jogo para o remendo
+Alex Kidd in Miracle World (UE) [T-Por];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Alex Kidd in Miracle World (UE) [T+Fre];Master System;191;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Alex Kidd in Miracle World (UE) [T+Ita1.0];Master System;252;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Alex Kidd in Miracle World (USA);Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Alex Kidd in Shinobi World (BR);Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Alex Kidd in Shinobi World (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+ALF (UE) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;3;cores 13;16;3;cores 13;sem espaço livre no jogo para o remendo
+Alien 3 (UE) [!];Master System;256;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;8;cores 7, ajustes de vídeo 7;16;10;ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Alien Storm (UE) [!];Master System;256;Certo;guarda;remendo das cores e dos ajustes;16;16;;8;8;;
+Alien Storm (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;4;cores 8, ajustes de vídeo 12;16;16;;
+Alien Syndrome (BR);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Alien Syndrome (Japan);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Alien Syndrome (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Alien Syndrome (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Altered Beast (BR);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;5;cores 11;16;16;;
+Altered Beast (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;12;cores 4, ajustes de vídeo 4, imagem 2;16;16;;
+Altered Beast (UE) [!];Master System;256;Certo;guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+American Baseball (JE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;2;cores 14;16;16;;
+American Pro Football (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ancient Ys Vanished Omen (Japan);Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Ancient Ys Vanished Omen (USA, Europe);Master System;256;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Andre Agassi Tennis (BR);Master System;256;Ainda erra;não guarda;nenhuma;12;0;cores 12, ajustes de vídeo 11;12;0;cores 12, ajustes de vídeo 11;sem espaço livre no jogo para o remendo
+Andre Agassi Tennis (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;11;6;cores 5;11;6;cores 5;sem espaço livre no jogo para o remendo
+Anmitsu Hime (J) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;7;cores 9, ajustes de vídeo 8;16;16;;
+Arcade Smash Hits (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;0;cores 16;16;16;;
+Argos no Juujiken (BR);Master System;128;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Argos no Juujiken (Japan);Master System;128;Certo;não guarda;não precisou;16;16;;16;16;;
+Ariel - The Little Mermaid (Brazil);Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Ashura (J) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10;16;16;;
+Assault City - Light Phaser Version (U) [!];Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;1;cores 15, ajustes de vídeo 3;16;16;;
+Assault City (Europe);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;2;cores 14, ajustes de vídeo 5;16;16;;
+Asterix (Europe) (En,Fr) (v1.1);Master System;512;Corrigido;guarda;remendo das cores e dos ajustes;16;4;cores 4, ajustes de vídeo 11;16;16;;
+Asterix (UE) [!];Master System;512;Corrigido;guarda;remendo das cores e dos ajustes;16;4;cores 10, ajustes de vídeo 12;16;16;;
+Asterix and the Great Rescue (Europe) (En,Fr,De,Es,It);Master System;512;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Asterix and the Secret Mission (UE) [!];Master System;512;Ainda erra;não guarda;nenhuma;16;5;cores 2, ajustes de vídeo 11;16;5;cores 2, ajustes de vídeo 11;sem espaço livre no jogo para o remendo
+Astro Flash (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Astro Warrior (UE) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;10;cores 6, ajustes de vídeo 6;16;10;cores 6, ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Astro Warrior & Pit Pot (UE) [!];Master System;128;Melhorou;não guarda;remendo dos ajustes de vídeo;16;4;cores 12;16;6;cores 10;o remendo não acompanhou as cores do jogo
+Ayrton Senna's Super Monaco GP II (Europe);Master System;512;Ainda erra;não guarda;nenhuma;16;10;ajustes de vídeo 6;16;10;ajustes de vídeo 6;
+Ayrton Senna's Super Monaco GP II (Europe);Master System;512;Certo;não guarda;não precisou;16;16;;16;16;;
+Aztec Adventure - The Golden Road to Paradise (UE) [!];Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;9;cores 6, ajustes de vídeo 2;16;14;ajustes de vídeo 2;
+Back to the Future 3 (UE) [!];Master System;256;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Back to the Future Part II (Europe);Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Baku Baku Animals (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Bank Panic (SG-1000) [!];SG-1000;32;Corrigido;guarda;lê a cópia que o jogo guarda;13;8;ajustes de vídeo 5;13;13;;
+Bank Panic (UE) [!];Master System;32;Ainda erra;não guarda;nenhuma;16;11;ajustes de vídeo 5;16;11;ajustes de vídeo 5;o remendo atrasaria o vídeo
+Basket Ball Nightmare (UE) [!];Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Batman Returns (UE);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;13;cores 3;16;16;;
+Battle Out Run (UE) [!];Master System;256;Quase sempre certo;guarda;nenhuma;16;15;ajustes de vídeo 1;16;15;ajustes de vídeo 1;
+Battlemaniacs (Brazil);Master System;256;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;4;cores 12, ajustes de vídeo 10;16;6;ajustes de vídeo 10;
+Black Belt (BR);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11, ajustes de vídeo 11;16;16;;
+Black Belt (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11, ajustes de vídeo 11;16;16;;
+Black Onyx, The (SG-1000) [!];SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Blade Eagle 3D (BR);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;3;cores 12, ajustes de vídeo 6;16;16;;
+Blade Eagle 3D (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;2;cores 8, ajustes de vídeo 10;16;16;;
+Bock's Birthday 2002 by Maxim (PD);Master System;80;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Bock's Birthday 2003 by Maxim (PD);Master System;80;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Bomb Jack (SG-1000);SG-1000;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Bomber Raid (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Bonanza Bros (UE) [!];Master System;256;Melhorou;não guarda;remendo dos ajustes de vídeo;16;3;cores 8, ajustes de vídeo 11;16;8;cores 8;o remendo não cabe na ficha
+Bonanza Bros (UE) [!];Master System;256;Melhorou;não guarda;remendo dos ajustes de vídeo;16;10;cores 3, ajustes de vídeo 6;16;14;cores 2;
+Bonanza Bros. (BR);Master System;256;Melhorou;não guarda;remendo dos ajustes de vídeo;16;7;cores 7, ajustes de vídeo 5;16;9;cores 7;o remendo não cabe na ficha
+Bonkers Wax Up! (Brazil);Master System;512;Corrigido;não guarda;remendo das cores e dos ajustes;16;8;cores 8, ajustes de vídeo 4;16;16;;
+Borderline (SG-1000);SG-1000;16;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Borgman (JUE) [!];Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;2;cores 12, ajustes de vídeo 13;16;16;;
+Bram Stoker's Dracula (BR);Master System;256;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;0;cores 16, ajustes de vídeo 4;16;13;ajustes de vídeo 3;
+Bram Stoker's Dracula (Europe);Master System;256;Corrigido;não guarda;remendo das cores e de parte dos ajustes;16;1;cores 15, ajustes de vídeo 2;16;16;;
+Bubble Bobble (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Bubble Bobble (UE) [T+Fre];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Buggy Run (UE) [!];Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;16;12;ajustes de vídeo 4;16;14;ajustes de vídeo 2;
+California Games (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;11;cores 2, ajustes de vídeo 4;16;11;cores 2, ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+California Games (UE) [T+Por];Master System;256;Ainda erra;não guarda;nenhuma;16;11;cores 1, ajustes de vídeo 4;16;11;cores 1, ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+California Games 2 (UE) [!];Master System;256;Sem save state;;;;;;;;;teste do comando não passou
+Captain Silver (Japan, Europe);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;8;cores 7, ajustes de vídeo 4;16;16;;
+Captain Silver (U) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 5, ajustes de vídeo 4;16;16;;
+Casino Games (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;3;cores 12, ajustes de vídeo 10;16;16;;
+Castelo Ra-Tim-Bum (Brazil);Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;6;cores 10;16;16;;
+Castle of Illusion Starring Mickey Mouse (BR);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;9;cores 4, ajustes de vídeo 5;16;16;;
+Castle of Illusion Starring Mickey Mouse (BR);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;5;cores 11, ajustes de vídeo 1;16;16;;
+Castle of Illusion Starring Mickey Mouse (Europe);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;10;cores 6, ajustes de vídeo 3;16;16;;
+Castle, The (SG-1000);SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Champion Baseball (SG-1000);SG-1000;16;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Champion Billards (SG-1000) [!];SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Champion Pro Wrestling (SG-1000) [!];SG-1000;32;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Champion Soccer (SG-1000);SG-1000;16;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Champions of Europe (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;12;cores 4, ajustes de vídeo 4;16;12;cores 4, ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+Championship Golf (SG-1000);SG-1000;32;Certo;não guarda;nenhuma;8;8;;8;8;;
+Championship Hockey (UE) [!];Master System;256;Quase sempre certo;não guarda;nenhuma;16;13;ajustes de vídeo 3;16;13;ajustes de vídeo 3;sem espaço livre no jogo para o remendo
+Chapolim x Dracula - Um Duelo Assustador (Brazil);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 4, ajustes de vídeo 12;16;16;;
+Cheese Cat-astrophe Starring Speedy Gonzales (Europe) (En,Fr,De,Es);Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;16;0;cores 16, ajustes de vídeo 4;16;15;ajustes de vídeo 1;
+Chkstate Demo by Dave (PD);Master System;256;Poucos testes;não guarda;nenhuma;0;0;;0;0;;o remendo não acompanhou as cores do jogo
+Choplifter (BR);Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Choplifter (Japan) (Proto);Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Choplifter (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Choplifter (UE) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Chuck Rock (Europe);Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;10;3;cores 7;10;9;ajustes de vídeo 1;
+Chuck Rock 2 (UE) [!];Master System;512;Certo;guarda;lê a cópia que o jogo guarda;1;0;cores 1;4;4;;
+Chuck Rock II - Son of Chuck (Brazil);Master System;512;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;7;5;cores 2;4;4;;
+Circuit, The (J) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Cloud Master (BR);Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;11;cores 5;16;16;;
+Cloud Master (JUE);Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;11;ajustes de vídeo 5;16;16;;
+Cloud Master (JUE);Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;14;cores 2;16;16;;
+Color & Switch Test (Japan) (v1.3);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Columns (BR);Master System;128;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Columns (USA, Europe);Master System;128;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Comical Machine Gun Joe (Japan);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Congo Bongo (SG-1000);SG-1000;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Cool Spot (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 11, ajustes de vídeo 6;16;16;;
+Copyright Violation by Heliophobe (PD);Master System;64;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Cosmic Spacehead (UE) [!];Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Cyber Shinobi (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;12;cores 4, ajustes de vídeo 2;16;12;cores 4, ajustes de vídeo 2;o remendo atrasaria o vídeo
+Cyber Shinobi (UE) [T+Fre];Master System;256;Certo;não guarda;nenhuma;16;16;;16;16;;
+Cyborg Hunter (BR);Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;7;cores 5, ajustes de vídeo 9;16;16;;
+Cyborg Hunter (UE) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;2;cores 6, ajustes de vídeo 14;16;16;;
+Cyborg Hunter (UE) [T+Ita1.00];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;5;cores 3, ajustes de vídeo 9;16;16;;
+Daffy Duck in Hollywood (UE) [!];Master System;512;Ainda erra;não guarda;só evita salvar no meio do desenho;16;1;cores 12, ajustes de vídeo 15, imagem 1;16;1;cores 12, ajustes de vídeo 14;sem espaço livre no jogo para o remendo
+Daffy Duck in Hollywood (UE) [!];Master System;512;Ainda erra;não guarda;só evita salvar no meio do desenho;16;2;cores 11, ajustes de vídeo 14, imagem 3;16;1;cores 15, ajustes de vídeo 14;sem espaço livre no jogo para o remendo
+Damiana (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Danan the Jungle Fighter (BR) (T3.1);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Danan the Jungle Fighter (UE) [!];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;9;cores 7, ajustes de vídeo 1;16;16;;
+Dead Angle (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Deep Duck Trouble Starring Donald Duck (Europe);Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;4;cores 12;16;16;;
+Desert Speedtrap Starring Road Runner and Wile E. Coyote (Europe) (En,Fr,De,Es,It);Master System;256;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Desert Strike (UE) [!];Master System;512;Ainda erra;guarda;lê a cópia que o jogo guarda;16;2;cores 13, ajustes de vídeo 14;16;2;ajustes de vídeo 14;o jogo manda as cores por código que roda na memória
+Dick Tracy (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;9;cores 4, ajustes de vídeo 3;16;16;;
+Dinobasher Starring Bignose the Caveman (Europe) (Proto);Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Dodgeball King (Korean);Master System;432;Poucos testes;não guarda;nenhuma;0;0;;0;0;;sem memória livre para a cópia
+Doki Doki Penguin Land - Uchuu Daibouken (Japan);Master System;128;Ainda erra;não guarda;nenhuma;16;6;cores 10;16;6;cores 10;o remendo não acompanhou as cores do jogo
+Double Dragon (UE) [!];Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;10;cores 6;16;16;;
+Double Hawk (UE) [!];Master System;256;Melhorou;guarda;remendo das cores e dos ajustes;16;7;cores 8, imagem 1;16;15;imagem 1;
+Double Target (J) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 12, ajustes de vídeo 6;16;16;;
+Dr. Robotnik's Mean Bean Machine (Europe);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;9;cores 7, ajustes de vídeo 1;16;16;;
+Dragon - The Bruce Lee Story (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;2;cores 11, ajustes de vídeo 2, imagem 2;15;15;;
+Dragon Crystal (UE) [!];Master System;128;Quase sempre certo;guarda;nenhuma;16;15;ajustes de vídeo 1;16;15;ajustes de vídeo 1;o remendo atrasaria o vídeo
+Dragon Wang (SG-1000) (Ver-A);SG-1000;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Dragon Wang (SG-1000) (Ver-B);SG-1000;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Drol (SG-1000);SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Dynamite Duke (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Dynamite Duke (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Dynamite Dux (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;10;cores 6;16;16;;
+Dynamite Headdy (Brazil);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+E-SWAT - City Under Siege (USA, Europe) (Easy Version);Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;1;cores 15, ajustes de vídeo 1;16;15;ajustes de vídeo 1;
+E-SWAT - City Under Siege (USA, Europe) (Hard Version);Master System;256;Melhorou;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;7;cores 9, ajustes de vídeo 3;16;15;ajustes de vídeo 1;
+Earthworm Jim (Brazil);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ecco - The Tides of Time (Brazil);Master System;512;Corrigido;não guarda;remendo das cores e dos ajustes;16;8;cores 8;16;16;;
+Ecco the Dolphin (UE);Master System;512;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Elevator Action (SG-1000) [!];SG-1000;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;ajustes de vídeo 2;16;16;;
+Elite Gaiden V0.1.8 by Ricardo Bittencourt (PD);Master System;16;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Enduro Racer (J);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;5;cores 8, ajustes de vídeo 5;16;16;;
+Enduro Racer (UE) [T+Por];Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;ajustes de vídeo 8;16;16;;
+Enduro Racer (USA, Europe);Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;cores 3, ajustes de vídeo 5;16;16;;
+European SMS BIOS (Sonic the Hedgehog) (E) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Excellent Dizzy Collection, The (USA, Europe) (En,Fr,De,Es,It) (Proto);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Exerion (SG-1000) [!];SG-1000;16;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+F-16 Fighting Falcon (J) [!];Master System;32;Certo;não guarda;só evita salvar no meio do desenho;16;16;;16;16;;
+F-16 Fighting Falcon (UE) [!];Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+F-16 Fighting Falcon (USA);Master System;32;Ainda erra;não guarda;remendo das cores e dos ajustes;16;10;cores 6;16;11;imagem 5;
+F1 (Europe);Master System;256;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Family Games (Japan);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 12, imagem 1;16;16;;
+Fantastic Dizzy (Europe) (En,Fr,De,Es,It);Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Fantasy Zone - The Maze (USA, Europe);Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;13;cores 3;16;16;;
+Fantasy Zone (Japan);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 6, ajustes de vídeo 10, imagem 2;16;16;;
+Fantasy Zone (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;9;cores 4, ajustes de vídeo 5;16;16;;
+Fantasy Zone II - The Tears of Opa-Opa (J) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Fantasy Zone II - The Tears of Opa-Opa (USA, Europe);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Felipe em Acao (Brazil);Master System;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Ferias Frustradas do Picapau (Brazil);Master System;512;Corrigido;guarda;remendo das cores e de parte dos ajustes;16;4;cores 12;16;16;;
+FIFA International Soccer (Brazil) (En,Es,Pt);Master System;512;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;0;cores 15, ajustes de vídeo 5;16;11;ajustes de vídeo 5;o remendo não acompanhou as cores do jogo
+Final Bubble Bobble (J) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Final Bubble Bobble (J) [T+Spa100_pkt];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Fire & Forget 2 (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Fire & Ice (Brazil);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;8;cores 8, ajustes de vídeo 1;16;16;;
+Flash, The (UE) [!];Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;5;cores 10, ajustes de vídeo 7, imagem 2;16;10;ajustes de vídeo 6, imagem 1;sem espaço livre no jogo para o remendo
+Flicky (SG-1000);SG-1000;32;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Flicky (SG-1000) [b1];Master System;32;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;12;ajustes de vídeo 4;16;16;;
+Flintstones, The (UE) [!];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;0;cores 16;16;16;;
+Forgotten Worlds (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;ajustes de vídeo 2;16;16;;
+Fri For Fransk! V1.02 by Mark Klemp (PD);Master System;32;Certo;não guarda;nenhuma;12;12;;12;12;;
+FudeBrowser - BrMSX (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - BrSMS (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Chrissy M Picture by Newo (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Expo SALT Logo (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Goatse Picture by Newo (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - How Do They Do That With HTML (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Jiraiya (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Never (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Newo (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Sandy Style Picture by Newo (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Shurato (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Skybaby's SMS List (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+FudeBrowser - Winnie Cooper (SG-1000) (PD);SG-1000;64;Certo;não guarda;não precisou;16;16;;16;16;;
+Fushigi no Oshiro Pit Pot (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+G-Loc Air Battle (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Gain Ground (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Gain Ground (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Galactic Protector (UE) [!];Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;2;cores 13, ajustes de vídeo 7;16;11;cores 3, ajustes de vídeo 5;
+Galaxy Force (Europe);Master System;512;Ainda erra;não guarda;nenhuma;16;10;cores 6;16;10;cores 6;o remendo atrasaria o vídeo
+Galaxy Force (UE) [!];Master System;512;Corrigido;não guarda;remendo só das cores;16;12;cores 4;16;16;;
+Game Box Serie Esportes Radicais (Brazil);Master System;256;Certo;não guarda;nenhuma;16;16;;16;16;;
+Gangster Town (UE) [!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Gauntlet (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;10;cores 6;16;16;;
+Genesis 6 Button Controller Test by Charles MacDonald (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+George Foreman's KO Boxing (Europe);Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Geraldinho (Brazil);Master System;32;Sem save state;;;;;;;;;só cabe o pause simples
+GG Hi-Res Graphics Demo by Charles McDonald (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Ghost House (BR);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 1, ajustes de vídeo 10;16;16;;
+Ghost House (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ghost House (UE) [!];Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 8, ajustes de vídeo 9;16;16;;
+Ghostbusters (UE) [!];Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;13;cores 3;16;16;;
+Ghouls'n Ghosts (USA, Europe);Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Global Defense (UE) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Global Gladiators (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;8;cores 7, ajustes de vídeo 8, imagem 1;16;8;cores 7, ajustes de vídeo 8, imagem 1;sem espaço livre no jogo para o remendo
+Gokuaku Doumei Dump Matsumoto (J) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;6;cores 10;16;6;cores 10;
+Golden Axe (UE) [!];Master System;512;Quase sempre certo;não guarda;nenhuma;16;13;cores 3;16;13;cores 3;o remendo atrasaria o vídeo
+Golden Axe Warrior (BR);Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Golden Axe Warrior (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Golden Axe Warrior (UE) [T+Fre_Haruney];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Golden Axe Warrior (UE) [T+Ger0.82_Taurus];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Golden Axe Warrior (UE) [T+Por];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Golden Axe Warrior (UE) [T+Spa100_pkt];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Golfamania (Europe);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;12;ajustes de vídeo 4;16;16;;
+Golgo 13 (SG-1000);SG-1000;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Golvellius - Valley of Doom (J);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;1;cores 14, ajustes de vídeo 14, imagem 1;16;16;;
+Golvellius - Valley of Doom (UE) [!];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;1;cores 12, ajustes de vídeo 4, imagem 2;16;16;;
+Golvellius - Valley of Doom (UE) [T+Fre_floflo];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;4;cores 9, ajustes de vídeo 10, imagem 1;16;16;;
+Golvellius - Valley of Doom (UE) [T+Ger1.00_Star-trans];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;5;cores 10, ajustes de vídeo 10, imagem 1;16;16;;
+Golvellius (BR);Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;cores 7, ajustes de vídeo 7, imagem 1;16;16;;
+GoodAdvice by Nicolas Warren (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+GP Rider (Europe);Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;16;1;cores 15;16;15;cores 1;
+GP World (SG-1000) [!];SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Great Baseball (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Great Baseball (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 13;16;16;;
+Great Basketball (UE) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Great Football (UE) [!];Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;1;cores 13, ajustes de vídeo 5;15;11;cores 4;
+Great Golf (J) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;2;cores 7, ajustes de vídeo 14;16;16;;
+Great Golf (UE) [!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Great Ice Hockey (UE) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Great Ice Hockey (USA);Master System;64;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Great Soccer (Europe);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Great Soccer (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Great Tennis (Japan);Master System;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Great Volleyball (J) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;9;cores 7, ajustes de vídeo 7;16;9;cores 7, ajustes de vídeo 7;sem espaço livre no jogo para o remendo
+Great Volleyball (UE) [!];Master System;128;Certo;não guarda;nenhuma;16;16;;16;16;;
+Gulkave (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+H.E.R.O. (SG-1000);SG-1000;32;Certo;guarda;não precisou;16;16;;16;16;;
+Haja no Fuuin (J) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10, ajustes de vídeo 3;16;16;;
+Hang-On (J) [!];Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;0;cores 16;16;16;;
+Hang-On (UE) [!];Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;1;cores 15;16;16;;
+Hang-On (UE) [!];Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11;16;16;;
+Hang-On (UE) [T+Por];Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11;16;16;;
+Hang-On & Astro Warrior (USA);Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;0;cores 16, ajustes de vídeo 2;16;14;ajustes de vídeo 2;
+Hang-On & Safari Hunt (UE) [!];Master System;128;Certo;não guarda;não precisou;16;16;;16;16;;
+Hang-On 2 (SG-1000);SG-1000;32;Ainda erra;guarda;lê a cópia que o jogo guarda;16;4;imagem 12;16;4;imagem 12;
+Happy Looser by Zoop (PD);Master System;32;Ainda erra;não guarda;nenhuma;16;4;cores 12, ajustes de vídeo 10;16;4;cores 12, ajustes de vídeo 10;o remendo atrasaria o vídeo
+Heavyweight Champ (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e de parte dos ajustes;16;15;cores 1;16;16;;
+Heroes of the Lance (UE) [!];Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;11;cores 5;16;16;;
+High School Kimengumi (J) [!];Master System;128;Certo;não guarda;remendo das cores e de parte dos ajustes;16;16;;16;16;;
+Hokuto no Ken (J) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;8;cores 7, ajustes de vídeo 8;16;16;;
+Home Alone (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;2;cores 11, ajustes de vídeo 5, imagem 4;16;2;cores 11, ajustes de vídeo 5, imagem 4;sem espaço livre no jogo para o remendo
+Hook (UE) (Proto) [!];Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Hook (UE) (Proto) [T+Por];Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Hoshi wo Sagasite (The Story of Mio) (J) [!];Master System;256;Quase sempre certo;não guarda;só evita salvar no meio do desenho;16;12;cores 4;16;13;cores 3;sem espaço livre no jogo para o remendo
+Hustle Chummy (SG-1000) [!];SG-1000;16;Poucos testes;não guarda;não precisou;2;2;;2;2;;
+Hyper Sports (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Impossible Mission (UE) [!];Master System;128;Quase sempre certo;não guarda;só evita salvar no meio do desenho;5;4;cores 1;10;9;cores 1;sem espaço livre no jogo para o remendo
+Incredible Crash Dummies, The (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11, ajustes de vídeo 11;16;16;;
+Incredible Hulk, The (UE) [!];Master System;512;Ainda erra;não guarda;nenhuma;16;1;cores 12, ajustes de vídeo 9, imagem 2;16;1;cores 12, ajustes de vídeo 9, imagem 2;sem espaço livre no jogo para o remendo
+Indiana Jones and the Last Crusade (UE) [!];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;12;cores 4;16;16;;
+Interactive Sprite Test (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Interrupt Test (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+James 'Buster' Douglas Knockout Boxing (USA);Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;8;cores 8, ajustes de vídeo 1;16;15;ajustes de vídeo 1;
+James Bond 007 - The Duel (BR);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+James Bond 007 - The Duel (Brazil);Master System;256;Ainda erra;não guarda;nenhuma;16;2;cores 12, ajustes de vídeo 3;16;2;cores 12, ajustes de vídeo 3;sem memória livre para a cópia
+James Bond 007 - The Duel (E);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+James Bond 007 (SG-1000) [!];SG-1000;16;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;10;ajustes de vídeo 6;16;16;;
+James Pond 2 - Codename Robocod (UE) [!];Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;cores 8;16;16;;
+Japanese SMS BIOS v2.1 (J) [!];Master System;8;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Joe Montana Football (USA, Europe);Master System;256;Ainda erra;não guarda;remendo das cores e de parte dos ajustes;16;0;cores 15, ajustes de vídeo 16;16;1;ajustes de vídeo 15;sem espaço livre no jogo para o remendo
+Jogos de Verao 2 (Brazil) [!];Master System;256;Sem save state;;;;;;;;;teste do comando não passou
+Jornada do Mymo II (Psycho Fox Hack);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Jungle Book, The (BR)(1);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 13, ajustes de vídeo 8;16;16;;
+Jungle Book, The (BR)(1);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 11, ajustes de vídeo 8;16;16;;
+Jungle Book, The (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 11, ajustes de vídeo 5;16;16;;
+Jurassic Park (UE) [!];Master System;512;Sem save state;;;;;;;;;só cabe o pause simples
+Kenseiden (BR);Master System;256;Ainda erra;não guarda;nenhuma;16;10;ajustes de vídeo 6;16;10;ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Kenseiden (J) [!];Master System;256;Certo;não guarda;nenhuma;16;16;;16;16;;
+Kenseiden (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;cores 1, ajustes de vídeo 2;16;16;;
+Kenseiden (UE) [!];Master System;256;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Kenseiden (UE) [T+Fre];Master System;256;Ainda erra;não guarda;remendo das cores e dos ajustes;16;13;ajustes de vídeo 3;16;12;ajustes de vídeo 4;
+Kenseiden (UE) [T+Por];Master System;256;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+King's Quest - Quest for the Crown (USA);Master System;128;Certo;não guarda;nenhuma;11;11;;11;11;;
+Klax (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10;16;16;;
+Krusty's Fun House (Europe);Master System;256;Ainda erra;não guarda;só evita salvar no meio do desenho;16;3;cores 11, ajustes de vídeo 11;16;2;cores 13, ajustes de vídeo 7;sem espaço livre no jogo para o remendo
+Kujakuou (J) [!];Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;5;cores 11;16;16;;
+Kung Fu Kid (UE) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;5;cores 11;16;5;cores 11;o remendo atrasaria o vídeo
+Land of Illusion Starring Mickey Mouse (Europe);Master System;512;Ainda erra;guarda;remendo das cores e de parte dos ajustes;16;11;cores 2, ajustes de vídeo 5;16;12;ajustes de vídeo 4;o jogo manda as cores de um jeito que o gerador não trata
+Laser Ghost (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;8;cores 5, ajustes de vídeo 5;16;8;cores 5, ajustes de vídeo 5;o remendo atrasaria o vídeo
+Legend of Illusion Starring Mickey Mouse (Brazil);Master System;512;Corrigido;não guarda;remendo das cores e dos ajustes;16;5;cores 9, ajustes de vídeo 10;16;16;;
+Lemmings (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;15;4;cores 11, ajustes de vídeo 3;15;15;;
+Lenda da Ilusão (BR) (T3.0);Master System;512;Ainda erra;não guarda;nenhuma;16;3;cores 9, ajustes de vídeo 8;16;3;cores 9, ajustes de vídeo 8;sem espaço livre no jogo para o remendo
+Line of Fire (UE) [!];Master System;512;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;7;ajustes de vídeo 9;16;16;;
+Lion King, The (UE) [!];Master System;512;Corrigido;guarda;remendo das cores e dos ajustes;16;5;cores 9, ajustes de vídeo 5, imagem 1;16;16;;
+Loderunner (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Loderunner (SG-1000) [a1];SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Loletta no Syouzou (J) [!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Lord of the Sword (J) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 12, ajustes de vídeo 12;16;16;;
+Lord of the Sword (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;0;cores 16, ajustes de vídeo 16;16;16;;
+Lord of the Sword (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 13, ajustes de vídeo 13;16;16;;
+Lucky Dime Caper Starring Donald Duck, The (UE) [!];Master System;256;Ainda erra;guarda;lê a cópia que o jogo guarda;16;4;ajustes de vídeo 12;16;4;ajustes de vídeo 12;sem espaço livre no jogo para o remendo
+Lucky Dime Caper Starring Donald Duck, The (UE) [!];Master System;256;Ainda erra;guarda;lê a cópia que o jogo guarda;16;6;ajustes de vídeo 10;16;7;ajustes de vídeo 9;sem espaço livre no jogo para o remendo
+Maechiko's Omikuji (SG-1000) (PD);SG-1000;16;Sem save state;;;;;;;;;início do jogo não reconhecido
+Maechiko's S_Sniper (SG-1000) (PD);SG-1000;16;Sem save state;;;;;;;;;início do jogo não reconhecido
+Magic Drive Plus BIOS [!];Master System;8;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Mahjong Sengoku Jidai (J) [!];Master System;128;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;2;cores 14, ajustes de vídeo 3;16;16;;
+Makai Retsuden (J) [!];Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;6;cores 9, ajustes de vídeo 2;16;12;ajustes de vídeo 4;o remendo atrasaria o vídeo
+Marble Madness (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;15;8;cores 7, ajustes de vídeo 4;15;8;cores 7, ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+Marble Madness (UE) [T+Spa100_sinister];Master System;256;Certo;não guarda;nenhuma;9;9;;9;9;;
+Marksman Shooting & Trap Shooting (USA);Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Master Mario Bros (Teddy Boy Hack);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;9;4;cores 5, ajustes de vídeo 2;9;9;;
+Master Mega Man (Brazil) [o1];Master System;256;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Master of Darkness (BR);Master System;256;Quase sempre certo;guarda;lê a cópia que o jogo guarda;16;13;ajustes de vídeo 3;16;13;ajustes de vídeo 3;
+Master of Darkness (UE) [!];Master System;256;Quase sempre certo;guarda;nenhuma;16;14;ajustes de vídeo 2;16;14;ajustes de vídeo 2;sem espaço livre no jogo para o remendo
+Master Zelda (Brazil) (Teddy Boy Hack);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Masters of Combat (UE) [!];Master System;256;Quase sempre certo;não guarda;nenhuma;16;15;imagem 1;16;15;imagem 1;
+Maze Hunter 3-D (USA, Europe);Master System;128;Melhorou;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;3;cores 13, ajustes de vídeo 4;16;15;ajustes de vídeo 1;
+Maze Walker (J) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;9;cores 6, ajustes de vídeo 1;16;16;;
+Megumi Rescue (J) [!];Master System;128;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;7;cores 9;16;16;;
+Mercs (UE) [!];Master System;512;Ainda erra;não guarda;só evita salvar no meio do desenho;16;9;cores 6, ajustes de vídeo 7;16;10;cores 5, ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Michael Jackson's Moonwalker (USA, Europe);Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Mick & Mack As The Global Gladiators (UE) [o1];Master System;512;Ainda erra;não guarda;nenhuma;16;4;cores 10, ajustes de vídeo 10, imagem 4;16;4;cores 10, ajustes de vídeo 10, imagem 4;sem espaço livre no jogo para o remendo
+Mickey's Ultimate Challenge (Brazil);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Micro Machines (Europe);Master System;256;Sem save state;;;;;;;;;só cabe o pause simples
+Miracle Warriors - Seal of the Dark Lord (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 12, ajustes de vídeo 9;16;16;;
+Missile Defense 3D (UE) [!];Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;11;cores 5;16;16;;
+Monaco GP (SG-1000);SG-1000;40;Certo;não guarda;não precisou;16;16;;16;16;;
+Monica 3 (WonderBoy in MW Hack);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Monica no Castelo do Dragao (Brazil);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;12;cores 4, ajustes de vídeo 4;16;16;;
+Monica no Castelo do Dragao (Brazil);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;cores 2;16;16;;
+Monopoly (U) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Monopoly (USA, Europe);Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Montezuma's Revenge Featuring Panama Joe (USA);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;1;cores 15, ajustes de vídeo 1;16;16;;
+Mortal Kombat (BR);Master System;512;Ainda erra;não guarda;nenhuma;16;2;cores 14, ajustes de vídeo 9, imagem 1;16;2;cores 14, ajustes de vídeo 9, imagem 1;sem espaço livre no jogo para o remendo
+Mortal Kombat (UE) [!];Master System;512;Ainda erra;não guarda;nenhuma;16;3;cores 12, ajustes de vídeo 8;16;3;cores 12, ajustes de vídeo 8;sem espaço livre no jogo para o remendo
+Mortal Kombat 2 (UE) [!];Master System;512;Melhorou;não guarda;só evita salvar no meio do desenho;16;3;cores 11, ajustes de vídeo 12, imagem 2;16;5;cores 8, ajustes de vídeo 11;sem espaço livre no jogo para o remendo
+Mortal Kombat 3 (Brazil);Master System;512;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;1;cores 15, ajustes de vídeo 4;16;16;;
+Ms. Pac-man (UE) [!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Music Station V1.6 (SG-1000) [!];SG-1000;512;Certo;guarda;não precisou;16;16;;16;16;;
+My Hero (UE) [!];Master System;32;Quase sempre certo;não guarda;nenhuma;16;14;cores 2, ajustes de vídeo 1;16;14;cores 2, ajustes de vídeo 1;
+N-Sub (SG-1000);SG-1000;16;Certo;não guarda;não precisou;16;16;;16;16;;
+Nekyuu Kousien (J) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;9;cores 7;16;16;;
+New Zealand Story, The (UE) [!];Master System;256;Ainda erra;não guarda;só evita salvar no meio do desenho;16;12;cores 4, ajustes de vídeo 4;16;12;cores 4, ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+Nihonshi Ninpyou (SC-3000) [!];SC-3000;16;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ninja Gaiden (BR);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;10;ajustes de vídeo 6;16;16;;
+Ninja Gaiden (Europe);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;3;ajustes de vídeo 13;16;16;;
+Ninja Gaiden (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;1;ajustes de vídeo 15;16;16;;
+Ninja Gaiden (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;3;ajustes de vídeo 13;16;16;;
+Ninja Gaiden (UE) [T+Fre];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;4;ajustes de vídeo 12;16;16;;
+Ninja Princess (SG-1000);SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ninja, The (Japan);Master System;128;Ainda erra;não guarda;nenhuma;16;10;cores 6, ajustes de vídeo 3;16;10;cores 6, ajustes de vídeo 3;o jogo manda as cores de um jeito que o gerador não trata
+Ninja, The (UE) [!];Master System;128;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;10;cores 6;14;12;cores 2;
+Not Only Words (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Olympic Gold (PT);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Only Words by Mike Gordon (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Opa Opa (J);Master System;128;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Operation Wolf (Europe);Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;4;cores 10, ajustes de vídeo 8;16;6;ajustes de vídeo 10;sem espaço livre no jogo para o remendo
+Operation Wolf (U) [T+Fre];Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;1;cores 15, ajustes de vídeo 12;16;6;ajustes de vídeo 10;sem espaço livre no jogo para o remendo
+Orguss (SG-1000);SG-1000;32;Certo;guarda;não precisou;16;16;;16;16;;
+Ottifants, The (UE) [!];Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;7;cores 7, ajustes de vídeo 4;16;16;;
+Out Run Europa (Europe);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;11;cores 5;16;16;;
+OutRun (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;3;cores 13, ajustes de vídeo 13;16;3;cores 13, ajustes de vídeo 13;sem espaço livre no jogo para o remendo
+OutRun (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;3;cores 13, ajustes de vídeo 11;16;3;cores 13, ajustes de vídeo 11;sem espaço livre no jogo para o remendo
+OutRun 3D (U) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;10;cores 6, ajustes de vídeo 2;16;10;cores 6, ajustes de vídeo 2;o jogo manda as cores por código que roda na memória
+Pac Mania (UE) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Pacar (SG-1000);SG-1000;16;Certo;não guarda;não precisou;16;16;;16;16;;
+Pachinko 2 (SG-1000) [!];SG-1000;16;Certo;guarda;não precisou;16;16;;16;16;;
+Paperboy (UE) [!];Master System;128;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;3;cores 13, ajustes de vídeo 10;16;6;ajustes de vídeo 10;o remendo atrasaria o vídeo
+Paperboy (USA);Master System;128;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;0;cores 16, ajustes de vídeo 3;16;9;ajustes de vídeo 7;o remendo atrasaria o vídeo
+Parlour Games (USA, Europe);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;8;cores 8;16;16;;
+Pat Riley Basketball (U) (Proto) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;2;cores 13, ajustes de vídeo 14;16;16;;
+Penguin Land (SG-1000);SG-1000;32;Certo;guarda;não precisou;16;16;;16;16;;
+Penguin Land (SG-1000) [b1];Master System;32;Certo;guarda;não precisou;16;16;;16;16;;
+Penguin Land (UE) [!];Master System;128;Quase sempre certo;não guarda;remendo dos ajustes de vídeo;16;14;cores 2;16;14;cores 2;
+PFR Detect V1.00 by Eric R. Quinn (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+PFR Detect V2.00 by Eric R. Quinn (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+PGA Tour Golf (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Phantasy Star (BR-J) (T2.5);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Phantasy Star (Brazil);Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Phantasy Star (J) [!];Master System;512;Quase sempre certo;guarda;nenhuma;16;13;ajustes de vídeo 3;16;13;ajustes de vídeo 3;
+Phantasy Star (Korean) [!];Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Phantasy Star (UE) [T+Fre_floflo];Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Phantasy Star (USA, Europe) (v1.3);Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Photo (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Pit Fighter (Brazil);Master System;512;Ainda erra;não guarda;nenhuma;16;3;cores 10, ajustes de vídeo 3;16;3;cores 10, ajustes de vídeo 3;sem memória livre para a cópia
+Pit Fighter (UE) [!];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Pit Fighter (UE) [!];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Pitfall II (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Pitfall II (SG-1000) [a1][!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Pokemon Versao Amarela (Teddy Boy Hack);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Pokemon Versao Azul (Teddy Boy Hack);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;7;3;cores 3, ajustes de vídeo 2;11;11;;
+Pokemon Versao Secreta (Teddy Boy Hack);Master System;32;Poucos testes;não guarda;remendo das cores e dos ajustes;0;0;;0;0;;
+Pokemon Versao Vermelha (Teddy Boy Hack);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Pop Flamer (SG-1000) [!];SG-1000;16;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Populous (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;8;3;cores 5, ajustes de vídeo 3;8;3;cores 5, ajustes de vídeo 3;sem memória livre para a cópia
+Populous (UE) [b1];Master System;256;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Poseidon Wars 3D (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;cores 2;16;16;;
+Power Strike (UE) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;8;cores 8;16;16;;
+Power Strike 2 (UE) [!];Master System;512;Quase sempre certo;guarda;nenhuma;16;13;cores 3;16;13;cores 3;
+Predator 2 (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;9;cores 7;16;16;;
+Prince of Persia (Europe);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;6;cores 9, ajustes de vídeo 10;16;16;;
+Pro Wrestling (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 12;16;16;;
+Pro Yakyuu Pennant Race, The (J) [!];Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;cores 8, ajustes de vídeo 5;16;16;;
+Promocao Especial M. System III Compact (Brazil) (Sample);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Psychic World (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Psychic World (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Psychic World (UE) [T+Ger1.00_Star-trans];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Psycho Fox (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Putt & Putter (Europe);Master System;128;Certo;não guarda;não precisou;16;16;;16;16;;
+Putt & Putter (Europe) (Beta);Master System;128;Certo;não guarda;não precisou;16;16;;16;16;;
+Quartet (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;10;cores 6, ajustes de vídeo 2;16;16;;
+Quest for the Shaven Yak Starring Ren Hoek & Stimpy (Brazil);Master System;512;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;2;cores 14;16;16;;
+R-Type (BR);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+R-Type (UE) [!];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+R-Type (UE) [T+Por_Emuboarding];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+R.C. Grand Prix (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;1;cores 15, ajustes de vídeo 7;16;16;;
+Rainbow Islands - The Story of Bubble Bobble 2 (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Rainbow Islands (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Rambo - First Blood Part 2 (UE) [!];Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Rambo III (USA, Europe);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;9;cores 7;16;16;;
+Rampage (UE) [!];Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;6;cores 8, ajustes de vídeo 3;16;10;ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Rampart (UE) [!];Master System;256;Sem save state;;;;;;;;;início do jogo não reconhecido
+Rastan (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10, ajustes de vídeo 1;16;16;;
+Reggie Jackson Baseball (U) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;3;cores 13, ajustes de vídeo 1;16;16;;
+Renegade (BR);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;12;cores 4;16;16;;
+Renegade (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;7;cores 9, ajustes de vídeo 1;16;16;;
+Rescue Mission (UE) [!];Master System;128;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Road Rash (UE) [!];Master System;512;Ainda erra;não guarda;nenhuma;16;3;cores 10, ajustes de vídeo 12;16;3;cores 10, ajustes de vídeo 12;sem espaço livre no jogo para o remendo
+Robocop 3 (UE) [!];Master System;256;Melhorou;não guarda;remendo das cores e dos ajustes;16;5;cores 10, ajustes de vídeo 7, imagem 1;16;15;imagem 1;
+Robocop vs. Terminator (UE) [!];Master System;512;Corrigido;não guarda;remendo das cores e dos ajustes;16;1;cores 14, ajustes de vídeo 6, imagem 1;16;16;;
+Rocky (UE) [!];Master System;256;Melhorou;não guarda;remendo só das cores;16;9;cores 7, ajustes de vídeo 3;16;13;ajustes de vídeo 3;
+Rodrigo 2 em Mate o Leonardo (Teddy Boy Hack);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;9;ajustes de vídeo 7;16;16;;
+Rodrigo 2 em Mate o Papai Noel-Versao de Natal (T.Boy Hack);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;13;7;cores 4, ajustes de vídeo 4;13;13;;
+Running Battle (UE) [!];Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Rygar (J) [a1][!];Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;12;ajustes de vídeo 4;16;15;ajustes de vídeo 1;
+Safari Hunt (SG-1000) [!];SG-1000;16;Certo;não guarda;não precisou;16;16;;16;16;;
+Safari Race (SG-1000);SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sagaia (UE) [!];Master System;256;Quase sempre certo;não guarda;nenhuma;16;14;cores 1, ajustes de vídeo 1;16;14;cores 1, ajustes de vídeo 1;sem espaço livre no jogo para o remendo
+SALY V1.00 by Mark Klemp (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Sangokushi 3 (Korean);Master System;1024;Sem save state;;;;;;;;;só cabe o pause simples
+Sapo Xule - O Mestre do Kung Fu (Brazil);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 5, ajustes de vídeo 5;16;16;;
+Sapo Xule - S.O.S Lagoa Poluida (Brazil);Master System;128;Certo;não guarda;nenhuma;16;16;;16;16;;
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sapo Xule vs. os Invasores do Brejo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Satellite 7 (J) [!];Master System;32;Ainda erra;não guarda;nenhuma;16;11;cores 5, ajustes de vídeo 3;16;11;cores 5, ajustes de vídeo 3;o remendo não acompanhou as cores do jogo
+Schtroumpfs Autour du Monde, Les (Europe) (En,Fr,De,Es);Master System;256;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Scramble Spirits (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Scroll Test Program by Charles MacDonald (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+SDI (JUE) [!];Master System;128;Corrigido;guarda;remendo das cores e dos ajustes;16;7;cores 9;16;16;;
+Secret Commando (UE) [!];Master System;128;Quase sempre certo;não guarda;nenhuma;16;13;cores 3, ajustes de vídeo 1;16;13;cores 3, ajustes de vídeo 1;o remendo não acompanhou as cores do jogo
+Sega BASIC Level 2 (SC-3000);SC-3000;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Sega BASIC Level 3 V1 (SC-3000);SC-3000;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Sega BASIC Level 3 V1 (SC-3000) [b1];Master System;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Sega Chess (BR);Master System;256;Certo;não guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Sega Chess (UE) [!];Master System;256;Certo;não guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Sega Chess (UE) [T+Spa];Master System;256;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Sega Galaga (SG-1000) [!];SG-1000;16;Certo;guarda;não precisou;16;16;;16;16;;
+Sega Logo V1.0e (SC-3000) [!];SC-3000;160;Sem save state;;;;;;;;;início do jogo não reconhecido
+Sega Music Editor (SC-3000) [!];SC-3000;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Sega Music Editor (SC-3000) [a1];SC-3000;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Sega Music Editor (SC-3000) [b1];Master System;32;Poucos testes;guarda;nenhuma;0;0;;0;0;;
+Sega World Tournament Golf (Europe);Master System;256;Melhorou;não guarda;remendo das cores e dos ajustes;16;9;cores 5, ajustes de vídeo 4, imagem 1;16;14;ajustes de vídeo 2;
+Seishyun Scandal (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sensible Soccer (UE) [!];Master System;128;Certo;não guarda;nenhuma;16;16;;16;16;;
+Shadow Dancer (UE) [!];Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;ajustes de vídeo 8;16;16;;
+Shadow of the Beast (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Shanghai (UE) [!];Master System;128;Certo;guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Shinobi (BR);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;8;cores 7, ajustes de vídeo 5;16;16;;
+Shinobi (Japan);Master System;256;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Shinobi (UE) [!];Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;11;cores 5, ajustes de vídeo 5;16;16;;
+Shooting Gallery (USA, Europe);Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;8;cores 8;16;16;;
+Simple Sprite Demo Release 2 by Heliophobe (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Simpsons, The - Bart vs. The Space Mutants (Europe);Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;1;cores 11, ajustes de vídeo 13, imagem 3;16;16;;
+Simpsons, The - Bart vs. The World (Europe);Master System;256;Ainda erra;não guarda;nenhuma;16;2;cores 13, ajustes de vídeo 14;16;2;cores 13, ajustes de vídeo 14;sem espaço livre no jogo para o remendo
+Sinbad Mystery (SG-1000);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Sitio do Picapau Amarelo (Brazil);Master System;1024;Sem save state;;;;;;;;;só cabe o pause simples
+Slap Shot (E) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;11;cores 5, ajustes de vídeo 5;16;16;;
+Slap Shot (U) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;11;cores 5, ajustes de vídeo 5;16;16;;
+Smash TV (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 12, ajustes de vídeo 9;16;16;;
+SMS Boot Loader 0.9 (PD);Master System;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+SMS Cast - A Tribute To Loose Logic (PD);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;3;cores 13;16;16;;
+SMS Chip-8 V0.1 by Maxim (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+SMS Chip-8 V1.11 by Maxim (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+SMS Palette by Omar Cornut (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+SMS Power Demo Build 31 by Zoop (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+SMS Tetris Release 2 by Heliophobe (PD);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+SMS Tetris Release 3 by Heliophobe (PD);Master System;32;Ainda erra;não guarda;nenhuma;16;10;ajustes de vídeo 6;16;10;ajustes de vídeo 6;
+SMS Tetris Release 4 by Heliophobe (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+SMS VGM player V0.45 by Maxim (PD);Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+SMSC Basic Demo (PD) [b1];Master System;32;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+SMSC Text Demo V1 (PD) [b1];Master System;32;Sem save state;;;;;;;;;início do jogo não reconhecido
+SMSC Text Demo V2 (PD);Master System;32;Sem save state;;;;;;;;;início do jogo não reconhecido
+Smurfs, The (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;1;cores 15, ajustes de vídeo 5;16;16;;
+Snail Music Demo (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Solomon no Kagi (J) [!];Master System;128;Quase sempre certo;não guarda;nenhuma;16;15;cores 1;16;15;cores 1;o remendo não acompanhou as cores do jogo
+Sonic Blast (Brazil);Master System;1024;Sem save state;;;;;;;;;só cabe o pause simples
+Sonic Boy 4 - Monster World (UE) (WonderBoy in MW Hack);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sonic Boy 4 - Monster World (UE) (WonderBoy in MW Hack);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sonic Chaos (UE) [!];Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Sonic Spinball (UE) [!];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Sonic the Hedgehog (UE) [!];Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Sonic the Hedgehog (UE) [!];Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Sonic The Hedgehog 2 (Europe);Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Sonic the Hedgehog 2 (UE) (V2.2);Master System;512;Certo;guarda;não precisou;16;16;;16;16;;
+Sonic-Boy 3 - Eggman's Room (Teddy Boy Hack);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 4, ajustes de vídeo 8;11;11;;
+Soukoban (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Sound Test by Heliophobe (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Space Harrier (J) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;cores 2, ajustes de vídeo 2;16;16;;
+Space Harrier (UE) [!];Master System;256;Quase sempre certo;não guarda;nenhuma;16;15;cores 1, ajustes de vídeo 1;16;15;cores 1, ajustes de vídeo 1;o remendo atrasaria o vídeo
+Space Harrier 3-D (USA, Europe);Master System;256;Quase sempre certo;não guarda;nenhuma;16;15;ajustes de vídeo 1;16;15;ajustes de vídeo 1;o remendo atrasaria o vídeo
+Space Invaders (SG-1000);SG-1000;16;Certo;não guarda;não precisou;16;16;;16;16;;
+Spacegun (UE) [!];Master System;512;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Special Criminal Investigation (Europe);Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;9;ajustes de vídeo 7;16;16;;
+Special Criminal Investigation (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;10;ajustes de vídeo 6;16;16;;
+Speedball (Europe) (Virgin);Master System;128;Certo;não guarda;não precisou;8;8;;8;8;;
+Speedball (UE) (Mirrorsoft) [!];Master System;128;Certo;não guarda;não precisou;8;8;;8;8;;
+Speedball 2 (UE) [!];Master System;256;Poucos testes;não guarda;não precisou;2;2;;2;2;;
+Spellcaster (UE) [!];Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;16;5;cores 11, ajustes de vídeo 4;16;13;ajustes de vídeo 3;
+Spellcaster (UE) [T+Fre];Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;16;0;cores 16, ajustes de vídeo 7;16;9;ajustes de vídeo 7;sem espaço livre no jogo para o remendo
+Spider-Man - Return of the Sinister Six (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;8;cores 8;16;16;;
+Spider-Man vs. The Kingpin (USA, Europe);Master System;256;Ainda erra;não guarda;nenhuma;16;5;cores 10, ajustes de vídeo 3;16;5;cores 10, ajustes de vídeo 3;o jogo manda as cores de um jeito que o gerador não trata
+Sports Pad Soccer (J) [!];Master System;128;Corrigido;não guarda;remendo das cores e de parte dos ajustes;16;4;cores 12;16;16;;
+Sprite and Priority Test Program by Charles McDonald (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Spy vs. Spy (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Spy vs. Spy (UE) [!];Master System;32;Melhorou;não guarda;remendo das cores e dos ajustes;16;4;cores 12;16;12;cores 4;o remendo não acompanhou as cores do jogo
+Star Force (SG-1000) [!];SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Star Jacker (SG-1000) [!];SG-1000;32;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Star Jacker (SG-1000) [a1][!];SG-1000;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;14;ajustes de vídeo 2;16;16;;
+Star Wars (UE) [!];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Street Fighter II (Brazil);Master System;800;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10;16;16;;
+Streets of Rage (UE) [!];Master System;512;Corrigido;guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Streets of Rage (UE) [!];Master System;512;Corrigido;guarda;remendo das cores e dos ajustes;16;6;cores 10;16;16;;
+Streets of Rage (UE) [!];Master System;512;Corrigido;guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Streets of Rage 2 (UE) [!];Master System;512;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;15;ajustes de vídeo 1;16;16;;
+Streets of Rage II (BR);Master System;512;Certo;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;16;;16;16;;
+Strider (BR-USA) (T1.01);Master System;512;Melhorou;guarda;lê a cópia que o jogo guarda;16;4;cores 11, ajustes de vídeo 11;16;7;cores 7, ajustes de vídeo 8;sem espaço livre no jogo para o remendo
+Strider (UE) [!];Master System;512;Quase sempre certo;não guarda;só evita salvar no meio do desenho;16;12;cores 2, ajustes de vídeo 4;16;13;ajustes de vídeo 3;sem espaço livre no jogo para o remendo
+Strider (UE) [!];Master System;512;Quase sempre certo;não guarda;só evita salvar no meio do desenho;16;14;cores 2;16;14;cores 2;sem espaço livre no jogo para o remendo
+Strider (UE) [b1][T+Por_CBT];Master System;512;Ainda erra;não guarda;só evita salvar no meio do desenho;16;11;cores 4, ajustes de vídeo 3;16;11;cores 4, ajustes de vídeo 3;sem espaço livre no jogo para o remendo
+Strider 2 (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Submarine Attack (UE) [!];Master System;256;Melhorou;não guarda;só evita salvar no meio do desenho;16;9;cores 7, ajustes de vídeo 3;16;11;cores 4, ajustes de vídeo 2;sem espaço livre no jogo para o remendo
+Sukeban Deka 2 (J) [!];Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;2;cores 14;16;16;;
+Summer Games (Europe) (Beta);Master System;128;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Summer Games (UE) [!];Master System;128;Certo;não guarda;não precisou;16;16;;16;16;;
+Super Basketball (USA) (Sample);Master System;64;Corrigido;guarda;remendo das cores e dos ajustes;16;2;cores 10, ajustes de vídeo 6, imagem 6;16;16;;
+Super Futebol (UE) [b1];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Super Kick Off (UE) [!];Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;4;cores 11, ajustes de vídeo 5;16;10;ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Super Magic Drive BIOS V3 [!];Master System;8;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Super Magic Drive BIOS V4.1a [!];Master System;8;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Super Monaco GP (Europe);Master System;256;Melhorou;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;0;ajustes de vídeo 16;16;14;ajustes de vídeo 2;
+Super Monaco GP (UE) [!];Master System;256;Melhorou;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;0;ajustes de vídeo 16;16;12;ajustes de vídeo 4;
+Super Off-Road (UE) [!];Master System;128;Melhorou;guarda;lê a cópia que o jogo guarda;16;12;cores 3, ajustes de vídeo 1, imagem 1;16;15;ajustes de vídeo 1;
+Super Racing (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;4;cores 12, ajustes de vídeo 8;16;16;;
+Super Space Invaders (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;9;2;cores 7;9;2;cores 7;sem memória livre para a cópia
+Super Tank (SG-1000) [!];SG-1000;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Super Tennis (UE) [!];Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;10;cores 6;16;16;;
+Super Tetris (UE) [!];Master System;64;Certo;não guarda;não precisou;16;16;;16;16;;
+Super Wonderboy - Monster World (J) [h1];Master System;256;Ainda erra;não guarda;nenhuma;16;11;cores 5;16;11;cores 5;sem espaço livre no jogo para o remendo
+Superman - The Man of Steel (BR);Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;9;cores 3, ajustes de vídeo 5;16;12;ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+Superman - The Man of Steel (Europe);Master System;256;Quase sempre certo;guarda;lê a cópia que o jogo guarda;16;16;;16;15;ajustes de vídeo 1;
+Taito Chase H.Q. (Europe);Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;5;cores 11;16;16;;
+Tanoshii Sansuu (SC-3000) [!];SC-3000;16;Poucos testes;não guarda;nenhuma;0;0;;0;0;;
+Taz in Escape from Mars (Brazil);Master System;512;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10;16;16;;
+Taz-Mania (Europe);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;11;0;cores 8, ajustes de vídeo 5;11;11;;
+Taz-Mania (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;4;1;cores 3, ajustes de vídeo 1;4;4;;
+Taz-Mania (UE) [T+Por][p1][!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;0;cores 9, ajustes de vídeo 14;16;16;;
+Tecmo World Cup '92 (Europe) (Beta);Master System;256;Ainda erra;guarda;lê a cópia que o jogo guarda;16;9;cores 5, ajustes de vídeo 6;16;10;ajustes de vídeo 6;o jogo manda as cores por código que roda na memória
+Tecmo World Cup '93 (Europe);Master System;256;Ainda erra;não guarda;nenhuma;16;9;cores 7, ajustes de vídeo 7;16;9;cores 7, ajustes de vídeo 7;o remendo não cabe na ficha
+Teddy Boy (UE) [!];Master System;32;Melhorou;não guarda;remendo dos ajustes de vídeo;16;5;cores 5, ajustes de vídeo 10;16;11;cores 5;o remendo não acompanhou as cores do jogo
+Teddy Boy Blues (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Teddy Boy e Geraldinho (Brazil);Master System;32;Sem save state;;;;;;;;;só cabe o pause simples
+Tennis Ace (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;5;cores 11, ajustes de vídeo 6;16;16;;
+Tensai Bakabon (J) [!];Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;10;cores 6;16;16;;
+Terebi Oekaki (SG-1000) [!];SG-1000;8;Poucos testes;guarda;nenhuma;0;0;;0;0;;
+Terminator 2 - Judgment Day (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Terminator 2 - The Arcade Game (UE) [!];Master System;512;Melhorou;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;1;cores 14, ajustes de vídeo 13, imagem 1;16;3;ajustes de vídeo 13;o remendo atrasaria o vídeo
+Terminator, The (BR) (T1.09);Master System;256;Ainda erra;não guarda;nenhuma;16;10;cores 6, ajustes de vídeo 4;16;10;cores 6, ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+Terminator, The (Brazil);Master System;256;Ainda erra;não guarda;nenhuma;16;0;cores 12, ajustes de vídeo 16;16;0;cores 12, ajustes de vídeo 16;sem espaço livre no jogo para o remendo
+Terminator, The (UE) [!];Master System;256;Quase sempre certo;não guarda;nenhuma;16;14;cores 2, ajustes de vídeo 2;16;14;cores 2, ajustes de vídeo 2;sem espaço livre no jogo para o remendo
+The Smurfs (BR) (T1.0);Master System;256;Ainda erra;não guarda;nenhuma;16;2;cores 14, ajustes de vídeo 14;16;2;cores 14, ajustes de vídeo 14;sem espaço livre no jogo para o remendo
+Thunder Blade (J) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;4;cores 12, ajustes de vídeo 12;16;4;cores 12, ajustes de vídeo 12;o remendo atrasaria o vídeo
+Thunder Blade (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;3;cores 13, ajustes de vídeo 12;16;3;cores 13, ajustes de vídeo 12;o remendo atrasaria o vídeo
+Thunder Blade (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;6;cores 10, ajustes de vídeo 9;16;6;cores 10, ajustes de vídeo 9;o remendo atrasaria o vídeo
+Time Soldiers (BR);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;10;cores 5, ajustes de vídeo 5;16;16;;
+Time Soldiers (UE) [!];Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;2;cores 14, ajustes de vídeo 6;16;16;;
+Tom and Jerry - The Movie (UE);Master System;256;Quase sempre certo;guarda;nenhuma;16;15;ajustes de vídeo 1;16;15;ajustes de vídeo 1;
+Tom and Jerry - The Movie (UE);Master System;256;Certo;guarda;nenhuma;16;16;;16;16;;
+Tom and Jerry (UE) [!];Master System;256;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;11;ajustes de vídeo 5;16;16;;
+Toto World 3 (Korean) [!];Master System;256;Corrigido;guarda;lê a cópia que o jogo guarda;16;4;cores 10, ajustes de vídeo 9;16;16;;
+Trans-Bot (UE);Master System;32;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 5;16;16;;
+Trap Shooting - Marksman Shooting - Safari Hunt (UE) [!];Master System;128;Certo;guarda;não precisou;16;16;;16;16;;
+Treinamento Do Guerreiro Lobo (WonderBoy in MW Hack);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Treinamento Do Mymo (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Trivial Pursuit (UE) [!];Master System;512;Poucos testes;não guarda;remendo das cores e de parte dos ajustes;0;0;;0;0;;
+Turma da Monica em O Resgate (Brazil);Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+TV Colosso (Brazil);Master System;512;Certo;não guarda;remendo dos ajustes de vídeo;16;16;;16;16;;
+Ultima 4 - Quest of the Avatar (UE) [T+Ger];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ultima IV - Quest of the Avatar (Europe);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ultima IV - Quest of the Avatar (Europe) (Beta);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Ultimate Soccer (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+US-European SMS BIOS + Alex Kidd in Miracle World (UE) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+V Counter Test by Charles MacDonald (PD);Master System;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Vampire (UE) [!];Master System;256;Ainda erra;guarda;lê a cópia que o jogo guarda;16;12;ajustes de vídeo 4;16;12;ajustes de vídeo 4;sem espaço livre no jogo para o remendo
+Vampire (UE) [T+Fre1.00_Terminus];Master System;256;Ainda erra;guarda;lê a cópia que o jogo guarda;16;12;ajustes de vídeo 4;16;10;ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Video Flipper (SG-1000);SG-1000;16;Certo;não guarda;nenhuma;16;16;;16;16;;
+Vigilante (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;7;cores 8, ajustes de vídeo 9;16;16;;
+Virtua Fighter Animation (Brazil);Master System;1024;Sem save state;;;;;;;;;só cabe o pause simples
+Virtua Fighter Animation (Brazil);Master System;1024;Sem save state;;;;;;;;;só cabe o pause simples
+Wanted (UE) [!];Master System;128;Corrigido;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;1;cores 15;16;16;;
+Where in the World is Carmen Sandiego (Brazil);Master System;128;Corrigido;não guarda;remendo das cores e dos ajustes;16;2;cores 14, ajustes de vídeo 14;16;16;;
+Where in the World is Carmen Sandiego (U) [!];Master System;128;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Wimbledon (UE) [!];Master System;256;Corrigido;guarda;remendo das cores e dos ajustes;16;11;ajustes de vídeo 5;16;16;;
+Wimbledon 2 (UE) [!];Master System;256;Certo;não guarda;não precisou;16;16;;16;16;;
+Winnie Cooper (SG-1000) (PD);SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Winter Olympics - Lillehammer '94 (Europe) (En,Fr,De,Es,It,Pt,Sv,No);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Winter Olympics - Lillehammer '94 (PT);Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Wolf Child (UE) [!];Master System;256;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Wonder Boy (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Wonder Boy (UE) [!];Master System;128;Ainda erra;não guarda;só evita salvar no meio do desenho;16;9;ajustes de vídeo 7;16;9;ajustes de vídeo 7;o remendo não acompanhou as cores do jogo
+Wonder Boy (UE) [!];Master System;128;Ainda erra;não guarda;só evita salvar no meio do desenho;16;8;ajustes de vídeo 8;16;8;ajustes de vídeo 8;o remendo não acompanhou as cores do jogo
+Wonder Boy 5 - Wonder Boy in Monster World (UE) [T+Fre_Microtrads];Master System;512;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+Wonder Boy III - The Dragon's Trap (USA, Europe);Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Wonder Boy in Monster Land (USA, Europe);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;6;cores 10, ajustes de vídeo 6;16;16;;
+Wonder Boy in Monster Land (USA, Europe);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;13;cores 3, ajustes de vídeo 3;16;16;;
+Wonder Boy in Monster Land (USA, Europe);Master System;256;Certo;não guarda;remendo das cores e dos ajustes;16;16;;16;16;;
+Wonder Boy in Monster Land (USA, Europe);Master System;256;Corrigido;não guarda;remendo das cores e dos ajustes;16;11;cores 5, ajustes de vídeo 5;16;16;;
+Woody Pop (J) [!];Master System;32;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+World Class Leaderboard (UE) [!];Master System;256;Melhorou;guarda;lê as cores do jogo + remendo dos ajustes de vídeo;16;2;cores 14;16;15;ajustes de vídeo 1;
+World Cup Italia '90 (BR);Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+World Cup Italia '90 (Europe);Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+World Cup USA 94 (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv);Master System;512;Corrigido;guarda;lê a cópia que o jogo guarda;16;1;cores 15;16;16;;
+World Games (Europe);Master System;128;Corrigido;guarda;lê a cópia que o jogo guarda;16;4;cores 12, ajustes de vídeo 8;16;16;;
+World Games (UE) [!];Master System;128;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+World Grand Prix (UE) [!];Master System;128;Sem save state;;;;;;;;;sem espaço livre no jogo para o comando
+World Soccer (UE) [!];Master System;128;Ainda erra;não guarda;remendo dos ajustes de vídeo;16;1;cores 15, ajustes de vídeo 15;16;0;cores 16;o remendo não acompanhou as cores do jogo
+WWF Wrestlemania - Steel Cage Challenge (Europe);Master System;256;Melhorou;guarda;lê a cópia que o jogo guarda;16;2;cores 12, ajustes de vídeo 7;16;9;cores 1, ajustes de vídeo 7;sem espaço livre no jogo para o remendo
+X-Men - Mojo World (Brazil);Master System;512;Quase sempre certo;não guarda;nenhuma;16;13;cores 3;16;13;cores 3;o jogo manda as cores de um jeito que o gerador não trata
+Xenon 2 - Megablast (Europe) (Image Works);Master System;256;Ainda erra;não guarda;nenhuma;16;5;cores 8, ajustes de vídeo 8, imagem 5;16;5;cores 8, ajustes de vídeo 8, imagem 5;o remendo não cabe na ficha
+Xenon 2 (UE) (Virgin) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;6;cores 9, ajustes de vídeo 10, imagem 8;16;6;cores 9, ajustes de vídeo 10, imagem 8;o remendo não cabe na ficha
+Yamato (SG-1000) [!];SG-1000;16;Certo;guarda;não precisou;8;8;;8;8;;
+Ys - The Vanished Omens (UE) [T+Fre_Crispysix];Master System;256;Certo;guarda;não precisou;16;16;;16;16;;
+Zaxxon (SG-1000);SG-1000;32;Certo;guarda;não precisou;16;16;;16;16;;
+Zaxxon 3D (UE) [!];Master System;256;Ainda erra;não guarda;nenhuma;16;12;cores 3, ajustes de vídeo 4;16;12;cores 3, ajustes de vídeo 4;o jogo manda as cores de um jeito que o gerador não trata
+ZEXALL V0.12SDSC by Maxim & Eric Quinn (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+ZEXALL V0.12VDP by Maxim & Eric Quinn (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado
+Zillion (BR)(1);Master System;128;Ainda erra;não guarda;nenhuma;16;0;cores 16, ajustes de vídeo 9;16;0;cores 16, ajustes de vídeo 9;sem espaço livre no jogo para o remendo
+Zillion (Europe) (v1.2);Master System;128;Melhorou;não guarda;remendo das cores e de parte dos ajustes;16;1;cores 15, ajustes de vídeo 8;16;14;ajustes de vídeo 2;
+Zillion (Japan, Europe) (En,Ja);Master System;128;Melhorou;não guarda;remendo das cores e dos ajustes;16;0;cores 15, ajustes de vídeo 10;16;13;ajustes de vídeo 3;
+Zillion (UE) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;0;cores 16, ajustes de vídeo 12;16;0;cores 16, ajustes de vídeo 12;sem espaço livre no jogo para o remendo
+Zillion (UE) [T+Por];Master System;128;Ainda erra;não guarda;nenhuma;16;3;cores 13, ajustes de vídeo 6;16;3;cores 13, ajustes de vídeo 6;sem espaço livre no jogo para o remendo
+Zillion II - The Tri Formation (BR);Master System;128;Ainda erra;não guarda;nenhuma;16;6;cores 9, ajustes de vídeo 9;16;6;cores 9, ajustes de vídeo 9;sem espaço livre no jogo para o remendo
+Zillion II - The Tri Formation (UE) [!];Master System;128;Ainda erra;não guarda;nenhuma;16;11;cores 4, ajustes de vídeo 5;16;11;cores 4, ajustes de vídeo 5;sem espaço livre no jogo para o remendo
+Zippy Race (SG-1000) [!];SG-1000;32;Certo;não guarda;não precisou;16;16;;16;16;;
+Zool (UE) [!];Master System;256;Certo;guarda;lê a cópia que o jogo guarda;16;16;;16;16;;
+Zoop's Birthday Demo (PD);Master System;32;Sem save state;;;;;;;;;interrupção do jogo de um tipo não suportado

@@ -1,18 +1,23 @@
 # Firmware de capas para EverDrive de Master System
 
-Firmware modificada para o EverDrive de Master System que mostra a **capa do jogo no menu do cartucho**. Ao passar o cursor sobre uma ROM, a capa aparece ao lado da lista.
+Firmware modificada para o EverDrive de Master System. Ela mostra a **capa do jogo no menu do cartucho** e, desde a versão 2.4, também tem **pause pelo controle, save state, volta ao menu e cheats**.
+
+| Capas | Cheats | Comandos |
+|---|---|---|
+| ![Lista de jogos com capa](docs/imagens/capa.png) | ![Lista de cheats](docs/imagens/cheats.png) | ![Tela Sobre](docs/imagens/sobre.png) |
 
 Junto vem o **EDMS Cover Tools**, um programa para Windows que instala a firmware no cartão SD, encontra as capas dos seus jogos e grava tudo no cartão.
 
 ## O que você precisa
 
 - Um EverDrive de Master System (original Krikzz ou chinês) com cartão SD.
-- Um PC com Windows 10 ou 11 (64 bits). A internet só é necessária para baixar a firmware e as capas online.
+- Um PC com Windows 10 ou 11 (64 bits). A internet só é necessária para as capas online e para buscar versões novas da firmware.
 
 ## Download
 
 - **EDMS Cover Tools:** baixe o `EDMS-Cover-Tools.exe` nas [releases](https://github.com/Guga-Tavinho/capas-everdrive-master/releases/latest). Não precisa instalar, é só abrir. O programa está em português, inglês e espanhol.
-- **Firmware:** o próprio EDMS Cover Tools baixa e instala a versão mais recente. Se preferir fazer à mão, baixe o `MSOS.mso` da release de firmware mais recente, nas [releases](https://github.com/Guga-Tavinho/capas-everdrive-master/releases).
+- **Firmware:** o próprio EDMS Cover Tools instala a versão mais recente. Se preferir fazer à mão, baixe `MSOS.mso`, `save-states.dat` e `cheats-jogos.dat` da release de firmware mais recente, nas [releases](https://github.com/Guga-Tavinho/capas-everdrive-master/releases), e siga o [guia](docs/COMO-USAR.md#instalar).
+- **EDMS-Pause** (opcional): lê o cartão e mostra quais jogos aceitam os comandos. Está na release da firmware.
 
 Como o `.exe` não é assinado, o Windows pode mostrar o aviso do SmartScreen. Clique em **Mais informações → Executar assim mesmo**.
 
@@ -21,10 +26,12 @@ Como o `.exe` não é assinado, o Windows pode mostrar o aviso do SmartScreen. C
 ### 1. Instalar a firmware
 
 1. Coloque o cartão SD do EverDrive no PC e abra o **EDMS Cover Tools**. No topo da janela, escolha o cartão.
-2. Em **Instalar firmware**, clique em **Instalar no cartão**. O programa baixa o `MSOS.mso` da release mais recente e copia para a raiz do SD.
+2. Em **Instalar firmware**, clique em **Instalar no cartão**. O programa copia o `MSOS.mso` para a raiz do SD, e o `save-states.dat` e o `cheats-jogos.dat` para a pasta `SAVE`. Os saves dos seus jogos não são alterados.
 3. Coloque o SD no EverDrive, ligue o Master System, abra o arquivo `MSOS.mso` no menu e escolha atualizar o sistema.
 
-Só é preciso fazer isso uma vez. Para adicionar ou trocar capas depois, não é preciso atualizar a firmware de novo.
+Só é preciso repetir quando sair uma versão nova. Para adicionar ou trocar capas, não é preciso atualizar a firmware de novo.
+
+O EDMS Cover Tools 1.0 copia só o `MSOS.mso`. Para a firmware 2.4, use o 1.1 ou mais novo.
 
 ### 2. Colocar as capas
 
@@ -62,6 +69,23 @@ O EverDrive mostra os arquivos na ordem em que foram gravados no cartão, e não
 - Funciona em cartões **FAT32** (ou FAT16), que é o formato que o EverDrive usa.
 - Se o cartão for retirado no meio, na próxima vez que você abrir o cartão o programa avisa e devolve os arquivos para o lugar.
 
+## Comandos durante o jogo
+
+No **controle 1**:
+
+| Comando | O que faz |
+|---|---|
+| **Cima + 1 + 2** | Pausa e despausa |
+| **Cima + 1 + 2** por 5 segundos | Volta ao menu do EverDrive |
+| **Baixo + 1 + 2** por 1 segundo | Save state |
+| **Esquerda + 1 + 2** por 1 segundo | Load state |
+
+- Os comandos valem para jogos carregados pelo menu depois da atualização.
+- **Cheats:** aperte **1** no jogo, na lista, abra **Cheats**, marque os que quiser e volte para **Carregar e iniciar**. São 335 jogos, na [lista de cheats](docs/CHEATS.md).
+- No menu principal dá para desligar o pause, o save state e a volta ao menu.
+- Só cabe **um save state** por vez. O save normal dos jogos continua separado.
+- Nem todo jogo aceita os comandos, e em alguns o load state volta com cores erradas. Veja os [limites](docs/COMO-USAR.md#limites) e a [situação de cada jogo](docs/jogos-save-state.md).
+
 ## Limites do EverDrive
 
 Por causa do hardware do Master System e do EverDrive:
@@ -84,8 +108,18 @@ A página **Gravar no cartão** mostra cada pasta do cartão com as capas e iten
 ## Recursos da firmware
 
 - Exibição de capas (box art) dos jogos.
+- Pause, save state, load state e volta ao menu pelo controle.
+- Cheats para 335 jogos.
 - Tradução de todo o EverDrive para PT-BR.
 - Compatível com o EverDrive de Master System chinês ou original Krikzz.
+
+## Documentação
+
+- [Como usar](docs/COMO-USAR.md): instalação, comandos, cheats, opções e limites.
+- [Cheats](docs/CHEATS.md): a lista por jogo, de onde vieram e como acrescentar.
+- [Jogos testados](docs/JOGOS-TESTADOS.md) e [histórico das versões](docs/HISTORICO.md).
+- [Como funciona](docs/COMO-FUNCIONA.md): explicação técnica, formato dos arquivos e compilação.
+- [Testes](docs/TESTES.md): o que foi testado e como repetir.
 
 # Sobre o Projeto
 
@@ -100,6 +134,11 @@ Durante o desenvolvimento, diversas limitações de hardware precisaram ser supe
 Firmware de capas e ferramenta por: **Tavinho Games**
 
 - Instagram: https://www.instagram.com/tavinho.games
+
+Cheats:
+
+- [libretro-database](https://github.com/libretro/libretro-database), com licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br)
+- [SMS Power!](https://www.smspower.org/Cheats) e os autores de cada código
 
 # Agradecimentos
 

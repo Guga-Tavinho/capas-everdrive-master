@@ -1,0 +1,4941 @@
+# Cheats da colecao do projeto libretro: https://github.com/libretro/libretro-database (pasta cht)
+# Licenca: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Este arquivo segue a mesma licenca.
+# Mudancas: nomes traduzidos, codigos separados por digito juntados em um cheat so, e sem os codigos que
+# precisam ser preenchidos (??) ou desligados no meio do jogo.
+#
+# Feito por importar_libretro.py. Para acrescentar ou corrigir cheats, use o cheats.txt.
+
+
+[20 em 1 @ Brazil, Action Replay]
+00DFCE99 Tempo infinito
+
+[20 em 1 @ Brazil]
+00DFCE99 Tempo infinito
+
+[Ace of Aces @ Europe, Brazil]
+00D48801 Municao infinita
+
+[Action Fighter @ Japan, Europe]
+2A8-24C-6E2 Tempo infinito
+
+[Action Fighter @ USA, Europe, Brazil, Rev 1]
+00C118E8 Tempo infinito
+00C11E06 Todas as letras
+
+[Action Fighter @ World, Action Replay]
+00C118E8 Tempo infinito
+00C11E06 Todas as letras
+
+[Addams Family, The @ Europe, Action Replay]
+00C32D04 Vidas infinitas
+00C31301 Ter a chave da arvore
+00C31401 Ter a chave da casa
+00C31601 Ter guarda-chuva
+00C31701 Ter o balde
+00C31901 Vovo salva
+00C31D01 Ter o snorkel
+00C31F01 Morticia salva
+00C32001 Ter o ovo azul
+00C32201 Feioso salvo
+00C32301 Tropeco salvo
+00C32A01 Ter a neblina
+00C32B01 Ter o osso
+00C32F01 Guarda-chuva ativo
+
+[Addams Family, The @ Europe]
+3A6-28F-2A2 Vidas infinitas
+00C32D04 Vidas infinitas
+3A7-C1F-2A2 Energia infinita
+00C31301 Ter a chave da arvore
+00C31401 Ter a chave da casa
+00C31601 Ter guarda-chuva
+00C31701 Ter o balde
+00C31901 Vovo salva
+00C31D01 Ter o snorkel
+00C31F01 Morticia salva
+00C32001 Ter o ovo azul
+00C32201 Feioso salvo
+00C32301 Tropeco salvo
+00C32A01 Ter a neblina
+00C32B01 Ter o osso
+00C32F01 Guarda-chuva ativo
+
+[Aerial Assault @ USA]
+00C13500 Tiro infinito
+00C13600 Ter bomba
+00C14103 Ter velocidade maxima
+00C14201 Ter campo de forca
+
+[Aerial Assault @ USA, Europe, Action Replay]
+00C13709 Bombas infinitas
+00C13909 Avioes infinitos
+00C14103 Ter velocidade maxima
+00C14201 Ter campo de forca
+
+[After Burner @ World, Action Replay]
+00C01809 Vidas infinitas
+
+[After Burner @ World]
+00C01809 Vidas infinitas
+00B-C3D-3BE Vidas infinitas
+C9B-56D-91D Invencivel
+C91-09D-19D+180-ADC-4CA+C91-24C-19D Imune a misseis
+
+[Air Rescue @ Europe, Brazil]
+3A5-34D-2A2 Vidas infinitas
+00C11309 Vidas infinitas
+3A1-0DE-2A2+3AC-85D-2A2+3AC-38D-2A2+3A6-AE8-2A2+3AC-61D-2A2 Invencivel
+00CC0A09 Tempo infinito
+C93-F6E-2A2 Tempo infinito
+00F-F9B-3BE Continues infinitos
+00C10609 Continues infinitos
+
+[Air Rescue @ World, Action Replay]
+00C11309 Vidas infinitas
+00CC0A09 Tempo infinito
+00C10609 Continues infinitos
+
+[Aladdin @ Europe, Action Replay]
+00C467FF Invencivel
+00C11606 Energia infinita
+00C45699 Pedras infinitas
+00C43CFF Ter a chave
+
+[Aladdin @ Europe, Brazil]
+003-DFE-3B4 Invencivel
+00C467FF Invencivel
+3AF-89C-2A2 Energia infinita
+00C11606 Energia infinita
+001-56D-3BE Pedras infinitas
+00C45699 Pedras infinitas
+00C43CFF Ter a chave
+
+[Aleste @ Japan]
+00C81203 Vidas infinitas
+00E-E4A-3BE Vidas infinitas
+00C40580 Invencivel
+FE0-54B-190 Invencivel
+190-30B-B3F+3F0-31B-E6B Invencivel
+00C40580+00C4163C Invencivel
+00C85E32 Municao infinita
+002-F7B-3BE+001-C7B-3BE Especial infinito
+3A6-69B-2A2 Especial nao diminui
+3A6-3BB-2A2+3A6-69B-2A2 Especial nao diminui
+00C83E64 Especial infinito
+00C84003 Especial no maximo
+00C82601 Sempre vem melhorias
+3AF-A9A-2A2 Mantem a arma
+00C81308+00C81503+00C81604 Arma no maximo
+
+[Alex Kidd - High-Tech World | Alex Kidd in High Tech World @ USA, Europe, Action Replay, diff]
+00C08401 Ter a escada
+00C08501 Ter o restaurador
+00C08601 Ter a chave
+00C08701 Ter o lapis
+00C08801 Ter a borracha
+00C08901 Ter o manto
+00C08A01 Ter a asa-delta
+
+[Alex Kidd - High-Tech World | Alex Kidd in High Tech World @ USA, Europe, Action Replay, diff2]
+00C10E00 Tempo sempre baixo
+
+[Alex Kidd - High-Tech World | Alex Kidd in High Tech World @ USA, Europe, Action Replay]
+00C10E00+00C10F00 Tempo infinito
+
+[Alex Kidd - High-Tech World | Alex Kidd in High Tech World @ USA, Europe, Brazil]
+C9D-0DE-809 Invencivel
+00C10E00+00C10F00 Tempo infinito
+3A1-749-2A2 Tempo infinito
+0D6-3EA-F7E Escolher fase
+0D6-38A-F7A Escolher fase
+00C08401 Ter a escada
+00C08501 Ter o restaurador
+00C08601 Ter a chave
+00C08701 Ter o lapis
+00C08801 Ter a borracha
+00C08901 Ter manto
+00C08A01 Ter a asa-delta
+
+[Alex Kidd - The Lost Stars @ World, Action Replay]
+00CD0A01 Invencivel apos um golpe
+00CD1D02 Energia infinita
+00CD0114 Tiros infinitos
+00CD0601 Pulo alto
+00C050FF Termina a fase rapido
+
+[Alex Kidd - The Lost Stars @ World]
+00CD0A01 Invencivel apos um golpe
+36B-CED-193 Invencivel
+00CD1D02 Energia infinita
+2A3-D0C-6E2+2A4-03C-6E2 Energia infinita
+00CD0114 Tiros infinitos
+001-AEC-3BE Tiros infinitos
+00CD0601 Pulo alto
+00CD16BE Pulo alto
+00C050FF Termina a fase rapido
+
+[Alex Kidd BMX Trial @ Japan, Action Replay]
+00C21000 Tempo infinito
+
+[Alex Kidd BMX Trial @ Japan]
+00C2100A Energia infinita
+2A0-78E-6E2 Energia infinita
+7E0-CCE-3B7 Tempo infinito
+00C21000 Tempo infinito
+
+[Alex Kidd in Miracle World @ USA, Europe, Action Replay]
+00C04D01 Bracelete de poder
+00C04601 Capsula A
+00C04701 Capsula B
+00C04A01 Po de teletransporte
+00C04901 Bengala voadora
+00C04801 Bola de telepatia
+00C04B01 Ter medalhao da lua
+00C04C01 Ter carta para Nibana
+00C04E01 Ter pedra Hirotta
+00C05407 Comecar de moto
+00C05101 Comecar de lancha
+
+[Alex Kidd in Miracle World @ USA, Europe]
+00C02502 Vidas infinitas
+7EC-289-3B7 Vidas infinitas
+2A6-5FD-6E2 Invencivel apos morrer
+C9D-BD8-19D Invencivel
+FFD-588-915 Mata com um golpe
+00C030CC Dinheiro infinito
+004-7EF-4C6 Dinheiro infinito
+00C04D01 Bracelete de poder
+00C04601 Capsula A
+00C04701 Capsula B
+00C04A01 Po de teletransporte
+00C04901 Bengala voadora
+00C04801 Bola de telepatia
+00C04B01 Ter medalhao da lua
+00C04C01 Ter carta para Nibana
+00C04E01 Ter pedra Hirotta
+00C05407 Comecar de moto
+00C05101 Comecar de lancha
+3E9-DDD-6EA+099-DED-4C3+329-DFD-082 Comecar no peticoptero
+09D-499-E62 Comecar no peticoptero
+3E9-DDD-6EA+079-DED-4C3+329-DFD-082 Comecar de moto
+07D-499-E62 Comecar de moto
+00C05409 Comecar no peticoptero
+
+[Alex Kidd in Miracle World @ USA, Europe, Brazil, Rev 1]
+7EC-2F9-3B7 Vidas infinitas
+2A6-5FD-6E2 Invencivel apos morrer
+C9D-C48-19D Invencivel
+06D-5F8-7F1+7DD-608-19B Mata com um golpe
+004-7EF-4C6 Dinheiro infinito
+3E9-DDD-6EA+099-DED-4C3+329-DFD-082 Comecar no peticoptero
+09D-509-E62 Comecar no peticoptero
+3E9-DDD-6EA+079-DED-4C3+329-DFD-082 Comecar de moto
+07D-509-E62 Comecar de moto
+00C05407 Comecar de moto
+00C05409 Comecar no peticoptero
+
+[Alex Kidd in Shinobi World @ USA, Europe, Action Replay]
+00C22F09 Vidas infinitas
+00C228FF Invencivel apos um golpe
+00C22E03 Energia infinita
+00C22300 Pulo alto
+00C31E01 Mata o chefe num golpe
+
+[Alex Kidd in Shinobi World @ USA, Europe, Brazil]
+00C22F09 Vidas infinitas
+7E4-DCF-3B7 Vidas infinitas
+00C228FF Invencivel apos um golpe
+18D-97E-6EA Invencivel
+7E8-FDD-3BE Energia infinita
+00C22E03 Energia infinita
+B68-FDD-3BE Energia infinita
+00C22300 Pulo alto
+869-A8D-F71+BEC-FBE-191+867-C8A-F71 Pula no ar
+00C22200 Pula no ar
+00C31E01 Mata o chefe num golpe
+00C22C01 Ter arma
+
+[Alf @ USA, Action Replay]
+00C24A09 Vidas infinitas
+00CF70FF Dinheiro infinito
+
+[Alf @ USA]
+00C24A09 Vidas infinitas
+3A3-7BF-2A2 Vidas infinitas
+00CF70FF Dinheiro infinito
+
+[Alien 3 @ Europe, Action Replay]
+00C42409 Vidas infinitas
+00C48504 Invencivel
+00C46A19 Energia infinita
+00C47903 Tempo infinito
+00C42763 Municao infinita
+00C42B99 Misseis infinitos
+00C4290A Lanca-chamas infinito
+00C42D0F Granadas infinitas
+
+[Alien 3 @ Europe, Brazil]
+00A-D3A-3BE Vidas infinitas
+00C42409 Vidas infinitas
+00C48504 Invencivel
+002-8BD-3B4 Invencivel
+7EF-F0C-3B7 Energia infinita
+00C46A19 Energia infinita
+00C47903 Tempo infinito
+00B-266-3BE Tempo infinito
+00C42763 Municao infinita
+00C42B99 Misseis infinitos
+3A6-FE7-2A2 Municao infinita
+008-C07-3BE Misseis infinitos
+00C4290A Lanca-chamas infinito
+00C42D0F Granadas infinitas
+3A2-C16-2A2 Lanca-chamas infinito
+
+[Alien Storm @ Europe, Action Replay]
+00C1130F Energia infinita
+00C11909 Creditos infinitos
+00C1140F Armas infinitas
+
+[Alien Storm @ Europe, Brazil]
+3A4-BE8-2A2 Vidas infinitas
+3A2-71D-2A2+3A2-83C-2A2 Energia infinita
+00C1130F Energia infinita
+185-7ED-6EA Energia infinita
+00C11909 Creditos infinitos
+00C1140F Armas infinitas
+00C10301 Menu secreto
+005-71D-C49 Menu secreto
+075-73D-C46 Pular fase
+
+[Alien Syndrome @ USA, Europe, Brazil]
+3A6-F5F-2A2 Vidas infinitas
+00C05409 Vidas infinitas
+00C55502 Invencivel
+B67-7FE-3B4 Invencivel
+00C07B06 Tempo infinito
+7E1-22E-3B7 Tempo infinito
+00C07501 Termina a fase rapido
+00C8ED01 Mantem lanca-chamas
+3A3-ADE-2A2 Mantem arma de fogo
+
+[Alien Syndrome @ World, Action Replay]
+00C05409 Vidas infinitas
+00C07B06 Tempo infinito
+00C07501 Termina a fase rapido
+00C8ED01 Mantem lanca-chamas
+
+[Altered Beast @ USA, Europe, Brazil]
+7EC-84F-3B7 Vidas infinitas
+C97-EFE-19D Invencivel
+3A7-D3C-2A2 Energia infinita
+C6D-43F-F73 Comecar com mais energia
+
+[American Baseball @ Europe, Brazil]
+00C10900 Rival nao pontua
+
+[American Pro Football @ Europe]
+00C10125 Tempo infinito
+00C11000 Rival nao pontua
+00C12003 Pausas infinitas
+
+[Andre Agassi Tennis @ Europe, Action Replay]
+00C3DA00 Rival nao pontua
+
+[Andre Agassi Tennis @ Europe, Brazil]
+00C3DA00 Rival nao pontua
+
+[Anmitsu Hime @ Japan]
+00C10E00 Tempo sempre baixo
+
+[Arcade Smash Hits @ Europe, Action Replay]
+00C02109 Vidas - Centipede
+
+[Arcade Smash Hits @ Europe]
+7E8-877-3B7 Misseis - M. Command
+3A4-A07-2A2 Vidas - Centipede
+3A1-617-2A2 Vidas - Breakout
+014-D37-E6A Cidades - M. Command
+00C02109 Vidas - Centipede
+
+[Argos no Juujiken @ Japan, Action Replay]
+00C12C09 Vidas infinitas
+
+[Argos no Juujiken @ Japan]
+B67-0DE-3BE Vidas infinitas
+00C12C06 Vidas infinitas
+00C00380 Invencivel
+00C11401 Invencivel sem acabar
+C36-33E-801 Invencivel
+00C00201 Tempo parado
+00C-3BF-3BE Tempo infinito
+00C0F43C Tempo parado
+068-3EF-E66 Comecar com 6 vidas
+
+[Ariel the Little Mermaid @ Brazil]
+00C24A04 Vidas infinitas
+3A6-119-2A2 Vidas infinitas
+00C9AD02 Invencivel
+004-E1D-7F4 Invencivel
+
+[Ashura @ Japan]
+2AA-6CF-6EE Vidas infinitas J1
+00C11F02 Vidas infinitas
+5E7-03D-2A7 Invencivel
+00C40001 Invencivel J1
+2AA-AFF-6EE Vidas infinitas J2
+004-8BE-3BE Bombas infinitas J1
+007-3EE-3BE Bombas infinitas J2
+00C12109 Flechas infinitas
+
+[Assault City | Assault City - Light Phaser Version @ Joypad, Europe]
+00C0D910 Invencivel
+3AB-26D-2A2+3A2-8DC-2A2+3A0-137-2A2 Energia infinita
+
+[Assault City | Assault City - Light Phaser Version @ USA, Europe, Brazil, Light Phaser]
+00C0D90A Energia infinita
+
+[Asterix @ Europe, Action Replay]
+00C09D09 Vidas infinitas
+00C09A03 Energia infinita
+00C0A309+00C0A299 Tempo infinito
+00C08B01 Comecar com bombas
+00C09F50 Sempre fase bonus
+00C08C01 Ter a chave
+
+[Asterix @ Europe, Brazil, En,Fr, Rev 1]
+7E9-BDB-3B7 Vidas infinitas
+00C09D09 Vidas infinitas
+00C2272C Invencivel
+013-D35-E69 Invencivel
+183-BD5-6EA Invencivel
+00C22601 Invencivel (piscando)
+7E1-065-3B7 Energia infinita
+B61-095-3BE Energia infinita
+00C09A06 Energia infinita
+00C0A309+00C0A299 Tempo infinito
+00D-90F-3BE Tempo infinito
+00C0A116 Tempo parado
+86B-BA5-F71+86D-86D-F71 Pula no ar
+00C22A10 Pulo alto
+00C22200 Pula no ar
+002-14E-E68 Escolher fase
+00C08B01 Ter bombas
+00C09F50 Sempre fase bonus
+00C08C01 Ter a chave
+99B-ACE-E6A+09B-ADE-F7A Comecar com tempo 999
+00C08B02 Ter as pedras
+00C08B03 Ter o cimento
+00C08B04 Ter pocao de fogo
+00C20B11 Voar
+00C08F94 Sempre fase bonus
+009-F7B-A2B Sempre fase bonus
+
+[Asterix @ Europe, Brazil, En,Fr]
+7E9-BDB-3B7 Vidas infinitas
+00C09D09 Vidas infinitas
+00C2272C Invencivel
+013-D35-E69 Invencivel
+183-BD5-6EA Invencivel
+00C22601 Invencivel (piscando)
+7E1-065-3B7 Energia infinita
+B61-095-3BE Energia infinita
+00C09A06 Energia infinita
+00C0A309+00C0A299 Tempo infinito
+00D-90F-3BE Tempo infinito
+00C0A116 Tempo parado
+86B-BA5-F71+86D-86D-F71 Pula no ar
+00C22200 Pula no ar
+00C22A10 Pulo alto
+002-14E-E68 Escolher fase
+00C08B01 Ter bombas
+00C09F50 Sempre fase bonus
+00C08C01 Ter a chave
+99B-ACE-E6A+09B-ADE-F7A Comecar com tempo 999
+00C08B02 Ter as pedras
+00C08B03 Ter o cimento
+00C08B04 Ter pocao de fogo
+00C20B11 Voar
+00C08F94 Sempre fase bonus
+009-F7B-A2B Sempre fase bonus
+
+[Asterix and the Great Rescue @ Europe, Action Replay]
+00C19709 Vidas infinitas
+00C19E01 Invencivel
+00C19605 Energia infinita
+00C19509 Continues infinitos
+00C1B102 Poder maximo
+
+[Asterix and the Great Rescue @ Europe, Brazil, En,Fr,De,Es,It]
+7E9-9CC-3BE Vidas infinitas
+00C19709 Vidas infinitas
+009-9CC-3BE Vidas infinitas
+00C19E01 Invencivel
+001-17C-3B4 Invencivel
+B6F-ECB-3B4+B61-17C-3B4 Invencivel
+7E1-17B-3BE Energia infinita
+00C19605 Energia infinita
+7E3-54D-3BE Continues infinitos
+00C19509 Continues infinitos
+00C1B102 Poder maximo
+
+[Asterix and the Secret Mission @ Europe, Action Replay]
+00C0DC09 Vidas infinitas
+00C0E303 Energia infinita
+
+[Asterix and the Secret Mission @ Europe, Brazil, En,Fr,De]
+00C0DC09 Vidas infinitas
+3AD-A98-2A2 Vidas infinitas
+00C52702 Invencivel
+004-4CC-7F4 Invencivel
+00C0E303 Energia infinita
+
+[Astro Flash @ Japan]
+00C15D03 Vidas infinitas
+00C5F0F0 Energia infinita
+00C16F04 Sem batalhas
+
+[Astro Warrior @ Japan, USA, Brazil]
+7E1-5BF-3B7 Vidas infinitas
+00C23F03 Vidas infinitas
+3A1-5CF-2A2 Vidas infinitas
+3A1-9DF-2A2 Vidas infinitas J1
+C9A-16E-C49 Invencivel
+3A9-0CF-2A2 Invencivel
+3A1-E6F-2A2 Vidas infinitas J2
+00C61601 Ter tiro multiplo
+00C61001 Ter laser
+
+[Astro Warrior @ USA, Japan, Action Replay]
+00C23F03 Vidas infinitas
+
+[Astro Warrior / Pit Pot | Astro Warrior | Pit Pot | Astro Warrior & Pit Pot @ Europe, Action Replay, diff]
+00C23F03 Vidas - Astro Warrior
+00C02109 Vidas - Pit Pot
+
+[Astro Warrior / Pit Pot | Astro Warrior | Pit Pot | Astro Warrior & Pit Pot @ Europe, Action Replay]
+00C02104 Vidas infinitas
+
+[Astro Warrior / Pit Pot | Astro Warrior | Pit Pot | Astro Warrior & Pit Pot @ Europe]
+3A1-63F-2A2 Vidas infinitas
+3A1-A4F-2A2 Vidas infinitas J1
+3A9-20F-2A2 Invencivel
+3A1-EDF-2A2 Vidas infinitas J2
+00C23F03 Vidas - Astro Warrior
+00C02109 Vidas - Pit Pot
+009-0E9-3BE Vidas - Pit Pot
+
+[Aventuras da TV Colosso, As | TV Colosso @ Brazil]
+00C0DC03 Vidas infinitas
+3AC-F08-2A2 Vidas infinitas
+00C52779 Invencivel
+003-BBC-7F4 Invencivel
+
+[Ayrton Senna's Super Monaco GP II @ Europe, Brazil]
+00C52981 Invencivel
+00C517A3 Sempre em primeiro
+00C34A00+00C34B00+00C34C00 Tempo sempre baixo
+00C903FF Sempre em 6a marcha
+7EA-A0F-3B7 Tempo da volta parado
+00C33D00 Tempo da volta parado
+
+[Aztec Adventure @ World]
+00C1440A Vidas infinitas
+2A1-01D-6EE Vidas infinitas
+B61-04D-3BE Vidas infinitas
+C9B-48E-A22 Invencivel
+1AB-48E-A22 Energia infinita
+00C14740 Energia infinita
+00C15009 Especial infinito
+00C14C09 Dinheiro infinito
+B61-20E-3B4 Escolher fase
+00C14D09 Bolas de ferro infinitas
+00C14E09 Lancas infinitas
+00C14F09 Bolas de ferro infinitas
+7EF-DAE-3BE Itens infinitos
+
+[Aztec Adventure - The Golden Road to Paradise @ World, Action Replay]
+00C1440A Vidas infinitas
+00C14740 Energia infinita
+00C15009 Especial infinito
+00C14C09 Dinheiro infinito
+00C14D09 Bolas de ferro infinitas
+00C14E09 Lancas infinitas
+00C14F09 Bolas de ferro infinitas
+
+[Back to the Future Part II @ Europe, Action Replay]
+00C36304 Vidas infinitas
+00C36B05 Energia infinita
+
+[Back to the Future Part II @ Europe, Brazil]
+00C36304 Vidas infinitas
+3A5-C4D-2A2 Vidas infinitas
+00C36B05 Energia infinita
+21C-AFE-6E2 Energia infinita
+0AD-0FB-F7E Comecar com 10 vidas
+
+[Back to the Future Part III | Back to the Future 3 @ Europe]
+2A9-BE7-6EE Energia infinita
+007-6D6-91D Energia infinita
+77F-C66-193 Tempo infinito
+002-DA6-3BE Pratos infinitos
+
+[Baku Baku @ Brazil]
+00C49200 Tempo parado
+000-ABB-3BA Tempo infinito
+
+[Baku Baku Animal | Baku Baku Animals @ Brazil, Action Replay]
+00C49100+00C49000 Tempo sempre baixo
+
+[Bank Panic @ Europe, Action Replay]
+00C01F05 Vidas infinitas
+
+[Bank Panic @ Europe, Brazil]
+00C01F05 Vidas infinitas
+B6D-16E-3BE Energia infinita
+
+[Basket Ball Nightmare @ Europe, Action Replay]
+00C03300 Rival nao pontua
+00C032FF Pontos altos
+
+[Basketball Nightmare @ Europe, Brazil]
+00C03300 Rival nao pontua
+00C032FF Pontos altos
+
+[Batman Returns @ Europe, Action Replay]
+00D29B99 Vidas infinitas
+00D50340 Invencivel
+
+[Batman Returns @ Europe, Brazil]
+00D29B99 Vidas infinitas
+466-90F-2AB Vidas infinitas
+00D50340 Invencivel
+00D38373 Invencivel
+003-FBC-E64 Invencivel
+00D2A500 Batarang forte
+
+[Battle Out Run @ Europe, Action Replay]
+00C19FFF Tempo infinito
+
+[Battle Out Run @ Europe, Brazil]
+00C19FFF Tempo infinito
+3AF-33E-2A2 Tempo infinito
+3AF-17E-2A2 Tempo infinito
+00C19E00 Tempo parado
+2AD-979-6E2 Dinheiro infinito
+00C2E5FF+00C2E6FF Dinheiro infinito
+3AF-4ED-2A2 Nitro infinito
+00C2E820 Nitro infinito
+00DE0001 Som FM ligado
+
+[Battlemaniacs @ Brazil, Action Replay]
+00C78109 Vidas infinitas J1
+00C78209 Energia infinita
+00C79409 Continues infinitos
+00C78C09 Vidas infinitas J2
+
+[Battlemaniacs @ Brazil]
+00C78109 Vidas infinitas J1
+B61-6E9-3BE Vidas infinitas J1
+00C42E42 Invencivel
+C91-6E9-3BE Invencivel
+00C78209 Energia infinita
+B61-689-3BE Energia infinita
+00C79409 Continues infinitos
+3AB-4BC-2A2 Continues infinitos
+00C78C09 Vidas infinitas J2
+
+[Black Belt @ USA, Europe, Action Replay, diff]
+00D9AA09 Vidas infinitas
+00DB9340 Energia infinita
+00D9A764 Tempo infinito
+
+[Black Belt @ USA, Europe, Action Replay]
+00D9AC09 Vidas infinitas
+00DB9340 Energia infinita
+00D9A964 Tempo infinito
+
+[Black Belt @ USA, Europe, Brazil]
+2AB-B9E-6EE Vidas infinitas
+00D9AC09 Vidas infinitas
+B6B-BCE-3BE Vidas infinitas
+187-22F-08A Invencivel
+7EA-ACE-3B7 Energia infinita
+00DB9340 Energia infinita
+00D-7DA-3BE Tempo infinito
+00D9A964 Tempo infinito
+007-97F-809+004-E0B-809 Mata com um golpe
+004-E5B-A29 Mata com um golpe
+
+[Blade Eagle @ World, Action Replay]
+00C18009 Vidas infinitas
+00C19204 Poder maximo
+00C19002 Velocidade maxima
+00C19102 2 naves extras
+
+[Blade Eagle @ World, Beta]
+3A2-B2F-2A2 Modo 2D
+
+[Blade Eagle / Blade Eagle 3-D | Blade Eagle | Blade Eagle 3-D @ World]
+00C18009 Vidas infinitas
+7E9-EA8-3B7 Vidas infinitas
+00C19204 Poder maximo
+00C19002 Velocidade maxima
+00C19102 2 naves extras
+003-01F-E6E Modo 2D
+00DFFB00 Modo 2D
+
+[Bomber Raid @ World, Action Replay]
+00C04209 Vidas infinitas
+00C15405 Invencivel
+00C15309 Especial infinito
+00C15004 Ter velocidade maxima
+00C15525 Ter tiro no maximo
+
+[Bomber Raid @ World]
+00C04209 Vidas infinitas
+3AD-44D-2A2 Vidas infinitas
+00C15405 Invencivel
+181-89F-4CA Invencivel (piscando)
+00C15309 Especial infinito
+004-A6C-3BE Bombas de fragmentacao
+00C15004 Ter velocidade maxima
+00C15525 Ter tiro no maximo
+00D-3FD-19E Avioes infinitos
+
+[Bonanza Bros. @ Europe, Action Replay]
+00C4E10A Vidas infinitas
+00C58509+00C58609+00C58709 Tempo infinito
+00C4E209 Continues infinitos
+
+[Bonanza Bros. @ Europe, Brazil]
+00C4E10A Vidas infinitas
+B65-E8D-3BE Vidas infinitas
+3A6-D5D-2A2 Invencivel apos morrer
+CD6-B4D-F79 Invencivel (piscando)
+00C58509+00C58609+00C58709 Tempo infinito
+00C5843C Tempo parado
+B6A-53B-3BE Tempo infinito
+00C4E209 Continues infinitos
+00B-26B-3BE Continues infinitos
+180-717-6EA+181-0E7-6EA Escolher fase
+
+[Bonkers Wax Up! @ Brazil, Action Replay]
+00C37509 Vidas infinitas
+
+[Bonkers Wax Up! @ Brazil]
+00C37509 Vidas infinitas
+3AB-286-2A2 Vidas infinitas
+00D60B7C Invencivel
+00F-4A7-2A1 Invencivel
+01E-F37-F76 Uma pista basta
+
+[Borderline @ Japan, Europe, Australia, New Zealand, En]
+00C0DE03 Vidas infinitas
+00C0DF80 Combustivel infinito
+
+[Bram Stoker's Dracula @ Europe, Action Replay]
+00C53D03 Vidas infinitas
+00C53E04 Energia infinita
+
+[Bram Stoker's Dracula @ Europe, Brazil]
+00C53D03 Vidas infinitas
+3A2-A6A-2A2 Vidas infinitas
+00C5D210 Invencivel
+C98-ECE-E69 Invencivel
+00C52201 Invencivel
+00C53E04 Energia infinita
+00A-8AE-19E Energia infinita
+
+[Bubble Bobble @ Europe, Action Replay, diff]
+00CEB704 Vidas infinitas J1
+
+[Bubble Bobble @ Europe, Action Replay]
+00CEB709 Vidas infinitas J1
+00CF3709 Vidas infinitas J2
+
+[Bubble Bobble / Dragon Maze | Bubble Bobble | Dragon Maze @ Europe, Brazil]
+00CEB709 Vidas infinitas J1
+008-647-3BE Vidas infinitas
+B68-647-3BE Vidas infinitas
+001-A6B-E68 Invencivel
+00CE9BFF+00CE9CFF Invencivel J1
+00CE7E00 Tempo infinito
+2A1-CEF-6E2 Tempo infinito
+00CF3707 Vidas infinitas J2
+00CF3709 Vidas infinitas J2
+002-22B-E68 Tiros nao machucam
+00CF1BFF+00CF1CFF Invencivel J2
+00CEEBFF Todos os itens magicos
+23E-DC4-3B2 Escolher fase
+001-955-A22+001-9E5-C4E+186-D36-191+1A6-D46-806 Acerta sempre
+00E-F5E-5D4 Comecar com X e T
+003-925-E68 Monstro nao mata
+00E-036-E68+00D-BC6-E68 Chefe bebado nao mata
+1EA-614-B3A Bonus com mais tempo
+28A-614-B3A Bonus com mais tempo
+
+[Buggy Run @ Europe, Action Replay]
+00CE4CFF+00CE4DFF Dinheiro infinito J1
+00C83A63 Nitro infinito
+00CE2464 Pontos infinitos J1
+00C83963 Minas infinitas
+
+[Buggy Run @ Europe, Brazil]
+00CE4CFF+00CE4DFF Dinheiro infinito J1
+00CE4D27 Dinheiro infinito J1
+5EB-047-2A7+56B-067-2A3 Dinheiro infinito
+00C83A63 Nitro infinito
+00C83A64 Nitro infinito J1
+00CE2801 Nitro infinito J1
+004-AEE-3B2 Nitro infinito
+00CE2464 Pontos infinitos J1
+00C83963 Minas infinitas
+00CE2464 Pontos infinitos J1
+00C83964 Minas infinitas J1
+00CE2802 Minas infinitas J1
+00C83806 Mais espaco para itens
+00CE4101 Pneus no maximo
+00CE4201 Motor no maximo
+00CE4301 Suspensao no maximo
+00CE4401 Direcao no maximo
+00CE4501 Cambio no maximo
+00CD4503+00CD4903 Sempre na ultima volta
+00CD4504+00CD4904 Sempre na ultima volta
+00CE4F27 Dinheiro infinito J2
+00C87A64 Nitro infinito J2
+00CE2E01 Nitro infinito J2
+00CE2464 Pontos infinitos J2
+00C87964 Minas infinitas J2
+00CE2E02 Minas infinitas J2
+
+[California Games @ USA, Europe, Action Replay]
+00DCA799 Tempo infinito
+00DCA700 Tempo sempre baixo
+
+[California Games @ USA, Europe, Brazil]
+00DCA799 Tempo infinito
+2A6-A9D-6E2 Tempo infinito
+00DCA609 Tempo parado
+00DCA700 Tempo sempre baixo
+3A4-BC9-2A2 Nao cai no skate
+C97-72C-192 Nao cai na BMX
+
+[Captain Silver @ Japan, Europe, Brazil]
+00C02809 Vidas infinitas
+7E1-FAD-3B7 Vidas infinitas
+00C14001 Invencivel
+C91-329-E69 Invencivel
+00C02B99 Tempo infinito
+0AE-19F-E62 Tempo infinito
+00C02A01 Pulo alto
+00C14901 Comecar com a chave
+
+[Captain Silver @ USA]
+00C02809 Vidas infinitas
+7EA-BFE-3B7 Vidas infinitas
+00C14001 Invencivel
+C99-2DF-E62 Tempo infinito
+00C02B99 Tempo infinito
+00C02A01 Pulo alto
+00C14901 Comecar com a chave
+
+[Captain Silver @ World, Action Replay]
+00C02809 Vidas infinitas
+00C14001 Invencivel
+00C02B99 Tempo infinito
+00C02A01 Pulo alto
+00C14901 Comecar com a chave
+
+[Casino Games @ USA, Europe, Action Replay]
+00C87A09 Aposta 9 moedas
+00C87EFF Recebe 255 por fase
+
+[Casino Games @ USA, Europe]
+1A0-4CA-A2E Dinheiro infinito
+00C92799+00C92899+00C92999 Dinheiro infinito
+00C87A09 Aposta 9 moedas
+00C87EFF Recebe 255 por fase
+10E-D0B-F7E Comecar com dinheiro
+50E-D0B-F7E Comecar com dinheiro
+99E-D1B-E6A Comecar com dinheiro
+99E-CFB-E6A+99E-D0B-F7E+99E-D1B-E6A Comecar com dinheiro
+18A-D5A-6EA Bolas infinitas
+00C84500 Bolas infinitas
+
+[Castle of Illusion Starring Mickey Mouse @ Europe, Brazil]
+7E4-95E-3B7 Vidas infinitas
+00C0C899 Vidas infinitas
+00C2272E Invencivel
+00B-15C-E69+008-23C-91D Invencivel
+C98-1BC-91D Invencivel
+00C22602 Invencivel
+B6E-E7D-3BE Energia infinita
+00C0BD03 Energia infinita
+00E-079-E6E Tempo infinito
+00DC0219 Tempo parado
+
+[Castle of Illusion Starring Mickey Mouse @ USA, Brazil]
+00C0C803 Vidas infinitas
+7E4-8FE-3B7 Vidas infinitas
+00C226FF Invencivel
+00C227FF Invencivel apos um golpe
+00C2272E Invencivel
+00B-0FC-E69+008-1DC-91D Invencivel
+00C0BD03 Energia infinita
+B6E-E1D-3BE Energia infinita
+00DC0099+00DC0109 Tempo infinito
+00E-019-E6E Tempo infinito
+00DC0219 Tempo parado
+00C228FF Pulo alto
+
+[Castle of Illusion Starring Mickey Mouse @ USA, Europe, Action Replay]
+00C0C809 Vidas infinitas
+00C0C803 Vidas infinitas
+00C226FF Invencivel
+00C227FF Invencivel apos um golpe
+00C0BD03 Energia infinita
+00C0BD03 Energia infinita
+00DC0099+00DC0109 Tempo infinito
+00C228FF Pulo alto
+
+[Chack'n Pop @ Japan]
+00C00B09 Vidas infinitas
+
+[Champion Billiards | Champion Billards @ Japan]
+00C11507 Tiros infinitos J1
+
+[Championship Hockey @ Europe, Action Replay]
+00CD7200 Rival nao pontua
+00CCFAFF Pontos altos
+
+[Championship Hockey @ Europe]
+00CD7200 Rival nao pontua
+00CCFAFF Pontos altos
+
+[Championship Lode Runner | Loderunner @ Japan, Australia, Ja]
+00C02809 Vidas infinitas
+
+[Chapolim x Dracula - Um Duelo Assustador @ Brazil]
+00C1E002 Vidas infinitas
+003-6BF-3BE Vidas infinitas
+00C21BC4 Energia infinita
+3A8-FCF-2A2 Energia infinita
+
+[Cheese Cat-astrophe Starring Speedy Gonzales @ Europe, Action Replay]
+00C21A04 Energia infinita
+
+[Cheese Cat-astrophe Starring Speedy Gonzales @ Europe, Brazil, En,Fr,De,Es]
+00C21905 Vidas infinitas
+00E-D17-3BE Vidas infinitas
+00C0CB28 Invencivel
+001-EDB-6EE Invencivel
+00C21A04 Energia infinita
+001-F3B-3BE Energia infinita
+
+[Choplifter @ USA, Europe, Brazil]
+00C29B0C Vidas infinitas
+007-D7D-3BE Vidas infinitas
+00C0E000 Invencivel
+00D-70F-E68 Invencivel
+00C29200 Zero mortos
+
+[Choplifter @ USA, Japan, Action Replay]
+00C29B0C Vidas infinitas
+00C29200 Zero mortos
+
+[Chouon Senshi Borgman | Borgman @ Japan]
+00C21B21 Energia infinita
+
+[Chuck Rock @ Europe, Action Replay]
+00C08E03 Vidas infinitas
+00C08F05 Energia infinita
+
+[Chuck Rock @ Europe, Brazil]
+00C08E03 Vidas infinitas
+003-E8E-3BE Vidas infinitas
+00C11102 Invencivel
+B63-F1D-3B4 Invencivel
+00C08F05 Energia infinita
+B6A-5DD-3BE Energia infinita
+00C00A01 Codigos do jogo ligados
+
+[Chuck Rock II - Son of Chuck | Chuck Rock 2 @ Europe]
+00DD5C09 Vidas infinitas
+3AB-67A-2A2 Vidas infinitas
+00E-8EE-3B4 Invencivel
+007-71A-3B4 Invencivel
+00DD5D08 Energia infinita
+3AB-17A-2A2 Energia infinita
+
+[Chuck Rock II - Son of Chuck | Chuck Rock 2 @ Europe, Brazil, Action Replay]
+00DD5C09 Vidas infinitas
+00DD5D08 Energia infinita
+
+[Cloud Master @ USA, Europe, Action Replay]
+00C4E009 Vidas infinitas
+00C4C703 Invencivel
+00C4C307 Poder maximo
+00C4C405 Velocidade maxima
+00C4C503 Magia tripla (botao 2)
+
+[Cloud Master @ USA, Europe, Brazil]
+00C4C909 Vidas infinitas
+3A5-B1E-2A2 Vidas infinitas
+00C4C703 Invencivel
+C37-9CA-E61 Invencivel
+00C4C307 Poder maximo
+00C4C405 Velocidade maxima
+00C4C503 Magia tripla (botao 2)
+
+[Comical Machine Gun Joe @ Japan]
+00A-CDF-3BE Vidas infinitas
+00C14203 Vidas infinitas
+00C11180 Invencivel
+320-B1D-082 Invencivel
+
+[Comical Machine Gun Joe @ Japan, Taiwan, Action Replay]
+00C14203 Vidas infinitas
+
+[Congo Bongo @ Alt 1]
+00C06909 Vidas infinitas
+
+[Cool Spot @ Europe, Action Replay]
+00D1BD02 Invencivel
+00D09059+00D09109 Tempo infinito
+00C76801 Abre a jaula
+
+[Cool Spot @ Europe]
+00D18E03 Vidas infinitas
+B64-80E-3BE Vidas infinitas
+00D1BD30 Invencivel
+013-0AC-7F4 Invencivel
+00D1BD02 Invencivel
+C9F-4AD-E69 Invencivel
+7E5-43C-3B7 Energia infinita
+00D09059+00D09109 Tempo infinito
+00D-69B-3BE Tempo infinito
+00D08F3C Tempo parado
+00CE4704 Menu secreto
+00C76801 Abre a jaula
+
+[Cyber Shinobi, The @ Europe, Action Replay]
+00C00E05 Vidas infinitas
+00C11C23 Energia infinita
+00C01409+00C01509+00C01609+00C01709 Tempo infinito
+00C01008 Poder maximo
+00C01208 Tiro infinito
+
+[Cyber Shinobi, The @ Europe, Brazil]
+00C00E05 Vidas infinitas
+B6C-73D-3BE Vidas infinitas
+C90-1ED-2A2 Invencivel
+00C11C23 Energia infinita
+00C01409+00C01509+00C01609+00C01709 Tempo infinito
+00C01008 Poder maximo
+00C01208 Tiro infinito
+00C01100 Ninjutsu infinito
+
+[Cyborg Hunter @ USA, Europe, Action Replay]
+00C21B21 Energia infinita
+
+[Cyborg Hunter @ USA, Europe, Brazil]
+7ED-CBF-3B7+3A3-F8C-2A2 Energia infinita
+00C21B21 Energia infinita
+00C05909 Bombas infinitas
+00F-BEF-3BE Bombas infinitas
+00C21620 Poder psiquico infinito
+004-F2E-3BE+005-FBE-3BE Poder psiquico infinito
+017-F5D-E6A Todos os itens
+00C05601 Ter arma de raios
+00C05701 Ter arma de luz
+00C05801 Ter arma psiquica
+00C05A01 Cartao 1
+00C05B01 Cartao 2
+00C05C01 Cartao 3
+00C05D01 Ter escudo
+00C05E01 Ter turbina
+203-8FC-C4A Item enche a energia
+203-A5C-C4A Item enche o poder
+408-46D-6EA Comecar com mais energia
+
+[Daffy Duck in Hollywood @ Europe, Action Replay]
+00C58A09 Vidas infinitas
+
+[Daffy Duck in Hollywood @ Europe, Brazil, En,Fr,De,Es,It]
+00C58A09 Vidas infinitas
+00F-9AF-3BE Vidas infinitas
+00C5833C Invencivel
+009-BA9-3B4 Invencivel
+
+[Danan - The Jungle Fighter @ Europe, Action Replay]
+00C7D0FF Tempo infinito
+00D438FF Energia maxima
+
+[Danan - The Jungle Fighter @ Europe, Brazil]
+00D42210 Invencivel
+C99-8FB-2A2 Invencivel
+C94-E8D-3BE Tempo infinito
+00C7D0FF Tempo infinito
+00D438FF Energia maxima
+
+[Dead Angle @ USA, Europe, Action Replay]
+00C01C09 Vidas infinitas
+00C06999+00C06899 Tempo infinito
+00C0A900 Chefes nos cantos
+
+[Dead Angle @ USA, Europe, Brazil]
+00C01C09 Vidas infinitas
+7E1-42E-3B7 Vidas infinitas
+C9C-36A-809 Energia infinita
+00C06999+00C06899 Tempo infinito
+00C68338 Municao infinita
+005-0BE-C49 Escolher fase
+00C0A900 Chefes nos cantos
+
+[Deep Duck Trouble Starring Donald Duck @ Europe, Action Replay]
+00D2B103 Vidas infinitas
+00D36903 Invencivel
+00D2B203 Energia infinita
+
+[Deep Duck Trouble Starring Donald Duck @ Europe, Brazil]
+00D2B103 Vidas infinitas
+3A7-9F9-2A2 Vidas infinitas
+00D36903 Invencivel
+000-BC5-19F Invencivel
+C90-E75-E69 Invencivel
+00D2B203 Energia infinita
+3A1-135-2A2+3A1-B15-2A2 Energia infinita
+
+[Desert Speedtrap Starring Road Runner and Wile E. Coyote @ Europe, Action Replay]
+00C02509 Vidas infinitas
+00CAF904 Energia infinita
+00CAFC48 Tempo infinito
+00C22609 Creditos infinitos
+00C20599 Ter 99 estrelas
+
+[Desert Speedtrap Starring Road Runner and Wile E. Coyote @ Europe, Brazil, En,Fr,De,Es,It]
+00C02509 Vidas infinitas
+00C02602 Vidas infinitas
+3AE-DDF-2A2 Vidas infinitas
+00CB0219 Invencivel
+C92-B5B-19D Invencivel
+00CF9503 Invencivel
+00CAF904 Energia infinita
+00CAFC48 Tempo infinito
+00C22609 Creditos infinitos
+00C20599 Ter 99 estrelas
+
+[Desert Strike @ Europe, En,Fr,De,Es]
+00CED509 Vidas infinitas
+B63-E2E-3BE Vidas infinitas
+00CEDB0F+00CEDC27 Municao infinita
+2A9-E7E-6E2 Municao infinita
+00CED98F Combustivel infinito
+B6C-0BE-3BE+B6C-0CE-3BE Combustivel infinito
+00CED7E7+00CED803 Blindagem infinita
+00CEDD37 Hydras infinitos
+00CEDE09 Hellfires infinitos
+00CF8200 Carga infinita
+2AC-7DE-6E2 Blindagem infinita
+3A9-19E-2A2 Hydras infinitos
+3A8-4FE-2A2 Hellfires infinitos
+034-2AE-E62 Blindagem 856
+E74-29E-80B+034-2AE-E62 Blindagem 999
+
+[Dick Tracy @ USA, Europe, Action Replay]
+00CE6709 Vidas infinitas
+00C1ED06 Energia infinita
+00CE5A99+00CE5B09 Tempo infinito
+
+[Dick Tracy @ USA, Europe, Brazil]
+00CE6709 Vidas infinitas
+B62-5BE-3BE Vidas infinitas
+00C1ED06 Energia infinita
+00CE5A99+00CE5B09 Tempo infinito
+
+[Dinobasher Starring Bignose the Caveman @ Europe, Action Replay]
+00CD5803 Vidas infinitas
+
+[Dinobasher Starring Bignose the Caveman @ Europe, Proto]
+00CD5803 Vidas infinitas
+
+[Doki Doki Penguin Land @ Taiwan]
+00C11209 Ovos infinitos
+
+[Double Dragon @ World, Action Replay]
+00CB2B09 Vidas infinitas J1
+00CB2A55 Energia infinita J1
+00CB6B09 Vidas infinitas J2
+00CB6A55 Energia infinita J2
+
+[Double Dragon @ World]
+00F-D8D-91D Vidas infinitas
+00CB2B09 Vidas infinitas J1
+B6F-D9D-3BE Vidas infinitas
+7EE-CDD-3B7 Energia infinita
+00CB2A55 Energia infinita J1
+00CB6B09 Vidas infinitas J2
+7EB-D7E-3B7 Mata com um golpe
+00CB6A55 Energia infinita J2
+800-62C-A2B Comecar com mais energia
+
+[Double Hawk @ Europe, Action Replay]
+00C39732 Invencivel
+00C39803 Energia infinita
+00C3960F Bombas infinitas
+00C39200 Tiro rapido
+00C39102 Ter mais velocidade
+
+[Double Hawk @ Europe]
+7EC-2FD-3B7 Vidas infinitas
+00C39732 Invencivel
+007-E3C-3B4 Invencivel
+00C39803 Energia infinita
+00C3960F Bombas infinitas
+00C39200 Tiro rapido
+00C39102 Ter mais velocidade
+00C39300 Ter arma melhor
+200-1E7-F7F Som FM ligado
+00DD0001 Som FM ligado
+
+[Double Target - Cynthia no Nemuri | Double Target @ Japan]
+00C01603 Vidas infinitas
+002-ABD-3BE Vidas infinitas J1
+00C2C110 Invencivel J1
+00C2C401 Invencivel
+00E-5AA-3B4 Invencivel
+00E-7AA-3BE Invencivel apos um golpe
+B69-33D-3BE+7E9-22E-3B7 Energia infinita
+00C2C099+00C2C109 Tempo infinito J1
+00C2C0FF+00C2C109 Tempo infinito
+002-ECD-3BE Vidas infinitas J2
+
+[Dragon - The Bruce Lee Story @ Europe, Action Replay]
+00CCA909 Vidas infinitas
+00D14802 Energia infinita
+
+[Dragon - The Bruce Lee Story @ Europe]
+00D0F601 Vidas infinitas
+00CCA909 Vidas infinitas
+004-714-3BE Vidas infinitas
+00CCA617 Invencivel
+004-92E-7F4 Invencivel
+00D14802 Energia infinita
+
+[Dragon Crystal @ Europe, Action Replay]
+00C62199 Energia infinita
+00C62030 Comida infinita
+00C626FF Sobe de nivel rapido
+00C62D09 Ter 90.000 de ouro
+
+[Dragon Crystal @ Europe, Brazil]
+00C62199 Energia infinita
+00C62030 Comida infinita
+00C626FF Sobe de nivel rapido
+00C62D09 Ter 90.000 de ouro
+00C90001 Ter arma
+00C90810 Ter armadura
+
+[Drol @ Japan, Australia, Ja]
+00C00405 Vidas infinitas
+
+[Dynamite Duke @ Europe, Action Replay]
+00C41850 Energia infinita
+00C99309 Creditos infinitos
+00C98409+00C98509+00C98609 Municao infinita
+00C41CFF Tiro rapido
+00C98205 Super socos infinitos
+
+[Dynamite Duke @ Europe, Brazil]
+00C98101 Vidas infinitas
+009-C3C-3BE Vidas infinitas
+00C41432 Invencivel
+C92-FAC-19D Invencivel
+00C41850 Energia infinita
+7E2-FBC-3B7 Energia infinita
+00C99309 Creditos infinitos
+00E-C6B-3BE Creditos infinitos
+00C98409+00C98509+00C98609 Municao infinita
+7E5-94B-3B7 Municao infinita
+00C41CFF Tiro rapido
+00C2000A Menu secreto
+00C98205 Super socos infinitos
+3AD-76C-2A2 Super socos infinitos
+
+[Dynamite Dux @ Europe, Action Replay]
+00C04B09 Vidas infinitas
+00C227FF Energia infinita
+
+[Dynamite Dux @ Europe, Brazil]
+00C04B09 Vidas infinitas
+B68-7DE-3BE Vidas infinitas
+00D70202 Invencivel
+C34-97E-E61 Invencivel apos um golpe
+C9D-28E-809 Invencivel
+7E3-F8E-3B7 Invencivel
+00C227FF Energia infinita
+C93-F8E-3B7 Energia infinita
+00D00001 Som FM ligado
+3A6-47C-2A2 Demora nao tira energia
+00C09900 Demora nao tira energia
+
+[Dynamite Headdy @ Brazil]
+00C01303 Vidas infinitas
+B64-46D-3BE Vidas infinitas
+00CB256A Invencivel
+001-77C-7F4 Invencivel
+7EF-83D-3B7 Energia infinita
+00CB1930 Energia infinita
+
+[E-SWAT | E-SWAT - City Under Siege @ USA, Europe, Action Replay]
+00C06404 Energia infinita
+00C0CA09+00C0CB09 Tempo infinito
+00C0D709+00C0D609+00C0D509 Municao infinita
+00C0C705 Especial infinito
+00C05E03 Ter o traje E
+
+[E-SWAT | E-SWAT - City Under Siege @ USA, Europe, Brazil, Rev 1]
+00C0C104 Vidas infinitas
+3AE-03F-2A2 Vidas infinitas
+
+[E-SWAT | E-SWAT - City Under Siege @ USA, Europe, Brazil]
+00C0C104 Vidas infinitas
+3AE-03F-2A2 Vidas infinitas
+00D-6AD-3B4 Invencivel
+00C08039 Invencivel
+00C05A01 Invencivel
+00C06404 Energia infinita
+00C0CA09+00C0CB09 Tempo infinito
+00C0C705 Especial infinito
+00C0D709+00C0D609+00C0D509 Municao infinita
+00CA5B00 Mata o chefe num golpe
+00C05E03 Ter o traje E
+00C05009+00C05109+00C05209+00C05309+00C05409 Recorde maximo
+
+[Eagles 5 @ Korea]
+00C41120 Poder infinito
+
+[Earthworm Jim @ Brazil]
+00C1D604 Vidas infinitas
+3A4-0EC-2A2 Vidas infinitas
+00C1990E Invencivel
+00D-E9F-3B4 Invencivel
+
+[Ecco - The Tides of Time @ Brazil]
+00DB3901 Energia infinita
+00DB3801 Atravessa paredes
+00CDCF01 Menu secreto
+
+[Ecco the Dolphin @ Europe, Action Replay]
+00CAC222 Energia infinita
+00CABF21 Ar infinito
+
+[Ecco the Dolphin @ Europe, Brazil]
+00CAC222 Energia infinita
+00D78C01 Energia infinita
+21E-1B9-6E2 Energia infinita
+00D78B01 Atravessa paredes
+00D-C29-D56 Atravessa paredes
+00CB9A01 Menu secreto
+019-F67-C4A Menu secreto
+00CABF21 Ar infinito
+3E4-7B8-C46 Ar infinito
+
+[Elevator Action @ Japan, Action Replay]
+00C02F01 Vidas infinitas J1
+
+[Elevator Action @ Japan]
+00C02F01 Vidas infinitas J1
+3A6-4AB-2A2 Vidas infinitas
+00C02F03 Vidas infinitas
+
+[Enduro Racer @ Japan]
+00C39600 Invencivel
+00C41601 Invencivel
+7E6-59E-3B7 Invencivel
+00C39260 Tempo infinito
+00C39100 Tempo parado
+B6D-D7E-3BE Tempo infinito
+006-54B-F7A Escolher fase
+00C39A99 Pontos infinitos
+2A0-289-6E2 Pontos infinitos
+
+[Enduro Racer @ World, Action Replay]
+00C39600 Invencivel
+00C41601 Invencivel
+00C39260 Tempo infinito
+00C39100 Tempo parado
+00C39A99 Pontos infinitos
+
+[Enduro Racer / Super Cross | Enduro Racer | Super Cross @ USA, Europe, Brazil]
+00C41601 Invencivel
+B68-E4B-3B4 Invencivel
+00C39600 Invencivel
+7E4-0DE-3B7 Invencivel
+00C39100 Tempo parado
+C9B-56E-6EE Tempo infinito
+00C39260 Tempo infinito
+B6B-59E-3BE Tempo infinito
+003-BDB-F7A Escolher fase
+00C39A99 Pontos infinitos
+2A1-88A-6E2 Pontos infinitos
+
+[Exerion @ Japan, Europe, Australia, New Zealand, En]
+00C10803 Vidas infinitas
+00C12063 Carga da arma infinita
+
+[F1 @ Europe, Brazil]
+3A5-98E-2A2 Tempo da volta parado
+3A4-F9E-2A2 Tempo da volta parado
+00C8BB00 Tempo da volta parado
+00C8AB00 Tempo da volta parado
+3A5-98E-2A2 Tempo da volta parado J2
+00C8BB00 Tempo da volta parado J2
+
+[Family Games @ Japan]
+00C9C1FF Ter muito dinheiro
+
+[Fantastic Dizzy @ Europe, En,Fr,De,Es,It]
+00D96102 Vidas infinitas
+3AC-05C-2A2 Vidas infinitas
+
+[Fantasy Zone @ World, Action Replay]
+00C06503 Vidas infinitas
+00C08615 Armas infinitas
+00C08500 Armas infinitas
+00C06699+00C06799 Dinheiro infinito
+00C0CD09 Bomba de fogo infinita
+00C0CE09 Bomba inteligente
+00C0CE09 Bomba pesada infinita
+
+[Fantasy Zone @ World, Beta]
+B65-DBD-3BE Vidas infinitas
+000-26E-3BE Armas infinitas
+0A5-79F-E62+0A5-7FF-E62+0A5-85F-E62 Dinheiro infinito
+
+[Fantasy Zone @ World]
+00C06503 Vidas infinitas
+B65-DBD-3BE Vidas infinitas
+3A4-8ED-6EE+3A4-C3D-6EE Invencivel
+00C08500 Armas infinitas
+00C08615 Armas infinitas
+000-26E-3BE Armas infinitas
+00C06699+00C06799 Dinheiro infinito
+0A5-79F-E62+0A5-7FF-E62+0A5-85F-E62 Dinheiro infinito
+00C0CE09 Bomba pesada infinita
+00C0CD09 Bomba de fogo infinita
+
+[Fantasy Zone - The Maze @ USA, Europe, Action Replay]
+00C06705 Vidas infinitas J1
+00C06805 Vidas infinitas J2
+
+[Fantasy Zone - The Maze @ USA, Europe, Brazil]
+00C06705 Vidas infinitas J1
+00B-BCA-3BE Vidas infinitas
+00C06805 Vidas infinitas J2
+00CD0F01 Termina a fase rapido
+
+[Fantasy Zone II @ USA, Europe, Brazil]
+00C0A302 Vidas infinitas
+006-6EB-3BE Vidas infinitas
+00C0AB0C Invencivel
+C33-8BE-C41 Invencivel
+00C20200 Invencivel
+00C0B120 Armas infinitas
+00C0B299 Bombas infinitas
+00C0B000 Armas infinitas
+B64-40E-3BE Armas infinitas
+1A3-BFA-A22+1A3-C5A-A22+1A3-CBA-A22 Dinheiro infinito
+00C07901 Tiro rapido
+00C0AC06 Escudo infinito
+00C07C01 Escudo infinito
+00C15D03 Tudo de graca
+00C0B600 Ter arma
+00C0AA30 Ter energia maior
+
+[Fantasy Zone II - Opa-Opa no Namida @ Japan]
+00C0A303 Vidas infinitas
+00C0AB0C Invencivel
+00C0B120 Armas infinitas
+00C0B000 Armas infinitas
+00C0B299 Bombas infinitas
+00C0BA99+00C0B999+00C0B899 Dinheiro infinito
+00C07901 Tiro rapido
+00C07C01 Escudo infinito
+00C0AC06 Escudo infinito
+00C15D03 Tudo de graca
+00C0AA30 Ter energia maior
+
+[Fantasy Zone II - The Tears of Opa-Opa @ USA, Europe, Action Replay]
+00C0A303 Vidas infinitas
+00C0AB0C Invencivel
+00C0B120 Armas infinitas
+00C0B000 Armas infinitas
+00C0B299 Bombas infinitas
+00C0BA99+00C0B999+00C0B899 Dinheiro infinito
+00C07901 Tiro rapido
+00C07C01 Escudo infinito
+00C0AC06 Escudo infinito
+00C15D03 Tudo de graca
+00C0AA30 Ter energia maior
+
+[Felipe em Acao @ Brazil, Action Replay]
+00C01B04 Vidas infinitas
+
+[Felipe em Acao @ ]
+00C01B04 Vidas infinitas
+
+[Ferias Frustradas do Pica Pau @ Brazil, Action Replay]
+00C72A09 Vidas infinitas
+00C72B13 Energia infinita
+
+[Ferias Frustradas do Pica Pau @ Brazil]
+00C72A09 Vidas infinitas
+002-A35-3BE Vidas infinitas
+001-5F6-3B4 Invencivel
+00C72B13 Energia infinita
+
+[Final Bubble Bobble @ Japan]
+00CEB704 Vidas infinitas J1
+B68-647-3BE Vidas infinitas
+00CEB707 Vidas infinitas J1
+00CE9BFF Invencivel
+001-A6B-E68 Invencivel
+00CE9BFF+00CE9CFF Invencivel J1
+00CE7E00 Tempo infinito
+2A1-CEF-6E2 Tempo infinito
+00CF3707 Vidas infinitas J2
+002-22B-E68 Tiros nao machucam
+00CF1BFF+00CF1CFF Invencivel J2
+00CEEBFF Todos os itens
+23E-DC4-3B2 Escolher fase
+001-955-A22+001-9E5-C4E+186-D36-191+1A6-D46-806 Acerta sempre
+00E-F5E-5D4 Comecar com X e T
+003-925-E68 Monstro nao mata
+00E-036-E68+00D-BC6-E68 Chefe bebado nao mata
+1EA-614-B3A Bonus com mais tempo
+28A-614-B3A Bonus com mais tempo
+
+[Fire / Forget II | Fire | Forget II | Fire & Forget 2 @ Europe, Action Replay]
+00CE7F05 Vidas infinitas
+00CD561F Combustivel infinito
+00CD5724 Voo infinito
+00CD5E0D Foguetes infinitos
+
+[Fire / Forget II | Fire | Forget II | Fire & Forget 2 @ Europe]
+00CE7F05 Vidas infinitas
+3A4-6AF-2A2 Vidas infinitas
+00CD561F Combustivel infinito
+3A2-CFF-2A2 Combustivel infinito
+00CD5724 Voo infinito
+00CD5E0D Foguetes infinitos
+3A2-FBF-2A2 Voo infinito
+007-84F-3BE Foguetes infinitos
+
+[Fire / Ice | Fire | Ice | Fire & Ice @ Brazil]
+4D1-B6C-19E Vidas infinitas
+00D56B06 Vidas infinitas
+3A1-B7C-2A2 Vidas infinitas
+B64-589-3B4 Invencivel
+00E-C4A-3B4 Invencivel
+00CBB15E Invencivel
+423-FFB-2A2 Flocos de neve infinitos
+
+[Flash, The @ Europe, Action Replay]
+00C0A109+00C39409 Vidas infinitas
+00C39504 Energia infinita
+
+[Flash, The @ Europe, Brazil]
+00C0A109+00C39409 Vidas infinitas
+3CE-B6C-19E Vidas infinitas
+00C71102 Invencivel
+B6B-37D-3B4 Invencivel
+3AB-3CD-2A2 Invencivel apos um golpe
+C90-EE7-E69 Invencivel
+00C39504 Energia infinita
+3AE-BEC-2A2 Energia infinita
+3AE-83F-2A2 Tempo infinito
+00E-ACF-E6E Especial infinito
+00C08911 Menu secreto
+CD0-8F9-F79 Escolher fase
+C9E-31C-E69 Fogo nao machuca
+
+[Flicky @ Japan, New Zealand, Ja]
+00C0AA03 Vidas infinitas
+C9B-B7F-91D Invencivel
+014-60E-C4A Termina a fase rapido
+
+[Flintstones, The @ Europe, Brazil]
+00C9A203 Vidas infinitas
+00C9A504 Tempo infinito
+00CA27FF Tempo infinito
+00C9F20F Tinta infinita (fase 1)
+
+[Forgotten Worlds @ Europe, Action Replay]
+00CC8C0F Energia infinita
+00CD50FF+00CD51FF Dinheiro infinito
+00CC9200+00CC9300 Tiro rapido
+00CCE001 Ter pocao da vida
+00CCD101+00CCD205 Ter armadura
+
+[Forgotten Worlds @ Europe, Brazil]
+00CC8D21 Invencivel
+009-D1D-3B4 Invencivel
+00CC8C0F Energia infinita
+3AA-9FD-2A2 Energia infinita
+3A3-4ED-2A2 Energia infinita
+00CD50FF+00CD51FF Dinheiro infinito
+2A4-118-6E2 Dinheiro infinito
+00CC9200+00CC9300 Tiro rapido
+00CC8700 Ter pedra de voo
+00CCE001 Ter pocao da vida
+00CCD101+00CCD205 Ter armadura
+00CD4701 Pular fase
+
+[Fushigi no Oshiro Pit Pot @ Japan]
+00C02104 Vidas infinitas
+00CC8200 Jogo livre
+00CC8400 Sem inimigos
+
+[G-LOC Air Battle @ Europe, Action Replay]
+00CB2CFF Tempo infinito
+00CC0EFF Misseis infinitos
+00CC0D07 Blindagem infinita
+
+[G-LOC Air Battle @ Europe, Brazil]
+00CB2CFF Tempo infinito
+00CC0EFF Misseis infinitos
+00CC0D07 Blindagem infinita
+
+[Gain Ground @ Europe, Action Replay]
+00CFE409+00CFE509+00CFE609 Tempo infinito J1
+
+[Gain Ground @ Europe, Brazil, Beta]
+00CDE709 Vidas infinitas J1
+00CFE409+00CFE509+00CFE609 Tempo infinito
+00CFE33C Tempo parado
+00CE2709 Vidas infinitas J2
+
+[Gain Ground @ Europe, Brazil]
+00A-F7E-3BE Vidas infinitas
+00CDE709 Vidas infinitas J1
+00CDE358 Invencivel
+000-18D-4CA Invencivel
+00CFE409+00CFE509+00CFE609 Tempo infinito J1
+B62-60E-3BE Tempo infinito
+00CFE33C Tempo parado
+00CE2709 Vidas infinitas J2
+
+[Galactic Protector @ Japan, Action Replay]
+00C10400 Energia infinita
+
+[Galactic Protector @ Japan]
+00C10503 Vidas infinitas
+00C10400 Invencivel
+C94-7BE-2A2 Invencivel
+
+[Galaxy Force @ USA]
+00C07F0F Energia infinita
+00D-19C-F7E Dano infinito
+
+[Galaxy Force @ USA, Europe, Action Replay]
+00C07F0F Energia infinita
+
+[Gangster Town @ USA, Europe, Action Replay]
+00C0A510 Energia infinita
+
+[Gangster Town @ USA, Europe, Brazil]
+00C0A510 Energia infinita
+7EA-32D-3B7 Energia infinita
+00C0A510 Energia infinita J1
+00C0A810 Energia infinita J2
+
+[Gauntlet @ Europe, Action Replay]
+00C80F99 Energia infinita J1
+00C80E01 Pocoes infinitas
+00C8B620 Bonus sem tempo
+00C8DB01 Sem monstros novos
+
+[Gauntlet @ Europe, Brazil]
+3A5-73D-2A2+3A5-7CD-2A2 Energia infinita
+C95-73D-2A2 Energia infinita
+00C80F99 Energia infinita J1
+B6B-72D-3BE Creditos infinitos J1
+00C86803 Creditos infinitos J1
+3A5-90D-2A2+3A5-99D-2A2 Energia infinita J2
+B6B-7AD-3BE Creditos infinitos J2
+00C86903 Creditos infinitos J2
+7E6-C4D-3BE Chaves infinitas
+00C80E01 Pocoes infinitas
+00C8B620 Bonus sem tempo
+00C8DB01 Sem monstros novos
+7EF-BED-3BE Pocoes infinitas
+
+[George Foreman's KO Boxing @ Europe, Action Replay]
+00C128FF Energia infinita J1
+00C11104 Energia infinita
+00C13309+00C13409 Tempo infinito
+00C12900 Rival sem energia
+00C11204 Movimento infinito
+00C11304 Recuperacao infinita
+00C11505 Super socos infinitos
+
+[George Foreman's KO Boxing @ Europe, Brazil]
+00C11104 Energia infinita
+C94-00B-2A2 Energia infinita J1
+00C128FF Energia infinita J1
+00C13309+00C13409 Tempo infinito
+00C12900 Rival sem energia
+00C11204 Movimento infinito
+00C11304 Recuperacao infinita
+00C11505 Super socos infinitos
+
+[Geraldinho | Teddy Boy e Geraldinho @ Brazil, Action Replay]
+00C01B04 Vidas infinitas
+
+[Geraldinho | Teddy Boy e Geraldinho @ Brazil]
+00C01B04 Vidas infinitas
+
+[Ghost House @ Japan]
+003-20F-3BE Vidas infinitas
+3A6-71F-2A2 Energia infinita
+
+[Ghost House @ USA, Europe, Brazil]
+00C1BA09 Vidas infinitas
+003-5EF-3BE Vidas infinitas
+00C1F590 Energia infinita
+3A6-AFF-2A2 Energia infinita
+
+[Ghost House @ World, Action Replay, diff]
+00C1E002 Vidas infinitas
+00C21BC4 Energia infinita
+
+[Ghost House @ World, Action Replay]
+00C1BA09 Vidas infinitas
+00C1F590 Energia infinita
+
+[Ghostbusters @ USA, Europe, Action Replay, diff]
+00CE0B00 Tempo infinito
+00CE0199 Dinheiro infinito
+00CE815F Poder infinito
+00CE0D03 Cacadores infinitos
+
+[Ghostbusters @ USA, Europe, Brazil]
+00CE0B00 Tempo infinito
+00CE0199 Dinheiro infinito
+FD4-61B-91D+FD4-67B-91D+FD4-6DB-91D Dinheiro infinito
+00CE815F Poder infinito
+2AE-9A9-6E2 Poder infinito
+00CE0D03 Cacadores infinitos
+998-72E-E6A+998-6EE-A2A+998-6AE-E6A Comecar com dinheiro
+003-179-F70 Itens do carro infinitos
+001-9AC-3BE Cacadores infinitos
+000-CEE-A22 Sem inimigos
+2A9-07B-6E2 Sem dirigir
+
+[Ghouls'n Ghosts @ USA, Europe, Action Replay]
+00C03309 Vidas infinitas
+00C03E01 Invencivel
+00C04C01 Energia infinita
+00C05201 Tempo infinito
+00C04B40 Energia sempre cheia
+
+[Ghouls'n Ghosts @ USA, Europe]
+00C16001 Vidas infinitas
+00C03309 Vidas infinitas
+00B-5B4-3BE Vidas infinitas
+00C03E01 Invencivel
+C95-F2E-3BE Invencivel
+00C04C01 Energia infinita
+B65-F2E-3BE Energia infinita
+00C05201 Tempo infinito
+3A2-B0C-2A2 Magia infinita
+007-E14-D5E Menu secreto
+187-E24-4CA Menu secreto
+00C05D0D Menu secreto
+00C04B40 Energia sempre cheia
+00C15E00 Sapatos com pregos
+
+[Girl's Garden @ Japan, Australia, Ja]
+00C00F03 Vidas infinitas
+3A5-E0D-2A2 Vidas infinitas
+3A8-8ED-2A2 Tempo infinito
+00C01901 Tempo infinito
+00C01A09 Tempo parado
+
+[Global Defense @ USA, Europe, Action Replay, diff]
+00C13619 Energia infinita
+
+[Global Defense @ USA, Europe, Action Replay]
+00C06C03 Vidas infinitas
+00C13619 Energia infinita
+
+[Global Defense @ USA, Europe, Brazil]
+00C06C03 Vidas infinitas
+00C13619 Energia infinita
+C92-06E-6E2 Armas infinitas
+
+[Global Gladiators @ Europe, Brazil]
+00D0B903 Vidas infinitas
+B62-06E-3BE Vidas infinitas
+00D-E3D-7F4 Invencivel
+00D5062C Invencivel
+00D0BA3F Energia infinita
+00D50199 Energia infinita
+7E1-B8C-3B7 Energia infinita
+00D4EB09+00D4EA59 Tempo infinito
+009-77B-3BE Tempo infinito
+00D4EA3C Tempo parado
+1A4-3EA-E6E Menu secreto
+00D512FF Menu secreto
+00D512E6 Vidas e escudo infinitos
+
+[Golden Axe @ USA, Europe, Action Replay]
+00C00501+00C04501 Vidas infinitas
+00C1871F Energia infinita
+00C00601 Magia infinita
+
+[Golden Axe @ USA, Europe, Brazil]
+00C00501+00C04501 Vidas infinitas
+009-5FE-3BE Vidas infinitas
+C94-4CD-3B7 Invencivel
+00C1871F Energia infinita
+7E4-4CD-3B7 Energia infinita
+00C01500 Continues infinitos
+007-DDE-3BA Continues infinitos
+3A5-1BD-D5D Mata com um golpe
+C95-69D-089 Mata com um golpe
+00C00601 Magia infinita
+000-ABC-3B2 Magia infinita
+
+[Golden Axe Warrior @ USA, Europe, Action Replay]
+00C3181F Energia infinita
+00C0DB80 Magia infinita
+00C0DDFF Dinheiro infinito
+00C0DEFF Chaves infinitas
+00C0DA80 Comecar com mais energia
+00C0DC80 Comecar com magia maxima
+
+[Golden Axe Warrior @ USA, Europe, Brazil]
+00C31B80 Invencivel
+003-52D-3B4 Invencivel
+00C30502 Invencivel
+00C69880 Invencivel
+003-D4D-194 Invencivel
+C97-D6D-91D Energia infinita
+00C3181F Energia infinita
+7E7-D7D-3B7 Energia infinita
+007-A6D-91B Mata com um golpe
+00C0DB80 Magia infinita
+00C0DDFF Dinheiro infinito
+3A0-CEC-2A2 Magia infinita
+001-EB9-3BE Dinheiro infinito
+00C0DEFF Chaves infinitas
+3AC-5FA-2A2 Chaves infinitas
+00C0DA80 Comecar com mais energia
+00C0DC80 Comecar com magia maxima
+00C0E201 Ter o oleo magico
+00C0E301 Ter a tocha
+00C0E401 Ter magia do trovao
+00C0E501 Ter magia de terra
+00C0E601 Ter magia de fogo
+00C0E701 Ter magia de agua
+00C0E801 Ter a maca de ouro
+00C0E901 Ter a pena magica
+00C0EA01 Ter o sino de gelo
+00C0EB01 Ter o balao magico
+00C0EC01 Ter a canoa
+00C0ED01 Ter a corda magica
+00C0EE01 Ter a chave do ladrao
+00C0EF01 Ter tenis veloz
+00C0F001 Ter o navio
+00C31880 Energia sempre cheia
+004-AE8-A28+3A4-B98-D5D Tudo de graca
+3A0-E2C-2A2 Macas de ouro infinitas
+3A1-0CC-2A2 Penas infinitas
+48E-D4D-2AA Protecao mais longa
+60E-D4D-2AA Protecao mais longa
+7FE-D4D-2AA Protecao mais longa
+C99-3CD-E69 Itens nao somem
+
+[Golfamania @ Europe, Action Replay]
+00C7AA06 Poder maximo
+00C7AB06 Precisao maxima
+00C7AC06 Sorte maxima
+00C7AE11 Nivel maximo
+
+[Golfamania @ Europe, Beta]
+00C77801 Sempre na 1a tacada
+
+[Golfamania @ Europe, Brazil]
+00C7AA06 Poder maximo
+00C7AB06 Precisao maxima
+00C7AC06 Sorte maxima
+00C7AE11 Nivel maximo
+00C77801 Sempre na 1a tacada
+7EF-E5D-3B7 Sempre na 1a tacada
+7E4-42C-3B7 Sempre na 1a tacada
+
+[Golgo 13 @ Japan]
+00C20805 Vidas infinitas
+3A7-A9E-2A2 Vidas infinitas
+C99-98F-7F4 Invencivel
+00C23263 Tempo infinito
+B67-1EE-3BE Tempo infinito
+00C2313C Tempo parado
+00C-ACF-C49 Termina a fase rapido
+
+[Golvellius @ USA, Europe, Action Replay]
+00C84099 Dinheiro infinito
+00C845FF Pontes prontas
+00C8460F Comecar com braceletes
+00C84A03 3 aneis verdes
+00C848FF Super espada
+
+[Golvellius - Valley of Doom @ USA, Europe, Brazil]
+008-34C-3B7 Invencivel
+00C81A06 Invencivel
+00C83601 Energia infinita
+7E8-34C-3B7 Energia infinita
+00C84099 Dinheiro infinito
+18D-B1C-6EA+18E-28C-6EA+18E-6DC-6EA+18E-B2C-6EA Atravessa paredes
+00C845FF Pontes prontas
+00C8460F Comecar com braceletes
+00C84A03 3 aneis verdes
+00C848FF Super espada
+
+[GP Rider @ Europe, Brazil]
+00CA2D99 Tempo infinito
+3A9-88F-2A2 Tempo infinito
+00CA2E00 Tempo parado
+
+[Great Baseball @ USA, Europe]
+00C10800 Rival nao pontua
+00C10963 Pontos altos
+
+[Great Baseball @ World, Action Replay]
+00C10800 Rival nao pontua
+00C10963 Pontos altos
+
+[Great Basketball @ World, Action Replay]
+00C3C000 Rival nao pontua
+
+[Great Basketball @ World]
+00C3C000 Rival nao pontua
+
+[Great Golf @ Japan]
+00C09501 Sempre na 1a tacada
+
+[Great Golf @ World, Action Replay]
+00CA2A09 Descansos infinitos
+00C1F801 Sempre na 1a tacada
+
+[Great Golf @ World, Beta]
+00CA2A09 Descansos infinitos
+00C1F801 Sempre na 1a tacada
+
+[Great Ice Hockey @ Japan, USA]
+00C20F00 Rival nao pontua
+00C20C00 Rival nao pontua
+
+[Great Ice Hockey @ USA, Japan, Action Replay]
+00C20F00 Rival nao pontua
+00C20C00 Rival nao pontua
+
+[Great Soccer @ Europe, Japan, Taiwan, Action Replay]
+00C11A00 Rival nao pontua
+00C11663 Pontos altos
+
+[Great Soccer @ Japan]
+00C12109+00C12309+00C12509 Tempo infinito
+00C11A00 Rival nao pontua
+00C11663 Pontos altos
+
+[Great Volleyball @ USA, Europe, Brazil]
+00C4F100 Rival nao pontua
+00C4E109 Pontos altos
+
+[Great Volleyball @ World, Action Replay]
+00C4F100 Rival nao pontua
+00C4E109 Pontos altos
+
+[Gulkave @ Japan]
+002-5DA-3BE Vidas infinitas
+00C2C504 Vidas infinitas
+00C2AC7D Invencivel
+00E-D5E-3B4 Invencivel
+3A4-25D-2A2 Escudo infinito
+00C2AD20 Escudo infinito
+
+[Gun.Smoke @ Korea, Unl]
+00C00303 Vidas infinitas
+
+[H.E.R.O. @ Japan]
+00C0D704 Vidas infinitas
+00C0D206 Bombas infinitas
+
+[Haja no Fuuin @ Japan]
+00C50AFF Energia infinita
+
+[Hang On II | Hang-On 2 @ Japan, Australia, Ja]
+00C04C3D Tempo infinito
+00C04B3C Tempo parado
+C9F-F1D-E69 Tempo infinito
+
+[Hang-On @ Europe]
+B64-12D-3BE Tempo infinito
+00C00D3C Tempo infinito
+00C00C00 Tempo parado
+
+[Hang-On @ Europe, Japan, Action Replay]
+00C00D35 Tempo infinito
+
+[Hang-On @ Japan]
+00C00D35 Tempo infinito
+B64-85D-3BE Tempo infinito
+00C00C00 Tempo parado
+
+[Hang-On / Astro Warrior | Hang-On | Astro Warrior | Hang-On & Astro Warrior @ USA]
+3A1-63F-2A2 Vidas infinitas
+3A1-A4F-2A2 Vidas infinitas J1
+C9A-E9E-91D Invencivel
+3A9-20F-2A2 Invencivel
+B64-169-3BE Tempo infinito
+00C00D3C Tempo infinito
+00C00C00 Tempo parado
+3A1-EDF-2A2 Vidas infinitas J2
+
+[Hang-On / Safari Hunt | Hang-On | Safari Hunt | Hang-On & Safari Hunt @ USA, Action Replay]
+00C1E91E Municao infinita
+
+[Hang-On / Safari Hunt | Hang-On | Safari Hunt | Hang-On & Safari Hunt @ USA, Beta]
+00C00D3C Tempo infinito
+00C00C00 Tempo parado
+00C1E91E Municao infinita
+
+[Hang-On / Safari Hunt | Hang-On | Safari Hunt | Hang-On & Safari Hunt @ USA]
+B60-EA9-3BE Tempo infinito
+00C00D3C Tempo infinito
+00C00C00 Tempo parado
+00E-E1F-3BE Municao infinita
+00C1E91E Municao infinita
+
+[Heavyweight Champ @ Europe]
+00C128A0 Energia infinita J1
+00C13309 Tempo infinito
+00C12900 Rival sem energia
+00C4220A Vence rapido
+00C11C09 Pontos infinitos
+
+[Heroes of the Lance @ Europe, Action Replay]
+00DBB513 Energia Goldmoon
+00DBDD1D Energia Sturm
+00DC0520 Energia Caramon
+00DC551F Energia Tanis
+00DC7D0F Energia Tasslehoff
+00DCA51F Energia Riverwind
+00DCCD26 Energia Flint
+00DC2D08 Energia Raistlin
+
+[Heroes of the Lance @ Europe, Brazil]
+00DBB513 Energia Goldmoon
+00DBDD1D Energia Sturm
+00DC0520 Energia Caramon
+00DC551F Energia Tanis
+00DC7D0F Energia Tasslehoff
+00DCA51F Energia Riverwind
+00DCCD26 Energia Flint
+00DC2D08 Energia Raistlin
+
+[Hokuto no Ken @ Japan]
+00D9AA09 Vidas infinitas
+00DB9340 Energia infinita
+00D9A764 Tempo infinito
+
+[Home Alone @ Europe, Action Replay]
+00C01809 Vidas infinitas
+00C01540 Tempo infinito
+
+[Home Alone @ Europe]
+00C01809 Vidas infinitas
+00C01540 Tempo infinito
+00C10C03 Itens infinitos
+
+[Hook @ Europe, Action Replay]
+00DB0809 Vidas infinitas
+00DAB902 Energia infinita
+
+[Hook @ Europe, Proto]
+00DB0809 Vidas infinitas
+00DB3EFF Invencivel
+001-82D-7F4 Invencivel
+00DAB902 Energia infinita
+00DABD2F Tempo parado
+00DABA04 Ter energia maxima
+00DAB714 Voo infinito
+
+[Hustle Chumy | Hustle Chummy @ Japan]
+00C15709 Vidas infinitas
+
+[Impossible Mission @ Europe, Action Replay]
+00C0CC00+00C0CB00+00C0CA00 Tempo infinito
+
+[Impossible Mission @ Europe, Brazil, Beta]
+00C0CD32 Tempo parado
+
+[Impossible Mission @ Europe, Brazil]
+00C0CC00+00C0CB00+00C0CA00 Tempo infinito
+00C0CD32 Tempo parado
+7E6-FBC-3B7 Tempo infinito
+
+[Incredible Crash Dummies, The @ Europe, Action Replay]
+00C08B09 Vidas infinitas
+00C08599 Tempo infinito
+
+[Incredible Crash Dummies, The @ Europe, Brazil]
+00C08B09 Vidas infinitas
+00C08599 Tempo infinito
+
+[Incredible Hulk, The @ Europe, Action Replay]
+00C40F04 Vidas infinitas
+00C41860 Energia infinita
+
+[Incredible Hulk, The @ Europe, Brazil]
+00C40F04 Vidas infinitas
+00C41860 Energia infinita
+
+[Indiana Jones and the Last Crusade @ Europe, Action Replay]
+00C98709 Vidas infinitas
+00CBB909+00CBA909 Tempo infinito
+00C9C002 Creditos infinitos
+00C97309 Chicotes infinitos
+
+[Indiana Jones and the Last Crusade @ Europe, Brazil]
+00C98709 Vidas infinitas
+002-CEF-3BE Vidas infinitas
+C9A-C5A-A29+C91-E79-A29 Invencivel
+00C9C130 Energia infinita
+7E1-B59-3B7 Energia infinita
+005-94E-3BC Tempo infinito
+00CBBA09 Tempo infinito
+00C9C002 Creditos infinitos
+00C94701 Pular fase
+00C97309 Chicotes infinitos
+00A-AEA-19E Chicotes infinitos
+002-69F-7F4 Pular fase
+
+[James 'Buster' Douglas Knockout Boxing @ USA, Action Replay, diff]
+00C128A0 Energia infinita J1
+00C13309 Tempo infinito
+00C12900 Rival sem energia
+00C4220A Vence rapido
+00C11C09 Pontos infinitos
+
+[James 'Buster' Douglas Knockout Boxing @ USA, Action Replay]
+00C128A0 Invencivel
+00C11508 Super socos infinitos
+
+[James 'Buster' Douglas Knockout Boxing @ USA]
+00C128A0 Invencivel
+C98-DAC-2A2 Energia infinita J1
+00C11508 Super socos infinitos
+
+[James Bond 007 - The Duel @ Brazil]
+00DEB169 Invencivel
+000-7FC-19F Invencivel
+
+[James Bond 007 - The Duel @ Europe]
+00C73503 Vidas infinitas
+3A6-5BC-2A2 Vidas infinitas
+00DEAD69 Invencivel
+005-56C-19F Invencivel
+00C11304 Ter energia cheia
+
+[James Bond 007 - The Duel @ Europe, Brazil, Action Replay]
+00C11304 Ter energia cheia
+
+[James Pond 2 - Codename RoboCod @ Europe, Action Replay]
+00DA7D03 Vidas infinitas
+00DAC303 Invencivel
+00DA7E03 Energia infinita
+00DA7C03 Continues infinitos
+
+[James Pond 2 - Codename RoboCod @ Europe, Brazil]
+00DA7D03 Vidas infinitas
+00F-8CB-3BE Vidas infinitas
+00DAC303 Invencivel
+00E-CAD-19B Invencivel
+2AE-D0D-6E2 Invencivel apos um golpe
+B6F-3EB-3BE Invencivel
+C3E-92B-E61 Invencivel
+00DA7E03 Energia infinita
+00DA7C03 Continues infinitos
+005-87F-3BE Continues infinitos
+00E-BEC-3BE Espinhos nao machucam
+045-7AF-E66+046-E3F-E66 Comecar com mais energia
+055-7AF-E66+056-E3F-E66 Comecar com mais energia
+18E-B4C-6EA Espinhos nao machucam
+
+[Jang Pung II @ 1993, Sieko, KR]
+00D4D299 Tempo infinito
+
+[Jang Pung II @ Korea, Action Replay]
+00D4D299 Tempo infinito
+
+[Joe Montana Football @ USA, Europe, Action Replay]
+00C86800 Rival nao pontua
+00C86699 Pontos altos
+
+[Joe Montana Football @ USA, Europe, Brazil]
+00C86800 Rival nao pontua
+00C86699 Pontos altos
+
+[Jungle Book, The @ Europe, Action Replay]
+00C82E09 Vidas infinitas
+00C82D09+00C82C09+00C82B09 Tempo infinito
+
+[Jungle Book, The @ Europe, Brazil]
+00C82E09 Vidas infinitas
+00C82D04 Vidas infinitas
+00C8B002 Invencivel
+003-E1C-7F4 Invencivel
+00C8B15F Invencivel
+00C82E06 Energia infinita
+002-BC9-082 Tempo infinito
+00C82D09 Tempo infinito
+00C82C09 Tempo infinito
+00C82B09 Tempo infinito
+00C83232 Pistola de banana
+00C82F81 Bumerangue
+
+[Jurassic Park @ Europe, Action Replay]
+00C03009 Vidas infinitas
+00C1EA03 Energia infinita
+00C03409 Continues infinitos
+00CA0003 Energia do carro
+
+[Jurassic Park @ Europe, Brazil]
+00C03003 Vidas infinitas
+00C03009 Vidas infinitas
+3A9-799-2A2 Vidas infinitas
+00C03063 Vidas infinitas
+01D-A2D-3B4 Invencivel
+00DD9002 Invencivel
+189-79D-6EA Invencivel
+00DD90FF Invencivel apos um golpe
+3A5-C18-2A2 Energia infinita
+7E9-AAD-3B7 Energia infinita
+00CA0003 Energia infinita
+00C1EA03 Energia infinita
+00C03409 Continues infinitos
+00A-C09-3BE Continues infinitos
+00C03463 Continues infinitos
+00CA0003 Energia do carro
+00C1EA03 Energia (a pe)
+004-B1A-3BE Kit medico infinito
+00C03309 Kit medico infinito
+
+[Kenseiden @ Japan]
+00C09009 Vidas infinitas
+3A7-C0E-2A2 Vidas infinitas
+3A1-EBE-2A2 Invencivel apos um golpe
+00C11114 Energia infinita
+3A3-78A-2A2 Energia infinita
+
+[Kenseiden @ USA, Europe, Brazil]
+00C09009 Vidas infinitas
+3A7-EDE-2A2 Vidas infinitas
+00C11E1B Invencivel
+B61-E8E-3B4 Invencivel
+B62-15E-3B4 Invencivel
+3A2-18E-2A2 Invencivel apos um golpe
+183-88A-2AA+C91-ACE-C49+181-93E-4CA Invencivel
+00C11114 Energia infinita
+3A3-A5A-2A2 Energia infinita
+
+[Kenseiden @ World, Action Replay]
+00C09009 Vidas infinitas
+00C11114 Energia infinita
+
+[King's Quest - Quest for the Crown @ USA, Action Replay]
+00D24A01 Invencivel
+00D27CFF Pontos altos
+00D28201 Invisivel
+00D24B01 Ter a adaga
+00D24C01 Ter o balde
+00D24D01 Ter a agua
+00D24E01 Ter o escudo magico
+00D24F01 Ter o espelho magico
+00D25001 Ter o bau magico
+00D25101 Ter os feijoes
+00D25201 Ter o anel
+00D25301 Ter a bolsa
+00D25401 Ter a cenoura
+00D25501 Ter a chave
+00D25601 Ter a noz
+00D25701 Ter o cetro
+00D25801 Ter o ovo de ouro
+00D25901 Ter o trevo
+00D25A01 Ter a tigela
+00D25B01 Ter as pedrinhas
+00D25C01 Ter o cogumelo
+00D25D01 Ter o queijo
+00D25E01 Ter o violino
+00D25F01 Ter o bilhete
+00D26001 Ter o estilingue
+00D26101 Ter o trevo
+
+[King's Quest - Quest for the Crown @ USA]
+00D24A01 Invencivel
+00D27CFF Pontos altos
+00D28201 Invisivel
+00D24B01 Ter a adaga
+00D24C01 Ter o balde
+00D24D01 Ter a agua
+00D24E01 Ter o escudo magico
+00D24F01 Ter o espelho magico
+00D25001 Ter o bau magico
+00D25101 Ter os feijoes
+00D25201 Ter o anel
+00D25301 Ter a bolsa
+00D25401 Ter a cenoura
+00D25501 Ter a chave
+00D25601 Ter a noz
+00D25701 Ter o cetro
+00D25801 Ter o ovo de ouro
+00D25901 Ter o trevo
+00D25A01 Ter a tigela
+00D25B01 Ter as pedrinhas
+00D25C01 Ter o cogumelo
+00D25D01 Ter o queijo
+00D25E01 Ter o violino
+00D25F01 Ter o bilhete
+00D26001 Ter o estilingue
+00D26101 Ter o trevo
+
+[Klax @ Europe, Action Replay]
+00C0E609 Creditos infinitos
+00C09F00 Gotas infinitas
+
+[Klax @ Europe]
+00C0E609 Creditos infinitos
+3A2-78C-2A2 Creditos infinitos
+00C09F00 Gotas infinitas
+3A4-5EC-2A2 Gotas infinitas
+
+[Krusty's Fun House @ Europe, Action Replay]
+00C42903 Vidas infinitas
+
+[Krusty's Fun House @ Europe, Brazil]
+00C42903 Vidas infinitas
+008-5D5-B31 Invencivel
+00C42A64 Invencivel
+00C24C00 Termina a fase rapido
+
+[Kujaku Ou @ Japan]
+00C02599 Energia maxima
+
+[Kung Fu Kid @ USA, Europe, Action Replay]
+00C08109 Vidas infinitas
+00C4592C Energia infinita
+00C4BC99 Tempo infinito
+
+[Kung Fu Kid @ USA, Europe, Brazil]
+00C08109 Vidas infinitas
+3AB-8AF-2A2 Vidas infinitas
+00C45928 Invencivel
+00C4592C Energia infinita
+00C4BC99 Tempo infinito
+00B-51E-E6E Tempo infinito
+03B-89F-F72 Sem game over
+
+[Land of Illusion Starring Mickey Mouse @ Europe, Action Replay]
+00C09F09 Vidas infinitas
+00C09902 Energia infinita
+00C0A299 Tempo infinito
+00C0AD07 Ar infinito
+
+[Land of Illusion Starring Mickey Mouse @ Europe, Brazil]
+00C09F09 Vidas infinitas
+7E9-DAD-3B7 Vidas infinitas
+00C22726 Invencivel
+C9A-166-91D Invencivel
+00C22601 Invencivel (piscando)
+18C-E77-6EA Invencivel
+00C09902 Energia infinita
+B6C-197-3BE Energia infinita
+00C0A299 Tempo infinito
+002-B3E-E6E Tempo infinito
+00C0A119 Tempo parado
+00C22AFF Pulo alto
+00C0AD07 Ar infinito
+001-A1E-3BE Ar infinito
+
+[Laser Ghost @ Europe]
+00C33830 Energia infinita
+3AC-BCE-2A2 Energia infinita
+00C01C02 Tempo infinito
+00B-7D9-3BE Tempo infinito
+
+[Legend of Illusion Starring Mickey Mouse @ Brazil, Action Replay]
+00C30409 Vidas infinitas
+00C30509 Energia infinita
+
+[Legend of Illusion Starring Mickey Mouse @ Brazil]
+00C30409 Vidas infinitas
+002-29A-3BE Vidas infinitas
+00C30509 Energia infinita
+
+[Lemmings @ Europe, Action Replay]
+00DAD309+00DAD209+00DAD109 Tempo infinito
+00DB740A Bombas infinitas
+00DB720A Escalador infinito
+00DB730A Paraquedas infinitos
+00DB750A Bloqueadores infinitos
+00DB760A Construtores infinitos
+00DB770A Escavadores infinitos
+00DB780A Mineiros infinitos
+00DB790A Cavadores infinitos
+00DB5C64 Termina a fase rapido
+00DB4C64 100% salvos
+
+[Lemmings @ Europe, Brazil]
+00DAD309+00DAD209+00DAD109 Tempo infinito
+7E9-C5F-3B7 Tempo infinito
+00DB740A Bombas infinitas
+00DB720A Escalador infinito
+00DB730A Paraquedas infinitos
+00DB750A Bloqueadores infinitos
+00DB760A Construtores infinitos
+00DB770A Escavadores infinitos
+00DB780A Mineiros infinitos
+00DB790A Cavadores infinitos
+00DB5C64 Termina a fase rapido
+00DB4C64 100% salvos
+00C-C4D-19E Lemmings a vontade
+
+[Lemmings 2 - The Tribes @ Europe, Proto]
+00C-C7F-3BA Tempo infinito
+00C50B00 Tempo parado
+00E-D24-3BE Lemmings a vontade
+
+[Line of Fire @ Europe, Action Replay]
+00CB8109 Vidas infinitas
+
+[Line of Fire @ Europe, Brazil]
+00CB8109 Vidas infinitas
+003-B0C-3BE Vidas infinitas
+00C61432 Invencivel
+4E5-F6A-D51+4EE-925-D51 Invencivel
+623-60C-F70 Invencivel
+00C61830 Energia infinita
+7EF-06F-3B7+7E3-42C-3B7 Energia infinita
+00CB9309 Continues infinitos
+001-489-3BE Continues infinitos
+00CB9409+00CB9509+00CB9609 Misseis infinitos
+7E3-B3B-3B7 Misseis infinitos
+00C10401 Menu secreto
+CDC-0CD-F79 Menu secreto
+00C10200 Modo 2D
+
+[Lion King, The @ Europe, Action Replay]
+00C63D09 Vidas infinitas
+
+[Lion King, The @ Europe, Brazil]
+00C63D09 Vidas infinitas
+3A6-8EC-2A2 Vidas infinitas
+00C6DD5E Invencivel
+B67-65B-7F4 Invencivel
+3A6-2F9-2A2 Energia infinita
+
+[Lord of Sword @ Japan]
+00C1292F Energia infinita
+
+[Lord of the Sword @ USA, Europe, Action Replay]
+00C1292F Energia infinita
+
+[Lord of the Sword @ USA, Europe, Brazil]
+00C12C76 Invencivel
+005-07E-19B Invencivel
+00C1292F Energia infinita
+
+[Lucky Dime Caper Starring Donald Duck, The @ Europe, Action Replay]
+00C06903 Vidas infinitas
+00C13F01 Invencivel
+00C13E01 Energia infinita
+00C08D0F Tempo infinito
+00C08805 Martelo no maximo
+00C12112 Voar
+
+[Lucky Dime Caper Starring Donald Duck, The @ Europe, Brazil]
+00C06903 Vidas infinitas
+B6A-25E-3BE Vidas infinitas
+008-5FC-F77 Invencivel
+00C13F2C Invencivel
+00C13F01 Invencivel
+00C13E01 Energia infinita
+005-50E-3BE Energia infinita
+00C08D0F Tempo infinito
+003-39F-3BE Tempo infinito
+00C08C04 Tempo parado
+378-8FC-A29 Mata com um golpe
+017-7BF-E6A Escolher fase
+00C08805 Martelo no maximo
+00C12112 Voar
+
+[Makai Retsuden @ Japan]
+00C08109 Vidas infinitas
+00C4592C Energia infinita
+00C4BC99 Tempo infinito
+
+[Marble Madness @ Europe, Action Replay]
+00DED809 Tempo infinito
+00DFACB3 Tempo infinito
+
+[Marble Madness @ Europe]
+00DFACB3 Tempo infinito
+00DED809 Tempo infinito
+00DFC4B3 Tempo infinito
+3AD-16F-2A2 Tempo infinito
+005-E0F-C4E+005-E7F-E62 Escolher fase
+00DFC900 Zero mortos
+
+[Marksman Shooting / Trap Shooting | Marksman Shooting | Trap Shooting | Marksman Shooting & Trap Shooting @ USA, Brazil]
+00C1E703 Municao infinita
+
+[Marksman Shooting / Trap Shooting / Safari Hunt | Marksman Shooting | Trap Shooting | Safari Hunt @ Europe, Action Replay, diff]
+00C1E703 Municao infinita
+
+[Marksman Shooting / Trap Shooting / Safari Hunt | Marksman Shooting | Trap Shooting | Safari Hunt @ Europe]
+00C1E91E Municao infinita
+
+[Master Mega Man @ ]
+00C0B999 Ter 99 de ouro
+
+[Master of Darkness @ Europe, Action Replay, diff]
+00DFBA03 Vidas infinitas
+00CA3A20 Energia infinita
+00DFC309+00DFC409+00DFC509 Tempo infinito
+
+[Master of Darkness @ Europe, Action Replay]
+00DFBA03 Vidas infinitas
+00DFB463 Invencivel
+00CA3A20 Energia infinita
+00DFC309+00DFC409+00DFC509 Tempo infinito
+00DFB963 Municao infinita
+
+[Master of Darkness @ Europe, Brazil]
+00DFBA03 Vidas infinitas
+3A1-59E-2A2 Vidas infinitas
+00DFB463 Invencivel
+006-68B-3B4 Invencivel
+00CA3C36 Invencivel
+005-E7B-3B4 Invencivel
+C96-DFB-91D Invencivel
+00CA3C39 Invencivel
+C96-D1B-E69 Invencivel
+00CA3A20 Energia infinita
+3A6-F8B-2A2 Energia infinita
+00DFC309+00DFC409+00DFC509 Tempo infinito
+B6C-1FB-3BE Tempo infinito
+00DFC21E Tempo parado
+00DFB963 Municao infinita
+3A3-44D-2A2 Municao infinita
+000-EB7-2AE Menu secreto
+
+[Masters of Combat @ Europe, Action Replay]
+00C94788 Energia infinita J1
+00C80763 Tempo infinito
+
+[Masters of Combat @ Europe, Brazil]
+00C94788 Energia infinita J1
+00C80763 Tempo infinito
+00C93704 Jogar como Alien
+
+[Maze Hunter 3-D @ USA, Europe, Action Replay, diff]
+00C03F09 Vidas infinitas
+
+[Maze Hunter 3-D @ USA, Europe, Action Replay]
+00C03F09 Vidas infinitas
+00C29001 Traje de luz
+00C29002 Traje que absorve
+00C29101 Tenis de pulo
+00C29102 Sapatos com pregos
+00C29103 Tenis de poder
+00C29401 Ter a chave
+00C29501 Ter a barra
+
+[Maze Hunter 3-D @ USA, Europe, Brazil]
+00C03F09 Vidas infinitas
+3AB-20D-2A2 Vidas infinitas
+00C29001 Traje de luz
+00C29002 Traje que absorve
+00C29101 Tenis de pulo
+00C29102 Sapatos com pregos
+00C29103 Tenis de poder
+00C29401 Ter a chave
+00C29501 Ter a barra
+006-3EF-E6E Modo 2D
+00DFFB00 Modo 2D
+
+[Maze Walker @ Japan]
+00C03F09 Vidas infinitas
+006-3EF-E6E Modo 2D
+00DFFB00 Modo 2D
+
+[Mega Man 2 @ Brazil, Action Replay]
+00C0B999 Ter 99 de ouro
+
+[Megumi Rescue @ Japan]
+00E-DBC-3BE Vidas infinitas
+00C05709 Vidas infinitas
+3A5-42B-2A2 Energia infinita
+00C059FF Energia infinita
+C38-41C-E61+B88-B6C-084+A48-A2C-A2A+388-A3C-08E+1C9-1AC-916+FC8-FAC-195+679-65C-4C3+00D-8DC-F7E Cama elastica maior
+00C07901 Cama elastica maior
+
+[Mercs @ Europe, Action Replay]
+00D3B21F Energia infinita
+00D09101 Tempo infinito
+00D0A203+00D0A303+00D0A603 Ter rifle no maximo
+00D0A204+00D0A301+00D0A501+00D0A602 Ter lanca-chamas
+00D0A206+00D0A304+00D0A502+00D0A603 Ter lanca-foguetes
+00D0A207+00D0A302+00D0A503+00D0A603 Ter tiro espalhado
+00D20E00 1o chefe nao atira
+
+[Mercs @ Europe, Brazil]
+C9D-B74-2A2 Invencivel
+00D3B21F Energia infinita
+00D09101 Tempo infinito
+00D39C09 Bombas infinitas
+00D0A203+00D0A303+00D0A603 Ter rifle no maximo
+00D0A204+00D0A301+00D0A501+00D0A602 Ter lanca-chamas
+00D0A206+00D0A304+00D0A502+00D0A603 Ter lanca-foguetes
+00D0A207+00D0A302+00D0A503+00D0A603 Ter tiro espalhado
+00D20E00 1o chefe nao atira
+00DCC901 Energia sempre cheia
+
+[Michael Jackson's Moonwalker @ USA, Europe, Action Replay]
+00C57606 Energia infinita
+00C09012 Chapeu infinito
+
+[Michael Jackson's Moonwalker @ USA, Europe, Brazil]
+B67-EBF-3BE Vidas infinitas
+00C-7BC-082 Invencivel
+00C5712E Invencivel
+00C57606 Energia infinita
+3AC-8EC-2A2 Energia infinita
+00C09012 Chapeu infinito
+
+[Mick / Mack as the Global Gladiators | Mick | Mack as the Global Gladiators | Mick & Mack As The Global Gladiators @ Europe, Action Replay, diff]
+00D0B903 Vidas infinitas
+00D0BA3F Energia infinita
+
+[Mick / Mack as the Global Gladiators | Mick | Mack as the Global Gladiators | Mick & Mack As The Global Gladiators @ Europe, Action Replay]
+00D0B909 Vidas infinitas
+00D50199 Energia infinita
+00D4EB09+00D4EA59 Tempo infinito
+
+[Micro Machines @ Europe]
+00DC0909 Vidas infinitas
+00DC4B01 Vidas infinitas
+3AF-787-2A2 Vidas infinitas
+00DF6F05+00DF7005+00DF7100 Tempo infinito
+3AE-185-2A2 Tempo infinito
+00DF7200 Tempo parado
+00DC4C01 Sempre em primeiro
+18D-769-4CA Sempre em primeiro
+094-D24-E6E Escolher fase
+00DF2401 Sempre na ultima volta
+00DC4901 Rivais explodem
+00DC4E01 Super derrapagem
+00DC4F01 Rivais mais faceis
+00DC5001 Carro mais rapido
+02D-709-E6E Vence com 1 volta
+
+[Miracle Warriors - Seal of the Dark Lord @ USA, Europe, Action Replay, diff]
+00C50AFF Energia infinita
+00C43060+00C431EA Dinheiro maximo
+00C40704 Cajados infinitos
+00C40804 Esferas infinitas
+00C40904 Pedras infinitas
+00C40B01 Nozes infinitas
+00C40A01 Ter o pergaminho
+00C434FF Presas infinitas
+00C4320B Ervas infinitas
+00C40305 Penas infinitas
+
+[Miracle Warriors - Seal of the Dark Lord @ USA, Europe, Action Replay]
+00C50AFF Energia infinita
+
+[Miracle Warriors - Seal of the Dark Lord @ USA, Europe, Brazil]
+C96-03B-6E2 Energia infinita
+00C50AFF Energia infinita
+00C43060+00C431EA Dinheiro maximo
+00F-7AD-E69 Atravessa paredes
+00C40704 Cajados infinitos
+00C40804 Esferas infinitas
+00C40904 Pedras infinitas
+00C40B01 Nozes infinitas
+00C40A01 Ter o pergaminho
+00C434FF Presas infinitas
+00C4320B Ervas infinitas
+00C40305 Penas infinitas
+00C50900 Personagem 1 sobe rapido
+00C54A20 Energia - Personagem 2
+00C54900 Personagem 2 sobe rapido
+00C58A20 Energia - Personagem 3
+00C58900 Personagem 3 sobe rapido
+00C5CA20 Energia - Personagem 4
+00C5C900 Personagem 4 sobe rapido
+C99-0FF-A29+C99-2AF-A29 Sem batalhas
+
+[Missile Defense 3-D @ USA, Europe, Action Replay]
+00C06003 Ter laser
+
+[Missile Defense 3-D @ USA, Europe, Brazil]
+00C06100 Misseis destruidos
+00C06003 Ter laser
+C32-82E-C41 Modo 2D
+00C02000 Modo 2D
+
+[Monaco GP @ Japan, Europe, Australia, New Zealand, Ja]
+00C20104 Carros infinitos
+
+[Monica no Castelo do Dragao @ Brazil, Action Replay]
+00C0B999 Ter 99 de ouro
+
+[Monica no Castelo do Dragao @ Brazil]
+00C1C1B9 Invencivel
+008-AFE-19B Invencivel
+00C0B999 Ter 99 de ouro
+
+[Monopoly @ USA]
+00C32C20 Casas infinitas
+00C32D0C Hoteis infinitos
+
+[Monopoly @ USA, Europe, Action Replay]
+00C32C20 Casas infinitas
+00C32D0C Hoteis infinitos
+
+[Montezuma's Revenge featuring Panama Joe @ USA, Action Replay]
+00C00709 Vidas infinitas
+00C00409 Pula telas
+
+[Montezuma's Revenge featuring Panama Joe @ USA]
+00C00709 Vidas infinitas
+00C089E2 Invencivel
+00C00409 Pula telas
+
+[Mortal Kombat @ Europe, Action Replay]
+00C48849 Energia infinita J1
+00C43609 Tempo infinito
+00C40B07 Continues infinitos
+00C48A00 Rival sem energia
+00C48A48 Energia infinita J2
+00C40928 Codigo do sangue
+
+[Mortal Kombat @ Europe, Brazil]
+005-F88-91D+005-F98-193+7B5-FA8-80E+FE5-FB8-5D0+895-FC8-7F0 Invencivel J1
+00C48849 Energia infinita J1
+003-0AB-F79 Energia infinita J1
+00C43609 Tempo infinito
+00B-01C-3BE Tempo infinito
+00C40B07 Continues infinitos
+004-2B6-19E Creditos infinitos
+00C48A00 Rival sem energia
+00C48A48 Energia infinita J2
+003-12B-F79 Energia infinita J2
+00C40928 Codigo do sangue
+075-998-F72 Escolher o Goro
+DEB-876-5D3 Codigo do sangue
+
+[Mortal Kombat 3 @ Brazil, Action Replay]
+00D3A509 Creditos infinitos
+
+[Mortal Kombat 3 @ Brazil]
+CEA-584-D5D Energia infinita J1
+00D3A509 Creditos infinitos
+04D-074-E66 Escolher Shao Kahn
+006-11C-19A+006-12C-19A Vence rapido
+
+[Mortal Kombat II @ Europe, Action Replay]
+00C48849 Energia infinita J1
+00C40B09 Creditos infinitos
+00C48A00 Rival sem energia
+
+[Mortal Kombat II @ Europe, Brazil]
+00F-D59-91D+00F-D69-193+7BF-D79-80E+FEF-D89-5D0+88F-D99-7F0 Invencivel J1
+00C48849 Energia infinita J1
+00B-459-F79 Energia infinita J1
+00C43609 Tempo infinito
+005-A25-3BE Tempo infinito
+00C40B09 Creditos infinitos
+3A4-056-2A2 Creditos infinitos
+00C48A00 Rival sem energia
+00C41200 Rival nunca vence
+00B-4D9-F79 Energia infinita J2
+0DD-164-C4A Escolhe os chefes
+00C41002 Vence rapido
+
+[Ms. Pac-Man @ Europe, Action Replay]
+00DA4E03 Vidas infinitas
+
+[Ms. Pac-Man @ Europe, Brazil]
+00A-75D-3BE Vidas infinitas
+00DA4E05 Vidas infinitas J1
+185-9DC-2AA Invencivel
+E55-A5C-3B2+355-A6C-08E Invencivel
+007-AEC-A28 Invencivel sem acabar
+00DA9305 Vidas infinitas J2
+208-6DB-F76 Escolher fase
+00D76882 Invencibilidade infinita
+3AF-44E-2A2 Invencibilidade infinita
+
+[My Hero @ USA, Europe, Action Replay]
+00C04502 Vidas infinitas
+00C51209 Mata o chefe num golpe
+00C51100 Escudo infinito
+
+[My Hero @ USA, Europe, Brazil]
+00C04502 Vidas infinitas
+005-71F-3BE Vidas infinitas
+C9E-A8E-C49 Invencivel
+00C51209 Mata o chefe num golpe
+00C51100 Escudo infinito
+
+[Nekkyuu Koushien | Nekyuu Kousien @ Japan, Action Replay]
+00C1F200 Rival nao pontua
+
+[Nekkyuu Koushien | Nekyuu Kousien @ Japan]
+00C1F200 Rival nao pontua
+
+[New Zealand Story, The @ Europe, Action Replay]
+00DDEC03 Vidas infinitas
+00DE1504 Invisivel
+
+[NewZealand Story, The @ Europe]
+00DDEC03 Vidas infinitas
+B69-645-3BE Vidas infinitas
+00DE1678 Invencivel
+008-FB8-19B Invencivel
+2A8-F88-6E2 Invencivel (piscando)
+009-0B4-3BE Tempo infinito
+3A6-DB5-2A2 Tempo infinito
+00DDFBFF Tempo infinito
+00DDE5FF Tempo infinito
+00DE1504 Invisivel
+
+[Ninja Gaiden @ Europe, Action Replay]
+00DFC704 Vidas infinitas
+00DFC815 Invencivel
+00CA3CF1 Invencivel
+00DFB106 Tempo infinito
+00DFB000 Tempo infinito
+00DFC3E7 Armas infinitas
+00CB7A00 Mata o chefe num golpe
+00CB7C00 Chefe sem protecao
+
+[Ninja Gaiden @ Europe, Brazil, Beta]
+00DFC4FF Invencivel
+C9E-A0D-E69+186-54C-6EA Invencivel
+00DFC3FF Armas infinitas
+180-C1A-6EA Armas infinitas
+00B-9E4-E69+00B-A64-E69 Menu secreto
+
+[Ninja Gaiden @ Europe, Brazil]
+00DFC704 Vidas infinitas
+3A6-15E-2A2 Vidas infinitas
+00CA3C3A Invencivel
+00E-99D-3B4 Invencivel
+00DFC815 Invencivel
+00CA3CF1 Invencivel
+C9F-14D-E69 Invencivel
+00DFC4FF Invencivel
+C9E-BCD-E69+186-70C-6EA Invencivel
+3A1-65A-2A2 Energia infinita
+00DFB106 Tempo infinito
+00DFB000 Tempo infinito
+B60-28A-3BE Tempo infinito
+00DFC3E7 Armas infinitas
+7E1-07A-3B7 Armas infinitas
+00DFC3FF Armas infinitas
+180-DDA-6EA Armas infinitas
+00CB7A00 Mata o chefe num golpe
+00B-9E4-E69+00B-A64-E69 Menu secreto
+00DFB500 Ter arma
+00CB7C00 Chefe sem protecao
+
+[Ninja Princess @ Japan, Australia, Ja]
+006-E2E-3BE Vidas infinitas
+00C04764 Vidas infinitas
+00C-F5E-4C6 Tempo infinito
+00C07000 Tempo infinito
+
+[Ninja, The @ USA, Europe, Action Replay]
+00CDC009 Vidas infinitas
+00CEA301 Invencivel
+
+[Ninja, The @ USA, Europe, Brazil]
+00CDC009 Vidas infinitas
+3A9-4EC-2A2 Vidas infinitas
+00CEA301 Invencivel
+C92-18A-91D Invencivel
+098-E7E-F7E Invencivel
+
+[Olympic Gold @ Europe, En,Fr,De,Es,It,Nl,Pt,Sv]
+005-6EF-3BA Tempo infinito
+00D67C06 Flechas infinitas
+669-E88-3BB Folego infinito
+009-75B-3BE Flechas infinitas
+
+[Operation Wolf @ Europe, Action Replay]
+00C10500 Energia infinita
+00C11699 Municao infinita
+00C11906 Granadas infinitas
+
+[Operation Wolf @ Europe, Brazil]
+00C10500 Energia infinita
+3A1-B6D-2A2+3A7-71A-2A2+3A3-57D-2A2 Energia infinita
+00C11699 Municao infinita
+3A4-C6E-2A2+3A4-D3E-2A2 Municao infinita
+00C11906 Granadas infinitas
+C96-76E-082 Sem batalhas
+3A5-14E-2A2 Granadas infinitas
+
+[Ottifants, The @ Europe, Action Replay]
+00D12109 Vidas infinitas
+00CED76F Energia infinita
+
+[Ottifants, The @ Europe, Brazil, En,Fr,De,Es,It]
+00D12109 Vidas infinitas
+00C8C816 Invencivel
+00A-23B-3B4 Invencivel
+00CED76F Energia infinita
+00D12E01 Pular fase
+B64-21A-3B4 Pular fase
+
+[Out Run @ World, Action Replay]
+00DE0199 Tempo infinito
+
+[Out Run 3-D @ Europe, Action Replay]
+00C04199 Tempo infinito
+
+[Out Run Europa @ Europe, Action Replay]
+00C0E20A Energia infinita
+00C15FFF Tempo infinito
+00C15DFF Municao infinita
+00C154FF Nitro infinito
+
+[OutRun @ World]
+00F-07C-4C6 Tempo infinito
+00DE0199 Tempo infinito
+00E-F9C-3BE Tempo infinito
+00DE023C Tempo parado
+
+[OutRun 3-D @ Europe, Brazil]
+00C04199 Tempo infinito
+B6D-90D-3BE Tempo infinito
+00C0400A Tempo parado
+00C00C01 Modo 2D
+3E1-31F-7F1 Modo 2D
+
+[OutRun Europa @ Europe, Brazil]
+00C0E20A Energia infinita
+00C15FFF Tempo infinito
+00C15C13 Tempo parado
+3A7-87D-2A2 Tempo infinito
+00C15DFF Municao infinita
+3A7-E5E-2A2 Municao infinita
+00C154FF Nitro infinito
+00C0DE0A Escudo infinito
+7EC-C7E-3B7+7EE-93E-3B7 Escudo infinito
+3AC-8FF-2A2 Turbos infinitos
+
+[Pac-Mania @ Europe, Action Replay]
+00C04009 Vidas infinitas
+
+[Pac-Mania @ Europe]
+001-CDD-19E Vidas infinitas
+00C04009 Vidas infinitas
+00C02001 Termina a fase rapido
+
+[Paperboy @ Europe]
+3A7-DEF-2A2 Vidas infinitas
+00D50E09 Vidas infinitas
+3AB-69B-2A2 Jornais infinitos
+00D50F0A Jornais infinitos
+
+[Paperboy @ USA, Brazil]
+00D50E09 Vidas infinitas
+3A7-DEF-2A2 Vidas infinitas
+00D50F0A Jornais infinitos
+3AB-6BB-2A2 Jornais infinitos
+
+[Paperboy @ USA, Europe, Action Replay]
+00D50E09 Vidas infinitas
+00D50F0A Jornais infinitos
+
+[Parlour Games @ USA, Europe, Action Replay]
+00C9C1FF Ter muito dinheiro
+
+[Parlour Games @ USA, Europe]
+00C9C1FF Ter muito dinheiro
+
+[Penguin Land @ USA, Europe, Action Replay]
+00C11909 Vidas infinitas
+00C11D63 Tempo infinito
+00C1A205 Ursos polares infinitos
+
+[Penguin Land @ USA, Europe]
+00C11909 Vidas infinitas
+2AB-AFD-6E2 Tempo infinito
+00B-ABD-A2E Tempo infinito
+00C11D63 Tempo infinito
+00C1A205 Ursos polares infinitos
+B7D-ADE-3BE Ovos infinitos
+
+[PGA Tour Golf @ Europe]
+00DB6700 Sempre na 1a tacada
+006-D2D-19A Sempre na 1a tacada
+3E7-27C-191+0F7-28C-195+187-29C-6EA Vento forte
+3E7-27C-191+1F7-28C-195+187-29C-6EA Vento forte
+017-55C-4CA Tacada mais longa
+FF7-55C-4CA Tacada muito longa
+3AB-32E-2A2 Sempre na 1a tacada
+
+[Phantasy Star @ Brazil]
+00C401FF HP infinito - Alis
+00C411FF HP infinito - Myau
+00C421FF HP infinito - Odin
+00C431FF HP infinito - Noah
+00C402FF MP infinito - Alis
+00C412FF MP infinito - Myau
+00C432FF MP infinito - Noah
+00C4E000+00C4E100 Dinheiro maximo
+00C4E0FF 255 Meseta por inimigo
+00C408FF Ataque maximo - Alius
+00C418FF Ataque maximo - Myau
+00C428FF Ataque maximo - Odie
+00C438FF Ataque maximo - Noah
+00C409FF Defesa maxima - Alius
+00C419FF Defesa maxima - Myau
+00C429FF Defesa maxima - Odie
+00C439FF Defesa maxima - Noah
+00C40300+00C40400 Experiencia maxima
+00C4E202 28 itens
+
+[Phantasy Star @ Japan]
+00C401FF HP infinito - Alis
+00C411FF HP infinito - Myau
+00C421FF HP infinito - Odin
+00C431FF HP infinito - Noah
+00C402FF MP infinito - Alis
+00C412FF MP infinito - Myau
+00C432FF MP infinito - Noah
+00C4E000+00C4E100 Dinheiro maximo
+00C4E0FF 255 Meseta por inimigo
+00C408FF Ataque maximo - Alius
+00C418FF Ataque maximo - Myau
+00C428FF Ataque maximo - Odie
+00C438FF Ataque maximo - Noah
+00C409FF Defesa maxima - Alius
+00C419FF Defesa maxima - Myau
+00C429FF Defesa maxima - Odie
+00C439FF Defesa maxima - Noah
+00C40300+00C40400 Experiencia maxima
+00C4E202 28 itens
+
+[Phantasy Star @ Korea]
+00C401FF HP infinito - Alis
+00C411FF HP infinito - Myau
+00C421FF HP infinito - Odin
+00C431FF HP infinito - Noah
+00C402FF MP infinito - Alis
+00C412FF MP infinito - Myau
+00C432FF MP infinito - Noah
+00C4E000+00C4E100 Dinheiro maximo
+00C4E0FF 255 Meseta por inimigo
+00C408FF Ataque maximo - Alius
+00C418FF Ataque maximo - Myau
+00C428FF Ataque maximo - Odie
+00C438FF Ataque maximo - Noah
+00C409FF Defesa maxima - Alius
+00C419FF Defesa maxima - Myau
+00C429FF Defesa maxima - Odie
+00C439FF Defesa maxima - Noah
+00C40300+00C40400 Experiencia maxima
+00C4E202 28 itens
+
+[Phantasy Star @ USA, Europe, Rev 1]
+00C421FF Invencivel
+00C431FF Invencivel
+7E5-C9E-3B7 HP infinito
+00C402FF Magia infinita
+00C412FF Magia infinita
+00C432FF Magia infinita
+00C4E1FF Dinheiro infinito
+1AE-ABE-A22 MP infinito
+1AE-58E-A22 MP infinito
+2AC-09D-6E2 Dinheiro infinito
+004-FE8-E6E Atravessa paredes
+00C408FF Poder maximo
+00C418FF Poder maximo
+00C428FF Poder maximo
+00C438FF Poder maximo
+00C4E0FF 255 Meseta por inimigo
+00C409FF Defesa maxima
+00C4151E Nivel maximo
+00C419FF Defesa maxima
+00C4251E Nivel maximo
+00C429FF Defesa maxima
+00C4351E Nivel maximo
+00C439FF Defesa maxima
+00C20CFF+00C20DFF Sem batalhas
+C3F-B1A-A21 Sem batalhas
+B4F-B2A-08D Muitas batalhas
+C9F-5CF-A29 Sem batalhas
+00F-5CF-A29 Muitas batalhas
+FF6-26F-E6A+FF6-27F-E6A Comecar com dinheiro
+1E6-F8E-E6E Comecar no nivel 30
+
+[Phantasy Star @ USA, Europe]
+00C401FF HP infinito - Alis
+00C411FF HP infinito - Myau
+00C421FF HP infinito - Odin
+00C431FF HP infinito - Noah
+7E5-C9E-3B7 HP infinito
+00C402FF MP infinito - Alis
+00C412FF MP infinito - Myau
+00C432FF MP infinito - Noah
+00C4E000+00C4E100 Dinheiro maximo
+1AE-ABE-A22 MP infinito
+1AE-58E-A22 MP infinito
+2AC-09D-6E2 Dinheiro infinito
+004-FE8-E6E Atravessa paredes
+00C4E0FF 255 Meseta por inimigo
+00C408FF Ataque maximo - Alius
+00C418FF Ataque maximo - Myau
+00C428FF Ataque maximo - Odie
+00C438FF Ataque maximo - Noah
+00C409FF Defesa maxima - Alius
+00C419FF Defesa maxima - Myau
+00C429FF Defesa maxima - Odie
+00C439FF Defesa maxima - Noah
+00C40300+00C40400 Experiencia maxima
+00C4E202 28 itens
+
+[Phantasy Star @ World, Action Replay]
+00C401FF HP infinito - Alis
+00C411FF HP infinito - Myau
+00C421FF HP infinito - Odin
+00C431FF HP infinito - Noah
+00C402FF MP infinito - Alis
+00C412FF MP infinito - Myau
+00C432FF MP infinito - Noah
+00C4E1FF Dinheiro infinito
+00C4E0FF 255 Meseta por inimigo
+00C4051E Nivel maximo - Alis
+00C4151E Nivel maximo - Myau
+00C4251E Nivel maximo - Odin
+00C4351E Nivel maximo - Noah
+00C408FF Ataque maximo - Alis
+00C418FF Ataque maximo - Myau
+00C428FF Ataque maximo - Odin
+00C438FF Ataque maximo - Noah
+00C409FF Defesa maxima - Alis
+00C419FF Defesa maxima - Myau
+00C429FF Defesa maxima - Odin
+00C439FF Defesa maxima - Noah
+00C20CFF+00C20DFF Sem batalhas
+
+[Pit-Fighter @ Europe]
+00C751FF Energia infinita
+00C8ECFF Energia infinita
+00C39A01 Tempo infinito
+00C8EA03 Creditos infinitos
+00C91500 Rival sem especial
+00C92000 Rival sem estrelas
+00C92100 Rival sem energia
+00C8E003 Especial infinito
+00C78400 Quedas infinitas
+00C8EB04 Estrelas ao maximo
+
+[Pitfall II - The Lost Caverns | Pitfall II @ Japan]
+3A0-13E-2A2 Vidas infinitas
+C91-56C-A29 Invencivel
+017-3CF-A21+01A-E7F-A21 Anda sobre a agua
+
+[Populous @ Europe, Brazil]
+301-7DD-7F3+021-7ED-B3D Poder maximo
+00D566FF+00D567FF Poder maximo
+00D39D01 Vence rapido
+00D54001 Armageddon na hora
+
+[Poseidon Wars 3-D @ USA, Europe, Action Replay]
+00C84109 Blindagem infinita
+
+[Poseidon Wars 3-D @ USA, Europe, Brazil]
+00C90120 Invencivel
+00C84199 Misseis infinitos
+00C94120 Combustivel infinito
+00C84109 Blindagem infinita
+00C01D01 Modo 2D
+18D-38F-6EA Modo 2D
+
+[Power Strike @ USA, Europe, Action Replay, diff]
+00C81203 Vidas infinitas
+00C85E32 Municao infinita
+00C82601 Sempre vem melhorias
+
+[Power Strike @ USA, Europe, Action Replay]
+00C81209 Vidas infinitas
+
+[Power Strike @ USA, Europe, Brazil]
+00C81209 Vidas infinitas
+001-0F9-3BE Vidas infinitas
+FE2-7FB-190 Invencivel
+C32-5AB-C41 Invencivel
+00C4163C Invencivel
+442-5BB-E68+412-5CB-E63 Invencivel
+00C40580+00C4163C Invencivel
+005-22B-3BE+003-F2B-3BE Especial infinito
+3A8-94B-2A2 Especial nao diminui
+3A8-66B-2A2+3A8-94B-2A2 Especial nao diminui
+00C83E64 Especial infinito
+00C84003 Especial no maximo
+3A1-D49-2A2 Mantem a arma
+006-77F-5DD+006-78F-2A8 Mantem a arma
+00C81308+00C81503+00C81604 Arma no maximo
+
+[Power Strike II @ Europe, Action Replay]
+00C31409 Vidas infinitas
+00D0265E Invencivel
+
+[Power Strike II @ Europe, Brazil]
+00C31409 Vidas infinitas
+3A4-C07-2A2 Vidas infinitas
+C34-A17-C41 Vidas infinitas
+00C30302 Vidas infinitas
+00D0265E Invencivel
+004-347-7F4 Invencivel
+000-7B7-C46 Invencivel
+00C30301 Invencivel
+00C33105 Especial no maximo
+00C30D01 Menu secreto
+CD8-35E-F79+008-63E-E62+00B-0AA-F7A Menu secreto
+CD3-78E-F79+005-75E-C49+003-A8E-E62 Menu secreto
+872-D5E-B34 Menu secreto
+3A9-947-2A2 Mantem a arma
+3A9-9C7-2A2 Mantem o especial
+3A9-D27-2A2 Mantem a arma
+3A9-D57-2A2 Mantem o especial
+B40-6A7-08B Protecao mais longa
+FF0-6A7-08B Protecao mais longa
+00C3300E Arma no maximo
+
+[Ppang Gongjang @ Korea, Unl]
+00C05003 Vidas infinitas
+
+[Predator 2 @ Europe]
+00C47F09 Vidas infinitas
+009-DAE-2A2 Invencivel
+00C481FE Energia infinita
+00C51C99 Municao infinita
+00C51B99 Granadas infinitas
+00C51D99 Escopeta infinita
+00C51E99 Disco da morte infinito
+00C51F99 Tiro triplo infinito
+
+[Predator 2 @ Europe, Brazil, Action Replay]
+00C47F09 Vidas infinitas
+00C481FE Energia infinita
+00C51C99 Municao infinita
+00C51B99 Granadas infinitas
+00C51D99 Escopeta infinita
+00C51E99 Disco da morte infinito
+00C51F99 Tiro triplo infinito
+
+[Prince of Persia @ Europe, Action Replay]
+00C29208 Energia infinita
+
+[Prince of Persia @ Europe, Brazil]
+C92-AAE-C49+C3A-0AE-E61+C32-CAC-A21+181-ECE-08A+001-E9E-3BE Invencivel
+00C29208 Energia infinita
+003-E3B-19E Tempo infinito
+C91-E9E-3BE Queda nao machuca
+C3F-5DD-C41 Portoes sem espinhos
+
+[Pro Wrestling @ USA, Europe, Action Replay]
+00C60300 Invencivel J1
+00C60737 Energia infinita
+00C6E250 Tempo infinito
+
+[Pro Wrestling @ USA, Europe, Brazil]
+00C60300 Invencivel J1
+C9D-5ED-3B7 Energia infinita J1
+00C60737 Energia infinita
+00C6E250 Tempo infinito
+
+[Pro Yakyuu , The - Pennant Race @ Japan]
+00C16600 Rival nao pontua
+
+[Pro Yakyuu Pennant Race, The @ Japan, Action Replay]
+00C16600 Rival nao pontua
+
+[Psychic World @ Europe, Action Replay]
+00DF1050 HP infinito
+00DF1250 Poder psiquico infinito
+00DF1805 Poder maximo
+
+[Psychic World @ Europe, Brazil]
+7E8-3FD-3B7 Energia infinita
+008-3FD-3B7 HP infinito
+00DF1050 HP infinito
+00DF1805 Poder maximo
+008-9AD-3B7 Poder psiquico infinito
+00DF1250 Poder psiquico infinito
+7E8-9AD-3B7 Poder psiquico infinito
+
+[Psycho Fox @ USA, Europe, Action Replay]
+00C01609 Vidas infinitas
+00C01C03 Comecar com Birdfly
+00C0B701 Birdfly rapido
+00C01B09 Pocoes infinitas
+00C01809 Efigies infinitas
+00C01A09 Bastoes infinitos
+00C01701 Comecar hipopotamo
+00C01702 Comecar macaco
+00C01703 Comecar tigre
+
+[Psycho Fox @ USA, Europe, Brazil]
+25F-33F-3BE Vidas infinitas
+00F-30F-6EE Vidas infinitas
+00C01609 Vidas infinitas
+B6F-33F-3BE Vidas infinitas
+C99-66E-6E2 Invencivel
+019-9EE-A2E Invencivel
+3ED-E1F-2AD+009-44F-E62 Pula no ar
+255-B77-3BE Itens infinitos
+00C01C03 Comecar com Birdfly
+00C0B701 Birdfly rapido
+00C01B09 Pocoes infinitas
+00C01809 Efigies infinitas
+00C01A09 Bastoes infinitos
+00C01701 Comecar hipopotamo
+00C01702 Comecar macaco
+00C01703 Comecar tigre
+00C24D02 Invencibilidade infinita
+
+[Putt / Putter | Putt | Putter | Putt & Putter @ Europe, Action Replay]
+00D17601 Sempre na 1a tacada
+
+[Putt / Putter | Putt | Putter | Putt & Putter @ Europe, Brazil, Beta]
+00D17863 Bolas infinitas
+B63-5ED-3BE Bolas infinitas
+
+[Putt / Putter / Minigolf | Putt | Putter | Minigolf @ Europe, Brazil]
+00D17601 Sempre na 1a tacada
+00D17863 Bolas infinitas
+B63-5ED-3BE Bolas infinitas
+
+[Quartet @ USA, Europe, Action Replay, diff]
+00C01603 Vidas infinitas
+00C2C0FF+00C2C109 Tempo infinito
+
+[Quartet @ USA, Europe, Action Replay]
+00C01609 Vidas infinitas
+00C2C110 Invencivel J1
+00C2C099 Tempo infinito J1
+
+[Quartet @ USA, Europe]
+00C01609 Vidas infinitas
+002-ABD-3BE Vidas infinitas
+002-ABD-3BE Vidas infinitas J1
+00C2C5FB Invencivel
+00E-89A-3BE Invencivel
+00C2C110 Invencivel J1
+18E-8AA-6EA Invencivel apos um golpe
+B69-42D-3BE+7E9-22E-3B7 Energia infinita
+189-24E-2AA Energia infinita
+00C2C099 Tempo infinito J1
+002-ECD-3BE Vidas infinitas J2
+
+[Quest for the Shaven Yak Starring Ren Hoek / Stimpy | Quest for the Shaven Yak Starring Ren Hoek | Stimpy | Quest for the Shaven Yak Starring Ren Hoek & Stimpy @ Brazil, Action Replay]
+00C2F406 Vidas infinitas - Ren
+00C2F209 Vidas infinitas - Ren
+00C2F506 Vidas infinitas - Stimpy
+00C2F309 Vidas infinitas - Stimpy
+
+[Quest for the Shaven Yak Starring Ren Hoek / Stimpy | Quest for the Shaven Yak Starring Ren Hoek | Stimpy | Quest for the Shaven Yak Starring Ren Hoek & Stimpy @ Brazil]
+00C2F406 Vidas infinitas - Ren
+00C2F209 Vidas infinitas - Ren
+00C2F506 Vidas infinitas - Stimpy
+00C2F309 Vidas infinitas - Stimpy
+00D4CA4C Invencivel
+00E-E8B-6EE Invencivel
+
+[R-Type @ World, Action Replay]
+00CE0103 Vidas infinitas
+00CED8FF Invencivel (piscando)
+00CC0409 Creditos infinitos
+00CE0B01 Ter misseis
+
+[R-Type @ World]
+00CE0103 Vidas infinitas
+B6A-F9F-3BE Vidas infinitas
+00CED83C Invencivel
+C3A-C9F-E61 Invencivel
+00CED8FF Invencivel (piscando)
+00CC0409 Creditos infinitos
+3AB-96F-2A2 Continues infinitos
+00CE0B01 Ter misseis
+00CE0400 Ter arma
+00CE091E Tiro forte automatico
+004-D35-C49 Ter misseis
+3A1-326-2A2 Mantem os misseis
+7E1-016-3B7+3A1-046-2A2 Mantem esferas e robo
+00CE1E80+00CE2281 Ter as esferas
+00CE1A80+00CE0502 Ter o robo
+
+[R.C. Grand Prix @ USA, Europe, Brazil]
+00C21F3C Tempo parado
+B64-AEE-3BE Tempo infinito
+00C6A80F+00C6A927 Dinheiro infinito
+00C59B01 Sempre em primeiro
+9DC-94F-804+9DC-B9F-804+9DC-E9F-804+9DC-94F-804 Sempre em primeiro
+00C5AA01 Sempre em primeiro
+
+[Rainbow Islands @ Europe]
+4D9-49E-19E Vidas infinitas
+00C02E09 Vidas infinitas
+00C5AA04 Invencivel
+00E-40E-E6E Invencivel sem acabar
+18D-9AE-6EA Invencivel
+7F3-8EE-E6A Todos os diamantes P
+3C4-2FE-7F4 Escolher fase
+2A1-E7E-6E2 Agua nao sobe
+00C59BA4 Agua nao sobe
+00C0457F Ter todos os diamantes P
+00C1587F Ter todos os diamantes G
+
+[Rainbow Islands - Story of the Bubble Bobble 2 @ Europe, Brazil, Action Replay]
+00C02E09 Vidas infinitas
+
+[Rambo - First Blood Part II @ USA, Action Replay, diff]
+00C11F02 Vidas infinitas
+00C12109 Flechas infinitas
+
+[Rambo - First Blood Part II @ USA, Action Replay]
+00C11F02 Vidas infinitas J1
+00C12003 Vidas infinitas J2
+00C12103 Flechas infinitas J1
+00C12205 Flechas infinitas J2
+
+[Rambo - First Blood Part II @ USA]
+00B-62F-3BE Vidas infinitas
+00C11F02 Vidas infinitas J1
+00B-62F-3BE Vidas infinitas J1
+5E7-F1D-2A7 Invencivel
+00C40001 Invencivel J1
+00C12003 Vidas infinitas J2
+00B-A5F-3BE Vidas infinitas J2
+00C12103 Flechas infinitas J1
+005-7EE-3BE Flechas-bomba J1
+008-31E-3BE Flechas-bomba J2
+00C12205 Flechas infinitas J2
+
+[Rambo III @ USA, Europe, Action Replay]
+00C203FF Energia infinita
+00C04980 Municao infinita
+00C04807 Garrafas infinitas
+00C04709 Granadas infinitas
+
+[Rambo III @ USA, Europe, Brazil]
+C97-EE9-082 Invencivel
+00C203FF Energia infinita
+00C04980 Municao infinita
+00C04807 Garrafas infinitas
+00C04709 Granadas infinitas
+00DE8001 Som FM ligado
+
+[Rampage @ USA, Europe, Action Replay]
+00C0A003 Vidas infinitas J1
+00C09660 Energia infinita J1
+00C0A103 Vidas infinitas J2
+00C09760 Energia infinita J2
+
+[Rampage @ USA, Europe, Brazil]
+00C0A003 Vidas infinitas J1
+003-0F8-3BE Vidas infinitas J1
+004-B9B-2A2 Invencivel
+00C09660 Energia infinita J1
+3A4-B9B-2A2 Energia infinita J1
+00C0A103 Vidas infinitas J2
+002-578-3BE Vidas infinitas J2
+00C09760 Energia infinita J2
+3A4-BFB-2A2 Energia infinita J2
+
+[Rampart @ Europe]
+5AE-4AF-19A+5AE-4EF-19A Tempo mais lento
+7FE-4AF-19A+7FE-4EF-19A Tempo mais lento
+00F-24E-D5D+3EF-25E-D5E+03F-26E-6EA Sempre 3 canhoes
+00F-24E-D5D+3EF-25E-D5E+04F-26E-6EA Sempre 4 canhoes
+
+[Rastan @ USA, Europe, Action Replay]
+00C01703 Invencivel
+00C02064 Energia infinita
+00C001FF Ter todos os itens
+
+[Rastan @ USA, Europe, Brazil]
+00C01703 Invencivel
+C9E-887-2A2 Invencivel
+C9E-7E7-E69 Invencivel
+3AE-9E7-2A2 Energia infinita
+00C020F0 Energia infinita
+00C2C404 Continues infinitos
+00C-29E-3BE Continues infinitos
+00C001FF Ter todos os itens
+00C021F0 Energia maxima
+
+[Reggie Jackson Baseball @ USA, Action Replay, diff]
+00C10900 Rival nao pontua
+
+[Reggie Jackson Baseball @ USA, Action Replay]
+00C10900 Rival nao pontua
+00C0F563 Pontos altos
+00C0F814 20 home runs
+
+[Reggie Jackson Baseball @ USA]
+00C10900 Rival nao pontua
+00C0F814 20 home runs
+00C0F563 Pontos altos
+
+[Renegade @ Europe, Action Replay]
+00C3AB09 Vidas infinitas J1
+00C24BA0 Energia infinita
+00C3A159 Tempo parado
+00C26F00+00C28F00+00C2AF00 Mata com um golpe
+
+[Renegade @ Europe, Brazil]
+00C3AB09 Vidas infinitas J1
+00C3AB99 Vidas infinitas
+3A4-1CA-2A2 Vidas infinitas
+002-01A-A28 Invencivel
+00C24BA0 Energia infinita
+3A2-02A-2A2 Energia infinita
+00C3A159 Tempo parado
+3A3-E8F-2A2 Tempo infinito
+00C3A200 Tempo parado
+00C26F00+00C28F00+00C2AF00 Mata com um golpe
+
+[Rescue Mission @ USA, Europe, Action Replay]
+00C03C03 Vidas infinitas
+
+[Rescue Mission @ USA, Europe, Brazil]
+00C03C03 Vidas infinitas
+B66-3BE-3BE Vidas infinitas
+
+[RoboCop 3 @ Europe, Action Replay]
+00CDEF00 Invencivel
+00C7603F Energia infinita
+00CE6459+00CE6309 Tempo infinito
+00CE6559 Tempo infinito
+00CEA009+00CE9F99 Municao infinita
+00CEA199 Tiro triplo infinito
+00CEA399 Laser infinito
+00CEA599 Lanca-chamas infinito
+00CEA799 Lanca-misseis infinito
+00CDF71F Ter todas as armas
+
+[RoboCop 3 @ Europe, Brazil]
+00CE6A03 Vidas infinitas
+00A-D4D-082 Vidas infinitas
+3AA-D8D-2A2 Vidas infinitas
+00CDEF00 Invencivel
+00C7603F Energia infinita
+00CE6459+00CE6309 Tempo infinito
+00CE6559 Tempo infinito
+007-689-E6E Mata com um golpe
+00CEA009+00CE9F99 Municao infinita
+00CEA199 Tiro triplo infinito
+00CEA399 Laser infinito
+00CEA599 Lanca-chamas infinito
+00CEA799 Lanca-misseis infinito
+00CDF71F Ter todas as armas
+
+[RoboCop versus The Terminator | Robocop vs. Terminator @ Europe, Action Replay]
+00D05B09 Vidas infinitas
+00CC74FF Invencivel
+00D06920 Energia infinita
+00CC6300 Tiro rapido
+
+[RoboCop versus The Terminator | Robocop vs. Terminator @ Europe, Brazil]
+00D05B09 Vidas infinitas
+3A8-CCB-2A2 Vidas infinitas
+00CC744D Invencivel
+00A-AFD-2A2 Invencivel
+00CC74FF Invencivel
+C98-06B-E69 Invencivel
+00D06920 Energia infinita
+B68-14B-3BE Energia infinita
+00CC6300 Tiro rapido
+00D06101 Ter arma
+
+[Rocky @ World, Action Replay]
+00C1C32F Energia infinita J1
+00C1E300 Rival sem energia
+00C0AC99 99 golpes (treino)
+00C1C200 Rocky no canto
+
+[Rocky @ World]
+00C1C32F Energia infinita J1
+00C1E300 Rival sem energia
+00C0AC99 99 golpes (treino)
+00C1C200 Rocky no canto
+00C08E01 Juiz nao conta ate 10
+
+[Running Battle @ Europe, Action Replay]
+00CEBE04 Vidas infinitas
+00CEB80F Energia infinita
+00CE9200 Mata com um golpe
+00CEE032 Municao infinita
+
+[Running Battle @ Europe, Brazil]
+00CEBE04 Vidas infinitas
+00CEB91D Invencivel
+003-889-3B4 Invencivel
+00CEB80F Energia infinita
+00CE9200 Mata com um golpe
+00CEE032 Municao infinita
+00CEDB01 Ter arma
+
+[Safari Hunting @ Japan, Europe, Australia, New Zealand, Ja]
+00C1E91E Municao infinita
+
+[Sagaia @ Europe, Action Replay]
+00C82609 Vidas infinitas
+
+[Sagaia @ Europe, Brazil]
+00C82609 Vidas infinitas
+3A7-62B-2A2 Vidas infinitas
+00C80320 Invencivel
+004-82B-D5D Invencivel
+00C03F09 Creditos infinitos
+3A1-F94-2A2 Creditos infinitos
+
+[Sapo Xule - O Mestre do Kung Fu @ Brazil, Action Replay, diff]
+00C08109 Vidas infinitas
+00C4592C Energia infinita
+00C4BC99 Tempo infinito
+
+[Sapo Xule - O Mestre do Kung Fu @ Brazil]
+00C08109 Vidas infinitas
+00C4592C Energia infinita
+00C4BC99 Tempo infinito
+
+[Sapo Xule - S.O.S Lagoa Poluida @ Brazil, Action Replay]
+00C12009 Vidas infinitas
+
+[Sapo Xule - S.O.S. Lagoa Poluida @ Brazil, Portugal]
+00C12009 Vidas infinitas
+
+[Sapo Xule vs. Os Invasores do Brejo @ Brazil, Action Replay]
+00C1E209 Vidas infinitas
+
+[Sapo Xule vs. Os Invasores do Brejo @ Brazil]
+00C1E209 Vidas infinitas
+
+[Satellite 7 @ Japan]
+00C10509 Vidas infinitas J1
+3A3-F9F-2A2 Vidas infinitas J1
+00C61AFF Invencivel
+00C10380 Invencivel
+00C10609 Vidas infinitas J2
+3A4-4FF-2A2 Vidas infinitas J2
+
+[Schtroumpfs Autour du Monde, Les @ Europe, En,Fr,De,Es]
+00D81709 Vidas infinitas
+00DE95BD Invencivel
+005-ACF-7F4 Invencivel
+00D81609 Energia infinita
+
+[Scramble Spirits @ Europe, Action Replay]
+00C1CA09 Vidas infinitas J1
+
+[Scramble Spirits @ Europe, Brazil]
+00C1CA09 Vidas infinitas J1
+00C23773 Invencivel
+003-85D-91D Invencivel
+
+[SDI @ Japan]
+00C13619 Energia infinita
+
+[Secret Command | Secret Commando @ Europe, Action Replay]
+00C11F09 Vidas infinitas
+00C12109 Flechas infinitas
+
+[Secret Command | Secret Commando @ Europe]
+00C11F09 Vidas infinitas
+5E7-5BD-2A7 Invencivel
+00C40001 Invencivel J1
+00C12109 Flechas infinitas
+
+[Sega World Tournament Golf @ Europe, Action Replay]
+00C38700 Sempre na 1a tacada J1
+00C3EB00 Sempre na 1a tacada J1
+
+[Sega World Tournament Golf @ Europe, Brazil]
+00C38700 Sempre na 1a tacada J1
+00C3EB00 Sempre na 1a tacada J1
+
+[Sega-Galaga | Sega Galaga @ Japan, Australia, Ja]
+00C34603 Vidas infinitas
+3A5-BCC-2A2 Vidas infinitas
+3A7-AA6-2A2 Vidas infinitas
+
+[Seishun Scandal | Seishyun Scandal @ Japan, Action Replay]
+00C04502 Vidas infinitas
+
+[Seishun Scandal | Seishyun Scandal @ Japan]
+00C04502 Vidas infinitas
+
+[Sensible Soccer @ Europe, Action Replay]
+00C58700 Rival nao pontua
+00C53263 Pontos altos
+
+[Sensible Soccer @ Europe]
+00C58700 Rival nao pontua
+00C53263 Pontos altos
+
+[Shadow Dancer @ Europe, Action Replay]
+00C05909 Vidas infinitas
+00C05A03 Especial infinito
+
+[Shadow Dancer - The Secret of Shinobi / Shadow Dancer | Shadow Dancer - The Secret of Shinobi | Shadow Dancer @ Europe, Brazil]
+002-5BB-6EE Vidas infinitas
+00C05909 Vidas infinitas
+102-3EA-7F2 Invencivel
+00C05A03 Especial infinito
+320-6CC-082 Especial infinito
+
+[Shadow of the Beast @ Europe, Action Replay]
+00DA5009 Vidas infinitas
+00DA5109 Energia infinita
+00DA5401 Ter a arma
+00DA5201 Arma estranha
+
+[Shadow of the Beast @ Europe, Brazil]
+00DA5009 Vidas infinitas
+3A3-4FC-2A2 Vidas infinitas
+00D9EC56 Invencivel
+008-5D8-19E Invencivel
+00DA5109 Energia infinita
+00DA5401 Ter a arma
+00DA5201 Arma estranha
+
+[Shanghai @ USA, Europe, Action Replay]
+00C11200 Tempo infinito
+00C11C02 Termina a fase rapido
+
+[Shanghai @ USA, Europe]
+00C11200 Tempo infinito
+00C11C02 Termina a fase rapido
+
+[Shinobi @ Japan, Brazil]
+063-31F-E6A Escolher fase
+00C06C14+00C06D12 Energia maxima
+
+[Shinobi @ USA, Europe, Brazil, Rev 1]
+00C07A02 Vidas infinitas
+006-51F-3BE Vidas infinitas
+C93-334-3B7 Invencivel
+C3E-6E5-E61 Invencivel
+7E3-334-3B7 Energia infinita
+21C-E4E-4C2+F7C-E6E-E69 Pulo alto
+063-31F-E6A Escolher fase
+002-0A4-F7E Magia a qualquer hora
+18E-865-19D+01E-875-913 Dano minimo
+00C06C14+00C06D12 Energia maxima
+
+[Shinobi @ World, Action Replay]
+00C07A02 Vidas infinitas
+00C06C06 Invencivel
+
+[Simpsons, The - Bart vs. the Space Mutants @ Europe, Action Replay]
+00C01003 Vidas infinitas
+00C3AF09 Tempo infinito
+00C3E9BE Tinta infinita
+
+[Simpsons, The - Bart vs. the Space Mutants @ Europe, Brazil]
+00C01003 Vidas infinitas
+3A6-6B9-2A2 Vidas infinitas
+00C3E76D Invencivel
+C96-599-2A2 Invencivel
+3A6-759-2A2 Energia infinita
+00C3AF09 Tempo infinito
+1A6-18C-A22 Tempo infinito
+00C3E9BE Tinta infinita
+3A3-F69-2A2+002-DB9-E6E Moedas infinitas
+FF5-B49-194 Mais tinta por lata
+
+[Simpsons, The - Bart vs. the World @ Europe, Action Replay]
+00D2A109 Vidas infinitas
+00D2A204 Energia infinita
+00D0BC99 Bolas vermelhas
+00D22801 Cartas sem limite
+
+[Simpsons, The - Bart vs. the World @ Europe, Brazil]
+3A1-43E-2A2 Vidas infinitas
+00D2A109 Vidas infinitas
+00D000F1 Invencivel
+C91-23E-6E2 Invencivel
+C91-34E-2A2 Invencivel
+3A1-34E-2A2+3A0-D35-2A2 Energia infinita
+00D2A204 Energia infinita
+00D22801 Cartas sem limite
+3AD-0CF-2A2 Bolas vermelhas
+32F-8EF-C42 50 bolas por saco
+3A2-C6A-2A2 Cartas sem limite
+00D0BC99 Bolas vermelhas
+
+[Sitio do Picapau Amarelo @ Brazil, Action Replay]
+00C1D199 Energia infinita
+
+[Sitio do Picapau Amarelo @ Brazil]
+00C1D199 Energia infinita
+
+[Slap Shot @ USA, Brazil]
+00C11899 Pontos altos
+00C11A08 Pontos altos
+
+[Slap Shot @ USA, Europe, Action Replay]
+00C11899 Pontos altos
+00C11A08 Pontos altos
+
+[Slider @ Brazil, Action Replay]
+00C35463 Tempo infinito
+
+[Smurfs 2, The @ Europe, Action Replay]
+00D81709 Vidas infinitas
+00D81609 Energia infinita
+
+[Smurfs, The @ Europe, Action Replay]
+00D92309 Vidas infinitas
+
+[Smurfs, The @ Europe, Brazil, En,Fr,De,Es]
+00D92309 Vidas infinitas
+3A5-5EC-2A2 Vidas infinitas
+C97-29C-2A2 Invencivel
+00D92403 Energia infinita
+3AC-B36-2A2 Energia infinita
+00D92FB0 Tempo infinito
+00D-C86-3B7 Tempo infinito
+18C-BAD-6EA Escolher fase
+
+[Solomon no Kagi - Oujo Rihita no Namida | Solomon no Kagi @ Japan, Action Replay]
+00C4A909 Vidas infinitas
+00C49399+00C49499 Tempo infinito
+
+[Solomon no Kagi - Oujo Rihita no Namida | Solomon no Kagi @ Japan]
+00C4A909 Vidas infinitas
+3AA-8CD-2A2 Vidas infinitas
+015-28D-F7E Invencivel
+00C49399+00C49499 Tempo infinito
+774-DE9-193 Tempo infinito
+051-86F-E62 Comecar com 5 vidas
+091-86F-E62 Comecar com 9 vidas
+
+[Sonic Blast @ Brazil, Action Replay]
+00D17809 Vidas infinitas
+00D25E99 Aneis infinitos
+
+[Sonic Blast @ Brazil]
+00D17809 Vidas infinitas
+00D522B1 Invencivel
+005-EE5-3BE Invencivel
+00D25E99 Aneis infinitos
+002-335-A2A Nao perde os aneis
+C32-725-E61 Nao morre sem aneis
+
+[Sonic Chaos @ Europe, Action Replay]
+00D29999 Vidas infinitas
+00D50C95 Pulo alto
+
+[Sonic Chaos @ Europe, Brazil]
+005-F5E-082 Vidas infinitas
+00D29999 Vidas infinitas
+3A5-FBE-2A2 Vidas infinitas
+00D3B16A Invencivel
+C99-FEB-2A2 Invencivel
+00D50C95 Pulo alto
+185-EDB-91D+115-EEB-C45 Pula no ar
+C6A-D4F-D53 Escolher fase
+3A9-37B-2A2 Nao perde os aneis
+00D29A99 Aneis infinitos
+00D29A07 Aneis infinitos
+00D29A99 Aneis infinitos
+00D3A199 Voo infinito
+379-1AB-F78 Nao morre sem aneis
+
+[Sonic Spinball @ Europe, Brazil]
+00DA2F09 Vidas infinitas
+00DA3409 Continues infinitos
+00DC4999 Aneis infinitos
+
+[Sonic The Hedgehog @ USA, Europe, Action Replay]
+00D24609 Vidas infinitas
+00D2CF00 Tempo infinito
+00D2AA98 Aneis infinitos
+00D41105 Sonic turbo
+
+[Sonic The Hedgehog @ USA, Europe, Brazil]
+004-64A-3BE Vidas infinitas
+00D24609 Vidas infinitas
+00D20901 Invencivel
+C9B-9D8-082 Invencivel
+00D2CF00 Tempo infinito
+000-18A-6E6 Tempo infinito
+001-B7D-5DD+7EA-24C-3B7 Tempo infinito
+00D29C00 Tempo infinito
+7EA-18C-3B7 Tempo infinito
+00D28409 Continues infinitos
+18B-65B-6EA Pulo alto
+00D27F06 Todas as esmeraldas
+00D41105 Sonic turbo
+3A6-45C-2A2 Nao perde os aneis
+00D2AA98 Aneis infinitos
+186-16C-6EA Nao morre sem aneis
+7EA-3EC-3B7 Bonus sem tempo
+
+[Sonic The Hedgehog 2 @ Europe, Action Replay]
+00D29809 Vidas infinitas
+00D29998 Aneis infinitos
+00D50213 Comecar com asa-delta
+
+[Sonic The Hedgehog 2 @ Europe, Brazil, Rev 1]
+009-30F-3BE Vidas infinitas
+3A8-84C-2A2 Invencivel apos um golpe
+008-439-F76 Invencivel
+000-A9D-3BA Tempo infinito
+008-BAB-3BA Tempo infinito
+00A-98C-E69 Pula no ar
+007-76C-C4A Atravessa inimigos
+1D7-B0C-912 Nao morre sem aneis
+3A7-DAC-2A2 Nao perde os aneis
+222-92D-2A2 Comecar com aneis
+
+[Sonic The Hedgehog 2 @ Europe, Brazil]
+00D29809 Vidas infinitas
+009-30F-3BE Vidas infinitas
+00D3A972 Invencivel
+C98-84C-2A2 Invencivel
+00D53202 Invencivel
+3A8-82C-2A2 Invencivel apos um golpe
+000-A9D-3BA Tempo infinito
+008-98B-3BA Tempo infinito
+00A-96C-E69 Pula no ar
+004-C2D-D5E Escolher fase
+00D50213 Comecar com asa-delta
+00D29998 Aneis infinitos
+00D4A002+00D4A100 Itens nao acabam
+00D46700+00D46805+00D46900 Ar infinito
+3A7-DFC-2A2 Nao perde os aneis
+222-92D-2A2 Comecar com aneis
+
+[Sonic The Hedgehog Spinball @ Europe, Action Replay]
+00DA2F09 Vidas infinitas
+00DA3409 Continues infinitos
+00DC4999 Aneis infinitos
+
+[Sonic The Hedgehog versus Os Mauniks @ Brazil, Action Replay]
+00C01609 Vidas infinitas
+
+[Sonic The Hedgehog VS os Mauniks @ ]
+00C01609 Vidas infinitas
+
+[Soukoban @ Japan, Australia, Ja]
+001-61E-A2A Atravessa paredes
+006-11E-3B7 Zero movimentos
+
+[Space Gun @ Europe]
+00C4B714 Energia infinita
+7E6-30C-3B7+7E6-BBC-3B7 Energia infinita
+
+[Space Harrier @ Europe]
+00C12309 Vidas infinitas
+3A7-EED-2A2 Vidas infinitas
+3A5-EDD-2A2 Invencivel apos morrer
+
+[Space Harrier @ Japan, USA]
+3A7-9DD-2A2 Vidas infinitas
+3A5-9CD-2A2 Invencivel apos morrer
+
+[Space Harrier @ World, Action Replay]
+00C12309 Vidas infinitas
+
+[Space Harrier 3-D @ USA, Europe, Action Replay]
+00C13909 Vidas infinitas
+
+[Space Harrier 3-D / Space Harrier 3D | Space Harrier 3-D | Space Harrier 3D @ USA, Europe, Brazil]
+00C13909 Vidas infinitas
+B60-D69-3BE Vidas infinitas
+00DFFB01 Modo 2D
+C33-3DF-E61+C32-9FF-E61 Modo 2D
+00C0D501 Modo 2D
+
+[Space Harrier 3D @ Japan]
+C33-3DF-E61+C32-9FF-E61 Modo 2D
+00C0D501 Modo 2D
+
+[Space Invaders @ Japan]
+00C0C203 Vidas infinitas
+3A6-B7E-2A2 Vidas infinitas
+C96-65E-809 Invencivel
+
+[Special Criminal Investigation @ Europe, Action Replay]
+00C08F03 Turbos infinitos
+
+[Special Criminal Investigation @ Europe]
+00C41537 Tempo infinito
+009-D2C-3BE Tempo infinito
+00C08F03 Turbos infinitos
+
+[Speedball @ Europe, Action Replay]
+00C1D900 Rival nao pontua
+
+[Speedball @ Europe, Rev 1]
+00C1D900 Rival nao pontua
+
+[Speedball @ Europe]
+00C1D900 Rival nao pontua
+
+[Speedball 2 @ Europe, Action Replay]
+00DA0B14 Dinheiro infinito
+
+[Speedball 2 @ Europe]
+00DAA390 Tempo infinito
+B6C-9CD-3BE Tempo infinito
+00DAA232 Tempo parado
+00DA0B14 Dinheiro infinito
+00DA0B0F+00DA0C27 Dinheiro infinito
+2AC-A7F-6E2 Dinheiro infinito
+00D93708 Modo eletrico
+
+[SpellCaster @ USA, Europe, Action Replay, diff]
+00C02599 Energia maxima
+
+[Spellcaster @ USA, Europe, Action Replay]
+00C02599 Energia infinita
+
+[SpellCaster @ USA, Europe, Brazil]
+C94-B8D-5DD Invencivel
+00C02599 Energia infinita
+5BD-7CD-A27 MP infinito
+
+[Spider-Man @ USA, Europe, Brazil]
+005-C69-2A2 Invencivel
+00DF7FFF Energia infinita
+00DF7A08 Tempo infinito
+00DF9208 Teias infinitas
+
+[Spider-Man - Return of the Sinister Six @ Europe, Action Replay]
+00C16A08 Energia infinita
+00C16D08 Teias infinitas
+
+[Spider-Man - Return of the Sinister Six @ Europe, Brazil]
+C94-2AD-19E Invencivel
+00C16A08 Energia infinita
+00C16D08 Teias infinitas
+
+[Spider-Man vs. The Kingpin @ USA, Europe, Action Replay]
+00DF7FFF Energia infinita
+00DF7A08 Tempo infinito
+00DF9208 Teias infinitas
+
+[Star Jacker @ Japan, Europe, Australia, New Zealand, En, Rev 1]
+3A8-5DE-2A2 Naves infinitas
+3AA-D6E-2A2 Naves infinitas
+
+[Star Wars @ Europe, Action Replay]
+00DA6F01 Vidas infinitas
+00DA6510 Energia infinita
+
+[Star Wars @ Europe, Brazil]
+00DA6F02 Vidas infinitas
+3A0-6B9-2A2 Vidas infinitas
+00DA7915 Invencivel
+C9B-2DC-19E Invencivel
+00DA6510 Energia infinita
+3AF-3DB-2A2 Energia infinita
+00DACB09 Continues infinitos
+3A0-8A9-2A2 Continues infinitos
+00D-C8B-19E Carro nao quebra
+
+[Street Fighter II @ Brazil, Action Replay]
+00C04F0A Energia infinita J1
+00D66509+00D66609 Tempo infinito
+
+[Street Fighter II' @ Brazil]
+00C04F0A Energia infinita J1
+C94-12C-3B7 Tempo infinito
+00D66509 Tempo infinito
+00D66609 Tempo infinito
+
+[Streets of Rage @ Europe, Action Replay]
+00C01309 Vidas infinitas J1
+00C34909+00C34A09 Tempo infinito
+
+[Streets of Rage @ Europe, Brazil]
+00C01309 Vidas infinitas J1
+009-28D-3BE Vidas infinitas
+00CB2538 Invencivel
+C9D-85D-7F4 Invencivel
+00CB1900 Energia infinita J1
+009-88A-F70 Energia infinita J1
+00C34909+00C34A09 Tempo infinito
+00C01403 Policia sem limite
+00C16001 Sem armadilhas (fase 6)
+
+[Streets of Rage II @ Europe, Action Replay]
+00CCFF09 Vidas infinitas J1
+00CCE727 Energia infinita J1
+00CDF909+00CDFA09 Tempo infinito
+
+[Streets of Rage II @ Europe, Brazil]
+00CCFF09 Vidas infinitas J1
+7E3-1D6-3B7 Vidas infinitas
+C94-836-91D Invencivel
+00CCE727 Energia infinita J1
+00CDF909+00CDFA09 Tempo infinito
+
+[Strider @ USA, Europe, Action Replay]
+00D48509 Vidas infinitas
+00D48704 Energia infinita
+00D26509+00D26609 Tempo infinito
+
+[Strider @ USA, Europe, Brazil]
+00D48509 Vidas infinitas
+005-ABA-19E Vidas infinitas
+00D48939 Invencivel
+C91-99A-2A2 Invencivel
+C95-A3A-19E Invencivel
+00D48704 Energia infinita
+C97-27C-2A2 Tempo infinito
+00D26509 Tempo infinito
+00D26609 Tempo infinito
+3A7-73A-C41+182-EEA-4CA+142-EFA-B36+005-EE9-C49+005-E89-E69 Mata com um golpe
+
+[Strider II @ Europe, Action Replay]
+00D4E809 Vidas infinitas
+00D4F27E Energia infinita
+
+[Strider II @ Europe, Brazil]
+00D4E809 Vidas infinitas
+C95-A5A-2A2 Invencivel
+00D4F27E Energia infinita
+00D68D37 Tempo infinito
+C9D-56A-3B7 Tempo infinito
+
+[Submarine Attack @ Europe, Action Replay]
+00C02809 Vidas infinitas
+
+[Submarine Attack @ Europe, Brazil]
+00C02809 Vidas infinitas
+B62-20C-3BE Vidas infinitas
+00C0F600 Invencivel
+003-34F-91D Invencivel
+
+[Sukeban Deka II - Shoujo Tekkamen Densetsu | Sukeban Deka 2 @ Japan]
+3A0-49F-2A2 Energia infinita
+00C05B3F Energia infinita
+
+[Summer Games @ Europe, Brazil, Beta]
+00C00101 Som FM ligado
+
+[Summer Games / Jogos Olimpicos | Summer Games | Jogos Olimpicos @ Europe, Brazil]
+00D77200+00D77300+00D77600+00D77500+00D77400 Tempo sempre baixo
+00C00101 Som FM ligado
+
+[Super Golf @ Europe, Beta]
+00C77801 Sempre na 1a tacada
+
+[Super Kick Off @ Europe, Action Replay]
+00CAD300 Rival nao pontua
+00CAD109 Pontos altos
+
+[Super Kick Off @ Europe, Brazil, En,Fr,De,Es,It,Nl,Pt,Sv]
+00CAD300 Rival nao pontua
+00CAD109 Pontos altos
+
+[Super Monaco GP @ Europe, Brazil]
+C99-EAF-3BA Tempo parado
+009-E2F-3BA Tempo da volta parado
+00C36B00 Tempo da volta parado
+00C3EB00 Tempo da volta parado J2
+
+[Super Monaco GP @ USA]
+00C36201 Sempre em primeiro
+00C36C00+00C36D00 Tempo sempre baixo
+009-E2F-3BA Tempo da volta parado
+00C36B00 Tempo da volta parado
+00C3EB00 Tempo da volta parado J2
+
+[Super Monaco GP @ USA, Europe, Action Replay]
+00C36201 Sempre em primeiro
+00C36C00+00C36D00 Tempo sempre baixo
+
+[Super Off Road @ Europe, Action Replay]
+00D06509 Creditos infinitos
+00C14800 Rival sem nitro
+00C17D00 Rival sem nitro
+00C35000 Rival sem nitro
+00C11363 Nitro infinito J1
+
+[Super Off Road @ Europe]
+00D06509 Creditos infinitos
+00D06563 Creditos infinitos J1
+00D-34E-3BE Creditos infinitos
+00C14800 Rival sem nitro
+00C17D00 Rival sem nitro
+00C35000 Rival sem nitro
+00D06399+00D06499 Dinheiro infinito J1
+7E1-F4B-3B7 Dinheiro infinito
+00D08263 Creditos infinitos J2
+00C11363 Nitro infinito J1
+00C11364 Nitro infinito J1
+004-0EC-3BE Nitro infinito
+00C11008 Motor no maximo
+00C10F08 Pneus no maximo
+00C11208 Velocidade maxima
+00C11108 Suspensao no maximo
+00D08099+00D08199 Dinheiro infinito J2
+00C14864 Nitro infinito J2
+
+[Super Racing @ Japan, Action Replay]
+00C39F40 Velocidade maxima
+
+[Super Racing @ ]
+00C39F40 Velocidade maxima
+
+[Super Smash T.V. | Smash TV @ Europe, Action Replay]
+00C51007 Vidas infinitas J1
+
+[Super Smash T.V. | Smash TV @ Europe]
+00C51007 Vidas infinitas J1
+
+[Super Space Invaders @ Europe, Action Replay]
+00C2EE03 Vidas infinitas
+00C2F00F Energia infinita
+
+[Super Space Invaders @ Europe]
+00C2EE03 Vidas infinitas
+002-FCA-3BE Vidas infinitas
+002-FCA-3BE Vidas infinitas J1
+00C2FB35 Invencivel
+00A-6CE-3B4 Invencivel
+00A-6EE-F76 Invencivel
+00C2F00F Energia infinita
+3A8-B2E-2A2 Vidas infinitas J2
+3A8-4FE-2A2 Escudo infinito J1
+3A8-D3E-2A2 Escudo infinito J2
+
+[Super Tennis @ USA, Europe, Action Replay]
+00C48900 Rival nao pontua
+
+[Super Tennis @ USA, Europe]
+00C48900 Rival nao pontua
+
+[Super Tetris @ Korea, Unl]
+003-BFF-A26 Fase nao acelera
+00C4BB00 Fase nao acelera
+
+[Super Wonder Boy - Monster World @ Japan, Action Replay]
+00C0B999 Ter 99 de ouro
+
+[Super Wonder Boy - Monster World @ Japan]
+00C1C1B9 Invencivel
+008-69E-4C6 Invencivel
+00C0B999 Ter 99 de ouro
+
+[Super Wonder Boy / Wonder Boy | Super Wonder Boy | Wonder Boy @ Japan, Europe]
+00CC360C Energia infinita
+C93-C59-3BE Energia infinita
+3A0-D2D-2A2+CE3-8EB-C45+CE3-B5B-C45 Energia infinita
+
+[Superman - The Man of Steel @ Europe, Action Replay]
+00CC1514 Energia infinita
+
+[Superman - The Man of Steel @ Europe, Brazil]
+00C42439 Invencivel
+005-EAB-3B4 Invencivel
+00CC1514 Energia infinita
+
+[T2 - The Arcade Game | Terminator 2 - The Arcade Game @ Europe, Action Replay]
+00CDF309 Creditos infinitos
+00CDF909+00CDF899 Foguetes infinitos
+
+[T2 - The Arcade Game | Terminator 2 - The Arcade Game @ Europe]
+00CDF309 Creditos infinitos
+D6C-9D6-B33 Menu secreto
+00CDF909+00CDF899 Foguetes infinitos
+
+[Taito Chase H.Q. @ Europe, Action Replay]
+00C23836 Tempo infinito
+00C28203 Turbos infinitos
+00C25380 Prende com uma batida
+
+[Taito Chase H.Q. @ Europe]
+00C23836 Tempo infinito
+C94-F3D-6E2 Tempo infinito
+2A4-F3D-6E2 Tempo infinito
+00C23700 Tempo parado
+00C22203 Continues infinitos
+006-C6C-3BE Continues infinitos
+00C28203 Turbos infinitos
+006-7AD-3BE Turbos infinitos
+
+[Taz in Escape from Mars @ Brazil]
+00D5CD7F Invencivel
+006-0D5-3B4 Invencivel
+
+[Taz-Mania @ Europe, Action Replay]
+00C10099 Vidas infinitas
+
+[Taz-Mania @ Europe, Brazil]
+00C10099 Vidas infinitas
+00C13935 Invencivel
+C90-58E-19E Invencivel
+00C10320 Energia infinita
+00C10620 Poder infinito
+
+[Teddy Boy | Teddy Boy Blues @ USA, Europe, Action Replay]
+00C01B04 Vidas infinitas
+
+[Teddy Boy | Teddy Boy Blues @ USA, Europe, Brazil]
+00C01B04 Vidas infinitas
+773-D9C-193 Vidas infinitas
+B62-19C-3BE Vidas infinitas
+3A6-8FF-2A2 Invencivel
+2A4-C3E-6E2 Tempo infinito
+
+[Tennis Ace @ Europe, Action Replay]
+00C76400 Rival nao pontua
+
+[Tennis Ace / Super Tennis | Tennis Ace | Super Tennis @ Europe, Brazil]
+00C76400 Rival nao pontua
+
+[Terminator 2 - Judgment Day @ Europe, Action Replay]
+00CF3E33 Energia infinita
+
+[Terminator 2 - Judgment Day @ Europe]
+C92-73B-2A2 Invencivel
+00CF3E33 Energia infinita
+00CBA656 Municao infinita
+00D-6AF-19E Municao infinita
+
+[Terminator, The @ Europe]
+C9C-40C-2A2 Invencivel
+00CC1689 Energia infinita
+3AC-40C-2A2 Energia infinita
+
+[Terminator, The @ Europe, Brazil, Action Replay]
+00CC1689 Energia infinita
+
+[Thunder Blade @ USA, Europe, Brazil]
+2A5-07D-6EE Vidas infinitas
+00C00A09 Vidas infinitas
+B65-0AD-3BE Vidas infinitas
+001-0A8-3BA Continues infinitos
+
+[Thunder Blade @ World, Action Replay]
+00C00A09 Vidas infinitas
+
+[Time Soldiers @ USA, Europe, Action Replay]
+00C01309 Vidas infinitas J1
+00D3564E Invencivel
+00C01403 Vidas infinitas J2
+
+[Time Soldiers @ USA, Europe, Brazil]
+00C01302 Vidas infinitas J1
+00C01309 Vidas infinitas J1
+3A3-4E9-2A2 Vidas infinitas J1
+00D3564E Invencivel
+004-72B-B32 Invencivel (piscando)
+C34-5FB-E61 Invencivel apos um golpe
+00C01402 Vidas infinitas J2
+00C01403 Vidas infinitas J2
+3A4-049-2A2 Vidas infinitas J2
+00D31303 Especial infinito J1
+00C03303 Especial nivel 3
+3AA-1AA-2A2 Especial infinito J1
+00D33303 Especial infinito J2
+3AA-88A-2A2 Especial infinito J2
+
+[Tom and Jerry - The Movie | Tom and Jerry @ Europe, Action Replay]
+00C43908 Energia infinita
+00CB8009 Continues infinitos
+
+[Tom and Jerry - The Movie | Tom and Jerry @ Europe, Brazil]
+00C42B90 Invencivel
+C9B-30B-2A2 Invencivel
+00C43908 Energia infinita
+00CB8009 Continues infinitos
+
+[TransBot @ USA, Europe, Action Replay, diff]
+00C15D03 Vidas infinitas
+00C5F0F0 Energia infinita
+00C16F04 Sem batalhas
+
+[TransBot @ USA, Europe, Action Replay]
+00C15D09 Vidas infinitas
+
+[TransBot @ USA, Europe, Brazil]
+00C15D09 Vidas infinitas
+3A7-10F-2A2 Vidas infinitas
+00C5F0F0 Poder infinito
+C9C-23F-91D Poder infinito
+
+[Treinamento Do Mymo @ Brazil, Action Replay]
+00C01609 Vidas infinitas
+
+[Treinamento Do Mymo @ ]
+00C01609 Vidas infinitas
+
+[Turma da Monica em O Resgate @ Brazil]
+C95-11D-6E2 Invencivel
+00CF5275 Energia infinita
+
+[Ultima IV - Quest of the Avatar @ Europe, Action Replay]
+00C751FF Energia infinita
+00C9090F+00C90A27 Dinheiro infinito
+00C91563 Chaves infinitas
+00C9070F+00C90827 Comida infinita
+00C91363 Tochas infinitas
+00C91463 Gemas infinitas
+00C951FF+00C952FF Ter todos os itens
+00C955FF Ter todas as pedras
+00C956FF Ter todas as runas
+
+[Ultima IV - Quest of the Avatar @ Europe, Brazil]
+00C93B63 Energia infinita
+00C751FF Energia infinita
+00C9090F+00C90A27 Dinheiro infinito
+00C91563 Chaves infinitas
+00C9070F+00C90827 Comida infinita
+00C91363 Tochas infinitas
+00C91463 Gemas infinitas
+00C951FF+00C952FF Ter todos os itens
+00C955FF Ter todas as pedras
+00C956FF Ter todas as runas
+00C75120+00C75203 Personagem 1 - 800 HP
+00C75320+00C75403 Personagem 1 - HP maximo
+00C7550F+00C75627 Personagem 1 - 9999 EXP
+00C75732 Personagem 1 - STR 50
+00C75932 Personagem 1 - DEX 50
+00C75832 Personagem 1 - INT 50
+00C75A63 Personagem 1 - 99 MP
+00C76E20+00C76F03 Personagem 2 - 800 HP
+00C77020+00C77103 Personagem 2 - HP maximo
+00C7720F+00C77327 Personagem 2 - 9999 EXP
+00C77432 Personagem 2 - STR 50
+00C77532 Personagem 2 - DEX 50
+00C77632 Personagem 2 - INT 50
+00C77763 Personagem 2 - 99 MP
+00C78B20+00C78C03 Personagem 3 - 800 HP
+00C78D20+00C78E03 Personagem 3 - HP maximo
+00C78F0F+00C79027 Personagem 3 - 9999 EXP
+00C79132 Personagem 3 - STR 50
+00C79232 Personagem 3 - DEX 50
+00C79332 Personagem 3 - INT 50
+00C79463 Personagem 3 - 99 MP
+00C7A820+00C7A903 Personagem 4 - 800 HP
+00C7AA20+00C7AB03 Personagem 4 - HP maximo
+00C7AC0F+00C7AD27 Personagem 4 - 9999 EXP
+00C7AE32 Personagem 4 - STR 50
+00C7AF32 Personagem 4 - DEX 50
+00C7B032 Personagem 4 - INT 50
+00C7B163 Personagem 4 - 99 MP
+00C91601 Ter o sextante
+00C91863 Ter armadura de pano
+00C91963 Ter armadura de couro
+00C91A63 Ter a cota de malha
+00C91B63 Ter armadura de placas
+00C91C63 Ter cota magica
+00C91D63 Ter armadura magica
+00C91E63 Ter o manto mistico
+00C92063 Ter o cajado
+00C92163 Ter a adaga
+00C92263 Ter a funda
+00C92363 Ter a maca de guerra
+00C92463 Ter o machado
+00C92563 Ter a espada
+00C92663 Ter o arco
+00C92763 Ter a besta
+00C92863 Ter o oleo de fogo
+00C92963 Ter a alabarda
+00C92A63 Ter o machado magico
+00C92B63 Ter a espada magica
+00C92C63 Ter o arco magico
+00C92D63 Ter a varinha magica
+00C92E63 Ter a espada mistica
+00C92F63 Enxofre infinito
+00C93063 Ginseng infinito
+00C93163 Alho infinito
+00C93263 Teias infinitas
+00C93363 Musgo infinito
+00C93463 Perola negra infinita
+00C93563 Beladona infinita
+00C93663 Mandragora infinita
+00C93763 Magia Awaken
+00C93863 Magia Blink
+00C93963 Magia Cure
+00C93A63 Magia Dispel
+00C93C63 Magia Fireball
+00C93D63 Magia Gate
+00C93E63 Magia Heal
+00C93F63 Magia Iceball
+00C94063 Magia Jinx
+00C94163 Magia Kill
+00C94263 Magia Light
+00C94363 Magia Magic Missile
+00C94463 Magia Negate
+00C94563 Magia Open
+00C94663 Magia Protect
+00C94763 Magia Quickness
+00C94863 Magia Resurrect
+00C94963 Magia Sleep
+00C94A63 Magia Tremor
+00C94B63 Magia Undead
+00C94C63 Magia View
+00C94D63 Magia Winds
+00C94E63 Magia Exit
+00C94F63 Magia Up
+00C95063 Magia Down
+00C75120+00C75203 Personagem 1 - 800 HP
+00C75320+00C75403 Personagem 1 - HP maximo
+00C7550F+00C75627 Personagem 1 - 9999 EXP
+00C76E20+00C76F03 Personagem 2 - 800 HP
+00C77020+00C77103 Personagem 2 - HP maximo
+00C7720F+00C77327 Personagem 2 - 9999 EXP
+00C78B20+00C78C03 Personagem 3 - 800 HP
+00C78D20+00C78E03 Personagem 3 - HP maximo
+00C78F0F+00C79027 Personagem 3 - 9999 EXP
+00C7A820+00C7A903 Personagem 4 - 800 HP
+00C7AA20+00C7AB03 Personagem 4 - HP maximo
+00C7AC0F+00C7AD27 Personagem 4 - 9999 EXP
+
+[Ultimate Soccer @ Europe, Action Replay]
+00CB3E00 Rival nao pontua
+00CB3D00 Pontos altos
+
+[Ultimate Soccer @ Europe, Brazil, En,Fr,De,Es,It]
+00CB3E00 Rival nao pontua
+00CB3D00 Pontos altos
+
+[Vampire @ Europe, Beta]
+00DFBA03 Vidas infinitas
+3A1-60E-2A2 Vidas infinitas
+00CA3A20 Energia infinita
+3A6-FCB-2A2 Energia infinita
+00DFC309+00DFC409+00DFC509 Tempo infinito
+00DFC21E Tempo parado
+000-EB7-2AE Menu secreto
+
+[Vigilante @ USA, Europe, Action Replay]
+00C01409 Vidas infinitas
+00C25147+00C25447 Energia infinita
+00C29164 Tempo infinito
+00C29000 Tempo infinito
+00C26201 Ter nunchaku
+
+[Vigilante @ USA, Europe, Brazil]
+00C01409 Vidas infinitas
+00C254F0 Invencivel
+00C25147+00C25447 Energia infinita
+00C29000 Tempo infinito
+00C29164 Tempo infinito
+00C26201 Ter nunchaku
+
+[Virtua Fighter Animation @ Brazil]
+EB4-E99-085 Jogar com Dural
+
+[Walter Payton Football @ USA, Action Replay]
+00C10125 Tempo infinito
+00C11000 Rival nao pontua
+00C12003 Pausas infinitas
+
+[Wanted @ USA, Europe, Action Replay]
+00C05509 Energia infinita
+
+[Wanted @ USA, Europe, Brazil]
+C99-15D-2A2 Invencivel
+00C05509 Energia infinita
+
+[Wimbledon @ Europe, Action Replay]
+00CB0200 Rival nao pontua
+
+[Wimbledon @ Europe]
+00CB0200 Rival nao pontua
+00C-73E-C45 Rival nao pontua
+00C-99E-C45 Rival nao pontua
+00C43114 Poder maximo
+00CB223C Pontos infinitos
+00C43014 Velocidade maxima
+00C43214 Habilidade maxima
+07C-98E-F7A Ganha quase todos
+3A5-3B7-2A2 Pontos infinitos
+
+[Wimbledon II @ Europe, Action Replay]
+00CAD000 Rival nao pontua
+
+[Wimbledon II / Wimbledon | Wimbledon II | Wimbledon @ Europe, Brazil]
+00CAD000 Rival nao pontua
+00C43714 Poder maximo
+3AE-FF7-2A2 Pontos infinitos
+00CB2F50 Pontos infinitos
+00C43614 Velocidade maxima
+00C43814 Habilidade maxima
+00C43914 Folego maximo
+
+[Wolfchild @ Europe, Action Replay]
+00C10009 Vidas infinitas
+00C10107 Energia infinita
+
+[Wolfchild @ Europe, Brazil]
+00C10009 Vidas infinitas
+00C10C2E Invencivel
+C97-F8F-19D Invencivel
+00C10107 Energia infinita
+
+[Wonder Boy @ USA, Europe, Action Replay]
+00C14309 Vidas infinitas
+00C12703 Invencivel
+00C173FF Tiro rapido
+00CC3611 Barra infinita
+00C12701 Comecar com martelos
+00C13028 40 bonecos
+
+[Wonder Boy @ USA, Europe, Brazil, Rev 1]
+00C0D702 Vidas infinitas
+00C14309 Vidas infinitas
+7E5-6CE-5DD Vidas infinitas
+00C12703 Invencivel
+010-C2D-F72 Invencivel
+003-D79-3BE+7E4-B19-3B7 Energia infinita
+001-21B-E66 Pulo alto
+A61-1AB-7F1+A63-1EB-7F1 Pula no ar
+00C173FF Tiro rapido
+182-1EA-6EA+752-1FA-5DB Escolher fase
+00C12701 Comecar com martelos
+00C13028 40 bonecos
+00C1B724 Energia sempre cheia
+00CC3611 Barra infinita
+CDD-43C-F79 Ter o skate
+003-AFB-B3A Sem morte instantanea
+9C4-9A9-7FD+644-9B9-6E7 Item enche a energia
+
+[Wonder Boy III - The Dragon's Trap @ USA, Europe (Brazil, Action Replay]
+00CF5275 Energia infinita
+
+[Wonder Boy III - The Dragon's Trap @ USA, Europe, Action Replay]
+00CF5308 Invencivel
+00CF52FF Energia infinita
+00CF4A09 Pocao da vida infinita
+00C24F01 Comecar Lizard-Man
+00C24F02 Comecar Mouse-Man
+00C24F03 Comecar Piranha-Man
+00C24F04 Comecar Lion-Man
+00C24F05 Comecar Hawk-Man
+
+[Wonder Boy III - The Dragon's Trap @ USA, Europe]
+00CF5308 Invencivel
+00A-63B-F7E Invencivel
+00C24080 Invencivel
+215-31D-6E2 Energia infinita
+00CF52FF Energia infinita
+2A5-11D-6E2 Energia infinita
+1AB-EFF-A22 Dinheiro infinito
+3AC-89B-2A2 Chaves infinitas
+00C24F01 Comecar Lizard-Man
+00C24F02 Comecar Mouse-Man
+00C24F03 Comecar Piranha-Man
+00C24F04 Comecar Lion-Man
+00C24F05 Comecar Hawk-Man
+FF4-A1F-E6A Comecar com tudo
+7E7-EFA-3B7 Itens infinitos
+00D-C9E-C49+00D-42E-2A2+37D-74E-196 Acerta sempre
+00E-7AE-A29 Acerta sempre (dragao)
+00CF3E99 Bolas de fogo infinitas
+00CF4A09 Pocao da vida infinita
+094-97F-E6A Comecar com dinheiro
+3AB-B9B-2A2 Pocao da vida infinita
+00CF8500+00C23201 Som FM ligado
+
+[Wonder Boy in Monster Land @ USA, Europe, Action Replay]
+00C0BC14 Invencivel
+00C1C101 Invencivel
+00C0BA44 Dinheiro infinito
+00C1C301 Pulo alto
+00C0B999 Ter 99 de ouro
+00C1AB04 Pocao da vida infinita
+00C25400 Comecar com a espada
+00C1A102 Comecar com escudo
+00C1A302 Comecar com a luva
+00C1A502 Comecar com o capacete
+00C1A702 Comecar botas com asas
+00C1BF03 Comecar com a chave
+00C1A204 Ter espada lendaria
+00C1A005 Ter armadura lendaria
+00C1EC05 Comecar com o sino
+00C0BD0A Comecar com mais energia
+
+[Wonder Boy in Monster Land @ USA, Europe]
+00C0BC14 Invencivel
+00C1C101 Invencivel
+00C1C001 Invencivel
+C98-AFE-19B Invencivel
+7E8-95C-3B7 Energia infinita
+00C19900 Tempo infinito
+2AA-03C-6E2 Tempo infinito
+00A-B0B-3BE Armas infinitas
+00C0BA44 Dinheiro infinito
+1AA-78F-A22+1AA-7EF-A22 Dinheiro infinito
+00C1C301 Pulo alto
+322-30E-08E Pulo alto
+326-B0E-082 Pulo alto
+326-B0E-082+187-01E-6EA Pulo alto
+00C1AB04 Pocao da vida infinita
+00C25400 Comecar com a espada
+00C1A102 Comecar com escudo
+00C1A302 Comecar com a luva
+00C1A502 Comecar com o capacete
+00C1A702 Comecar botas com asas
+00C1BF03 Comecar com a chave
+00C1A204 Ter espada lendaria
+00C1A005 Ter armadura lendaria
+00C1EC05 Comecar com o sino
+00C0BD0A Comecar com mais energia
+00C0B999 Ter 99 de ouro
+00C19F04 Ter botas lendarias
+00C1A104 Ter escudo lendario
+00C25400 Ter a espada
+00C1C0FF Ter o manto
+00C1BE01 Ter a flauta
+00CF7D99+00CF7C01 Itens infinitos
+3A8-DAC-2A2 Pocao da vida infinita
+187-01E-6EA Controla a queda
+
+[Wonder Boy in Monster World | Wonder Boy 5 - Wonder Boy in Monster World @ Europe, Action Replay]
+00C58D0C Energia infinita
+00C67DFF+00C67EFF Dinheiro infinito
+00C5850B Magia infinita
+00C5860B Magia infinita
+00C5870B Magia infinita
+00C5880B Magia infinita
+00C5890B Magia infinita
+00C67001 Pula no ar
+00C58B08 Comecar com mais energia
+00C58A0B Pocao da vida infinita
+00C59901 Ter espada do cavaleiro
+00C59A01 Ter tridente
+00C59B01 Ter a Excalibur
+00C59C01 Ter espada lendaria
+00C59F01 Ter armadura de couro
+00C5A001 Ter armadura de aco
+00C5A101 Ter armadura cavaleiro
+00C5A201 Ter armadura de fogo
+00C5A301 Ter armadura lendaria
+00C5A501 Ter escudo de madeira
+00C5A601 Ter escudo de aco
+00C5A701 Ter escudo do cavaleiro
+00C5A801 Ter escudo de fogo
+00C5A901 Ter escudo lendario
+00C5AB01 Ter botas de couro
+00C5AC01 Ter botas do deserto
+00C5AD01 Ter botas de ceramica
+00C5AE01 Ter botas lendarias
+00D203FF Moedas sem limite
+
+[Wonder Boy in Monster World | Wonder Boy 5 - Wonder Boy in Monster World @ Europe]
+00C3123E Invencivel
+C32-D7A-E61 Invencivel
+00C58D0C Energia infinita
+2A3-8EA-6E2 Energia infinita
+00C67DFF+00C67EFF Dinheiro infinito
+00C5850B Magia infinita
+00C5860B Magia infinita
+00C5870B Magia infinita
+00C5880B Magia infinita
+00C5890B Magia infinita
+00B-2BA-E66 Dinheiro maximo
+00C67001 Pula no ar
+181-98A-6EA Pula no ar
+C98-D7B-C49 Atravessa paredes
+00C58B08 Comecar com mais energia
+00C58A0B Pocao da vida infinita
+00D203FF Moedas sem limite
+00C59901 Ter espada do cavaleiro
+00C59A01 Ter tridente
+00C59B01 Ter a Excalibur
+00C59C01 Ter espada lendaria
+00C59F01 Ter armadura de couro
+00C5A001 Ter armadura de aco
+00C5A101 Ter armadura cavaleiro
+00C5A201 Ter armadura de fogo
+00C5A301 Ter armadura lendaria
+00C5A501 Ter escudo de madeira
+00C5A601 Ter escudo de aco
+00C5A701 Ter escudo do cavaleiro
+00C5A801 Ter escudo de fogo
+00C5A901 Ter escudo lendario
+00C5AB01 Ter botas de couro
+00C5AC01 Ter botas do deserto
+00C5AD01 Ter botas de ceramica
+00C5AE01 Ter botas lendarias
+3CB-96E-3B4+00C-A7E-C49 Ter todo o equipamento
+087-83F-E66 Comecar com mais energia
+FF7-88F-D5A Comecar com mais energia
+
+[Woody Pop - Shinjinrui no Block Kuzushi | Woody Pop @ Japan, Action Replay]
+00C11103 Vidas infinitas
+00C84503 Virar bola
+
+[Woody Pop - Shinjinrui no Block Kuzushi | Woody Pop @ Japan]
+00C11103 Vidas infinitas
+00C84503 Virar bola
+00C51401 Termina a fase rapido
+B68-5FE-3BE Bolas infinitas
+
+[World Class Leader Board @ Europe, Action Replay]
+00D36200 Sempre na 1a tacada
+
+[World Class Leader Board @ Europe, Brazil]
+00D36200 Sempre na 1a tacada
+
+[World Cup Italia '90 @ Europe, Action Replay]
+00C57000 Rival nao pontua
+
+[World Cup Italia '90 / Super Futebol II | World Cup Italia '90 | Super Futebol II @ Europe, Brazil]
+00C57000 Rival nao pontua
+
+[World Cup USA 94 @ Europe, Action Replay]
+00D95F00 Rival nao pontua
+
+[World Cup USA 94 @ Europe, Brazil, En,Fr,De,Es,It,Nl,Pt,Sv]
+00D95F00 Rival nao pontua
+
+[World Games @ Europe, Brazil]
+00C97300+00C97200+00C97400+00C91500+00C91600+00C91700 Tempo infinito
+
+[World Grand Prix @ USA, Brazil]
+00D09100+00D09200 Tempo infinito
+
+[World Grand Prix @ USA, Europe, Action Replay]
+00D09100+00D09200 Tempo infinito
+
+[World Soccer @ World, Action Replay]
+00C12000 Rival nao pontua
+
+[World Soccer / Great Soccer / Super Futebol | World Soccer | Great Soccer | Super Futebol @ World]
+00C12000 Rival nao pontua
+
+[X-Men - Mojo World @ Brazil, Action Replay]
+00DF8B79 Energia infinita
+00DF8C4B Poder mutante infinito
+
+[X-Men - Mojo World @ Brazil]
+00C30B02 Invencivel
+00DF8B79 Energia infinita
+3A9-087-2A2 Energia infinita
+00DF8C4B Poder mutante infinito
+
+[Xenon 2 - Megablast | Xenon 2 @ Europe, Action Replay]
+00D0E205 Vidas infinitas
+
+[Xenon 2 - Megablast | Xenon 2 @ Europe, Rev 1]
+00D0E205 Vidas infinitas
+
+[Xenon 2 - Megablast | Xenon 2 @ Europe]
+00D0E205 Vidas infinitas
+
+[Ys - The Vanished Omens | Ancient Ys Vanished Omen @ USA, Europe, Action Replay]
+00C18E0F+00C2220F Energia infinita
+00C222FF HP infinito
+00C225FF+00C226FF Dinheiro infinito
+00C223FF Forca maxima
+00C224FF Defesa maxima
+00C227FF+00C228FF Experiencia maxima
+
+[Zaxxon @ Japan]
+00C00B04 Vidas infinitas
+00C17610 Combustivel infinito
+
+[Zaxxon 3-D @ World, Action Replay]
+00C0A306 Vidas infinitas
+00C0AE20 Combustivel infinito
+00C002FF Modo 2D
+
+[Zaxxon 3-D @ World, Beta]
+181-E5F-6EA+180-56E-6EA+C9B-47E-E69 Modo 2D
+00C002FF Modo 2D
+
+[Zaxxon 3-D @ World]
+00C0A306 Vidas infinitas
+3A1-5BB-2A2 Vidas infinitas
+7E4-D1D-3B7 Invencivel
+00C0AE20 Combustivel infinito
+2A7-C5D-6E2 Combustivel infinito
+00C002FF Modo 2D
+181-E5F-6EA+180-67E-6EA+C9B-73E-E69 Modo 2D
+
+[Zillion @ Japan, Europe, En,Ja]
+1A0-3AC-A22+1A0-6BC-A22+1AF-FCD-A22 Energia infinita
+00C14399 Energia infinita
+00C67756 Tempo infinito
+00C11204 Continues infinitos
+B64-DAD-3BE Continues infinitos
+00C14602 Poder maximo
+00C12905 Cartoes infinitos
+00C12A01 Cartao vermelho
+00C12B05 Ter os disquetes
+00C14801 Ter a mira
+
+[Zillion @ USA, Europe, Rev 1]
+00C14370 Energia infinita
+1A0-45C-A22+1A0-83C-A22+1A0-B4C-A22 Energia infinita
+00C11204 Continues infinitos
+B65-23D-3BE Continues infinitos
+
+[Zillion @ World, Action Replay, diff]
+00C14399 Energia infinita
+
+[Zillion @ World, Action Replay]
+00C14399 Energia infinita
+00C14602 Poder maximo
+00C12905 Cartoes infinitos
+00C12A01 Cartao vermelho
+00C12B05 Ter os disquetes
+00C14801 Ter a mira
+
+[Zillion II - The Tri Formation @ World, Action Replay]
+00C01F09 Vidas infinitas
+00C01847 Energia infinita
+
+[Zillion II - The Tri Formation @ World]
+00C01F09 Vidas infinitas
+B6E-90B-3BE Vidas infinitas
+C99-DEE-2A2 Invencivel
+00C01847 Energia infinita
+3A9-DEE-2A2 Energia infinita
+00C01E03 Um Z = arma maxima
+
+[Zool - Ninja of the 'Nth' Dimension | Zool @ Europe, Action Replay]
+00CA9109 Vidas infinitas
+00CA9203 Invencivel
+
+[Zool - Ninja of the 'Nth' Dimension | Zool @ Europe]
+00CA9109 Vidas infinitas
+00CA80BE Invencivel
+C9C-314-082 Invencivel
+00CA9203 Invencivel

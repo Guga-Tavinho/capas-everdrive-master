@@ -1,0 +1,163 @@
+# Cheats que a firmware mostra em "Menu de arquivos > Cheats".
+# Depois de mudar este arquivo, rode cheats_dat.py para refazer o cheats-jogos.dat.
+# Estes aparecem antes dos da colecao (cheats-libretro.txt).
+#
+# [Nome do jogo]        igual ao comeco do nome do arquivo, ate o primeiro parentese.
+#                       para mais de um nome, separe com |
+# codigo Nome           nomes sem acento e com ate 24 letras. a firmware mostra ate 18 por jogo
+#                       dois codigos com o mesmo nome: vale o primeiro que servir naquela versao
+#
+# Codigos aceitos, como aparecem em https://www.smspower.org/Cheats/Index :
+#   00C02507            Action Replay: escreve 07 em C025 o tempo todo
+#   998-2AF-E66         Game Genie: troca um byte do jogo
+#   BUSCA:2125C0[01>00] procura esses bytes no jogo e troca o ultimo
+#   00D20801+00D28D08   varios codigos em um cheat so
+#
+# Os que trocam bytes do jogo (Game Genie e BUSCA) nao ocupam espaco no hook.
+#
+# Fonte dos codigos: SMS Power! (www.smspower.org), menos os BUSCA, feitos aqui. Os que so servem para uma parte do jogo
+# e precisam ser desligados no meio ficaram de fora.
+
+[Alex Kidd in Miracle World]
+BUSCA:2125C07ED6[01>00] Vidas infinitas
+00C02507 Vidas infinitas
+00C03090 Dinheiro infinito
+00C04D01 Bracelete de poder
+00C04601 Capsula A
+00C04701 Capsula B
+00C04A01 Po de teletransporte
+00C04901 Bengala voadora
+998-2AF-E66 Comecar com 99 vidas
+998-35F-E6A+998-36F-E6A+998-37F-E6A Comecar com dinheiro
+
+[Alex Kidd in Shinobi World]
+00C22F09 Vidas infinitas
+00C22E06 Energia infinita
+00C22781 Invencivel
+00C22C01 Espada forte
+00C22C02 Flechas
+
+[Sonic the Hedgehog]
+00D24609 Vidas infinitas
+00D20901 Invencivel
+00D20801+00D28D08 Invencivel (com brilho)
+00D41105 Tenis de velocidade
+00D27F06 6 esmeraldas
+00D2AA50 Sempre 50 aneis
+00D2D000 Tempo parado
+
+[Sonic the Hedgehog 2]
+00D29809 Vidas infinitas
+00D2C53F 6 esmeraldas
+
+[Sonic Chaos]
+00D29909 Vidas infinitas
+
+[Phantasy Star]
+00C401FF HP infinito - Alis
+00C411FF HP infinito - Myau
+00C421FF HP infinito - Odin
+00C431FF HP infinito - Noah
+00C402FF MP infinito - Alis
+00C432FF MP infinito - Noah
+00C408FF Ataque maximo - Alis
+00C4E0FF+00C4E1FF Dinheiro infinito
+
+[Golden Axe]
+00C00503 Vidas infinitas
+00C1871F Energia infinita
+00C00608 Magia infinita
+
+[Rastan]
+00C02064 Energia infinita
+00C01703 Invencivel
+
+[Streets of Rage]
+00C01309 Vidas infinitas
+
+[Streets of Rage 2|Streets of Rage II]
+00CCFF09 Vidas infinitas
+00CCE727 Energia infinita
+
+[Castle of Illusion Starring Mickey Mouse]
+00C0C803 Vidas infinitas
+00C0BD03 Energia infinita
+00DC0005 Tempo infinito
+
+[Land of Illusion Starring Mickey Mouse]
+00C09F03 Vidas infinitas
+00C09902 Energia infinita
+00C0A295 Tempo infinito
+00C0AD07 Ar infinito na agua
+00C22601 Invencivel
+00C22AFF Pulo alto
+
+[Shinobi]
+00C07A04 Vidas infinitas
+00C06C12+00C06D11 Energia infinita
+
+[Taz-Mania]
+00C10009 Vidas infinitas
+00C10320 Energia infinita
+00C10620 Forca infinita
+
+[Aladdin]
+00C11606 Energia infinita
+00C467FF Invencivel
+00C45699 Pedras infinitas
+00C43CFF Sempre com a chave
+
+[Double Dragon]
+00CB2B03 Vidas infinitas
+00CB2A54 Energia infinita
+00CB1604 Invencivel
+7EB-D7E-3B7 Inimigos sem energia
+
+[Mortal Kombat]
+00C48848 Energia infinita
+00C48A00 Rival sem energia
+00C40B07 Continues infinitos
+00C43609 Tempo infinito
+00C40938 Codigo do sangue
+
+[Mortal Kombat 2]
+00C48849 Energia infinita
+00C48A00 Rival sem energia
+00C40B09 Continues infinitos
+
+# So codigos que trocam bytes do jogo: a abertura conta 112 linhas por quadro, e o tempo que um
+# Action Replay gasta na interrupcao faz a conta nao fechar e o jogo parar nela.
+[Altered Beast]
+BUSCA:218FC07ED6[01>00] Vidas infinitas
+BUSCA:FD723578[91>B7] Energia infinita
+
+[E-SWAT|E-SWAT - City Under Siege]
+00C0640C Energia infinita
+
+[Ecco the Dolphin]
+00CAC222 Energia infinita
+00CABF21 Ar infinito
+00CB9A01 Todas as chaves
+00D78B01 Atravessar paredes
+
+[Kenseiden]
+00C09002 Vidas infinitas
+00C11114 Energia infinita
+
+[Wonder Boy III - The Dragon's Trap]
+00CF5308 Energia infinita
+00CF4A63 Pocoes infinitas
+00CF5A09 Dinheiro infinito
+00CF3EFF+00CF3FFF+00CF40FF+00CF41FF+00CF42FF Todas as magias
+00CF48FF Pedras infinitas
+00CF49FF Chaves infinitas
+
+[Wonder Boy in Monster Land]
+00C1C001 Invencivel
+00C0BC14 Energia infinita
+00C19B00 Tempo infinito
+00C1AB04 Pocoes infinitas
+00C0BA99 Dinheiro infinito
+00C1A204 Espada lendaria
+00C1A005 Armadura lendaria
+00C1C301 Pulo enorme

@@ -1,0 +1,3 @@
+// jogos sem ficha, com o arquivo no cartao: tem de gravar igual ao que gravaria sem ele
+const B=require('./base.js');const {fs}=B;const G=require('./grava5.js');const dat=fs.readFileSync('save-states.dat');const {L}=JSON.parse(fs.readFileSync('fichas.json'));const S=new Set(L.flatMap(e=>e.ids));const c=B.L.filter(g=>!S.has(g.id));const r=B.rnd(5);
+for(let n=0;n<8;n++){const g=c[r()%c.length];const rom=fs.readFileSync('../sd/roms/'+g.id);const op={ext:g.ext.slice(1).toUpperCase()};const a=G('../v5.SMS',rom,dat,op),b=G('../v5.SMS',rom,null,op);let d=0;for(let i=0;i<0x100000;i++)if(a.jogo[i]!=b.jogo[i])d++;console.log(g.nome.slice(0,40),'menu',g.menu,'dif',d,'marca',a.sram[0x4300],'instrucoes',b.gasto,'>',a.gasto)}

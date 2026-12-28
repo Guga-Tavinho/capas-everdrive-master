@@ -1,0 +1,15 @@
+// junta rastros do mesmo jogo feitos com botoes diferentes
+const fs=require('fs');
+const le=(pre,dir=__dirname+'/tr/')=>{const T={};for(const p of pre.split(','))for(const f of fs.readdirSync(dir))if(f.startsWith(p+'_'))for(const o of JSON.parse(fs.readFileSync(dir+f)))if(!o.erro)(T[o.id]=T[o.id]||[]).push(o);const R={};for(const id in T)R[id]=T[id].reduce(junta);return R};
+const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+const soma=(a,b)=>{const o={...a};for(const k in b||{})o[k]=(o[k]||0)+b[k];return o};
+const sit=(A,B)=>{const o={...A};for(const k in B){if(!o[k]){o[k]=B[k];continue}const x=o[k],y=B[k];const z={...x,n:x.n+y.n,cor:x.cor+y.cor,vid:(x.vid||0)+(y.vid||0),reg:(x.reg||0)+(y.reg||0),alv:uni(x.alv,y.alv),vc:soma(x.vc,y.vc),de:soma(x.de,y.de),m1:uni(x.m1,y.m1),m2:uni(x.m2,y.m2)};if('i0' in x){z.i0=Math.min(x.i0,y.i0);z.i1=Math.max(x.i1,y.i1)}if(x.dc||y.dc){z.dc={...x.dc};for(const q in y.dc||{}){const u=z.dc[q]||[0,0];z.dc[q]=[u[0]+y.dc[q][0],u[1]+y.dc[q][1]]}}o[k]=z}return o};
+// intervalos [inicio,tamanho,...resto]
+const inter=(A,B)=>{const o=[];for(const a of A)for(const b of B){if(a.length>2&&a[3]!=b[3])continue;const i=Math.max(a[0],b[0]),f=Math.min(a[0]+a[1],b[0]+b[1]);if(f-i>=8)o.push([i,f-i,...a.slice(2)])}return o.sort((x,y)=>y[1]-x[1])};
+const cop=(A,B)=>A.map((l,q)=>{const m=new Map(B[q].map(c=>[c[0],c]));return l.filter(c=>m.has(c[0])).map(c=>{const d=m.get(c[0]);return c.length>3?[c[0],Math.min(c[1],d[1]),Math.min(c[2],d[2]),c[3]||d[3],Math.max(c[4],d[4])]:[c[0],Math.min(c[1],d[1]),Math.max(c[2],d[2])]}).sort((x,y)=>(y[2]-x[2])||(y[1]-x[1]))});
+function junta(a,b){const regs={};for(const k in a.regs){const x=a.regs[k],y=b.regs[k]||x;const v={...x.v,...y.v};const nv=Math.max(x.nv,y.nv,Object.keys(v).length);let c;if(x.nv>1&&y.nv>1){const m=new Map(y.c.map(e=>[e[0],e[1]]));c=x.c.filter(e=>m.has(e[0])).map(e=>[e[0],Math.min(e[1],m.get(e[0]))]).sort((p,q)=>q[1]-p[1])}else c=x.nv>1?x.c:y.c;regs[k]={v,nv,c}}
+ const rs={};for(const k of uni(Object.keys(a.regsit),Object.keys(b.regsit))){const o={...(a.regsit[k]||{})};for(const p in b.regsit[k]||{})o[p]=o[p]?{n:o[p].n+b.regsit[k][p].n,v:soma(o[p].v,b.regsit[k][p].v)}:b.regsit[k][p];rs[k]=o}
+ const l0=new Set(b.livre0);let bancos={};if(!a.bancos||!b.bancos)bancos=a.bancos||b.bancos;else for(const k in a.bancos)if(b.bancos[k])bancos[k]=inter(a.bancos[k],b.bancos[k]);
+ const ptr=a.pont.map((l,q)=>{const m=new Map(b.pont[q].map(c=>[c[0],c]));return l.filter(c=>m.has(c[0])).map(c=>[c[0],Math.min(c[1],m.get(c[0])[1]),Math.max(c[2],m.get(c[0])[2])]).sort((x,y)=>y[1]-x[1])});
+ return {...a,quad:a.quad+b.quad,ruim:a.ruim+b.ruim,maxb:Math.max(a.maxb,b.maxb),nam:a.nam.map((x,i)=>x+b.nam[i]),pals:a.pals.map((x,i)=>Math.max(x,b.pals[i])),copias:cop(a.copias,b.copias),pont:ptr,regs,regsit:rs,dado:sit(a.dado,b.dado),baixo:sit(a.baixo,b.baixo),alto:sit(a.alto,b.alto),slots:a.slots.map((s,i)=>uni(s,b.slots[i])),gaps:inter(a.gaps,b.gaps),livres:inter(a.livres,b.livres),livre0:a.livre0.filter(x=>l0.has(x)),rst:a.rst.map(([v,n],i)=>[v,Math.min(n,b.rst[i][1])]),bancos}}
+module.exports={le,junta};

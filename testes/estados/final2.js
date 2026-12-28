@@ -1,0 +1,4 @@
+// prova final: 16 cargas por jogo com sorteio proprio, v4 contra v5. uso: node final2.js w W cargas k saida
+const B=require('./base.js');const {fs}=B;const {prova2}=require('./validar.js');const [,,w,W,cargas,k,saida,filtro]=process.argv;const {L}=JSON.parse(fs.readFileSync('fichas.json'));const F={};for(const e of L)for(const i of e.ids)F[i]=e;
+const IDS=process.env.IDS&&new Set(JSON.parse(fs.readFileSync(process.env.IDS)));const J=B.L.filter(g=>g.menu&&(!IDS||IDS.has(g.id))&&(!filtro||new RegExp(filtro,'i').test(g.nome))).sort((a,b)=>a.id<b.id?-1:1);const out=[];
+for(let i=+w;i<J.length;i+=+W){const g=J[i];const q={id:g.id,nome:g.nome,ext:g.ext};try{q.antes=prova2(g,B.img(g),+cargas,+k);const e=F[g.id];if(e){q.tipo=e.tipo;q.depois=prova2(g,B.img5(g,JSON.parse(JSON.stringify(e.f))),+cargas,+k)}}catch(e){q.erro=String(e.stack).slice(0,300)}out.push(q);fs.writeFileSync('val/'+saida+'_'+w+'.json',JSON.stringify(out))}

@@ -1,0 +1,7 @@
+// passa um jogo pela firmware de verdade, com o cartao tendo SAVE/ESTADOS.DAT. devolve a flash e a ram com bateria
+const fs=require('fs');const P=__dirname+'/../emu/';const SRC=fs.readFileSync(P+'test.js','latin1').replace('data:Buffer.alloc(512)','data:opt.save||Buffer.alloc(512)');const pre=SRC.slice(0,SRC.indexOf('function check('));
+const ed=require('../emu/ed');
+const entrada=(img,curto,longo,cl,sz)=>{let e=0;const u=[...longo].map(c=>c.charCodeAt(0));u.push(0);while(u.length%13)u.push(0xffff);let ck=0;for(const ch of Buffer.from(curto))ck=((ck&1)<<7)+(ck>>1)+ch&255;const k=u.length/13;for(let i=k;i>0;i--){img[e]=i|(i==k?0x40:0);img[e+11]=0xf;img[e+13]=ck;const p=u.slice((i-1)*13,i*13);[1,3,5,7,9,14,16,18,20,22,24,28,30].forEach((o,j)=>img.writeUInt16LE(p[j],e+o));e+=32}img.write(curto,e,'latin1');img[e+11]=0x20;img.writeUInt16LE(cl,e+26);img.writeUInt32LE(sz,e+28)};
+module.exports=(FW,rom,dat,op={})=>{const A=process.argv;process.argv=[A[0],A[1],FW,__dirname+'/../base/MSOS.SMS'];const {boot,play}=new Function('require','process',pre+';return {boot,play}')(x=>require(x=='./ed'?'../emu/ed':x),process);process.argv=A;
+ const spc=16,n=Math.max(1,Math.ceil(rom.length/512/spc)),save=Buffer.alloc(512);const o={spc,save};if(dat){entrada(save,'SAVE-S~1DAT','save-states.dat',3+n,dat.length);o.mais=[{name:'ZZZ',ext:'BIN',data:dat}]}
+ const m=boot(fs.readFileSync(FW),{name:'GAME',ext:op.ext||'SMS',data:rom},o);const t0=m.ins;play(m);m.gasto=m.ins-t0;m.jogo=Buffer.from(m.flash.subarray(ed.GAME,ed.GAME+0x100000));return m};

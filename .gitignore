@@ -3,3 +3,12 @@ build/
 dist/
 __pycache__/
 *.pyc
+# Testes: jogos e arquivos gerados (nunca enviar ROMs)
+testes/saida/
+testes/sd/roms/
+testes/estados/tr/
+testes/estados/meio/
+testes/estados/val/
+testes/estados/*.dat
+testes/estados/par_*.json
+testes/estados/v_*.js
