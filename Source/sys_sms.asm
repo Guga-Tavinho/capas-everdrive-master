@@ -1,7 +1,7 @@
 ;--------------------------------------------------------
 ; File Created by SDCC : free open source ANSI-C Compiler
 ; Version 3.3.0 #8604 (May 11 2013) (MINGW64)
-; This file was generated Wed Jun 10 08:26:43 2026
+; This file was generated Mon Dec 28 01:15:03 2026
 ;--------------------------------------------------------
 	.module sys
 	.optsdcc -mz80
@@ -9,9 +9,7 @@
 ;--------------------------------------------------------
 ; Public variables in this module
 ;--------------------------------------------------------
-	.globl _sysDrawFileSize
 	.globl _gScreenW
-	.globl _gAppendChar
 	.globl _gAppendStringMl
 	.globl _gSetXY
 	.globl _gAppendString
@@ -23,8 +21,6 @@
 	.globl _gAppendHex16SW
 	.globl _gAppendHex32
 	.globl _gDrawStringMl
-	.globl _gDrawNum
-	.globl _gDrawCursor
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
@@ -32,8 +28,6 @@
 ; ram data
 ;--------------------------------------------------------
 	.area _DATA
-_gDrawCursor_cursor_strobe_1_75:
-	.ds 2
 ;--------------------------------------------------------
 ; ram data
 ;--------------------------------------------------------
@@ -231,9 +225,10 @@ _gAppendHex8:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-8
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	push	af
+	push	af
 ;sys.c:40: buff[2] = 0;
 	ld	hl,#0x0000
 	add	hl,sp
@@ -356,13 +351,13 @@ _gAppendHex32:
 	push	af
 	ld	l,4 (ix)
 	ld	h,5 (ix)
-	ld	e,6 (ix)
-	ld	d,7 (ix)
+	ld	d,6 (ix)
+	ld	e,7 (ix)
 	pop	af
 	ld	b,#0x10
 00103$:
-	srl	d
-	rr	e
+	srl	e
+	rr	d
 	rr	h
 	rr	l
 	djnz	00103$
@@ -415,220 +410,6 @@ _gDrawStringMl:
 	pop	af
 	ret
 _gDrawStringMl_end::
-;sys.c:76: void gDrawNum(u32 num, u8 x, u8 y) {
-;	---------------------------------
-; Function gDrawNum
-; ---------------------------------
-_gDrawNum_start::
-_gDrawNum:
-;sys.c:78: gSetXY(x, y);
-	ld	hl, #7+0
-	add	hl, sp
-	ld	a, (hl)
-	push	af
-	inc	sp
-	ld	hl, #7+0
-	add	hl, sp
-	ld	a, (hl)
-	push	af
-	inc	sp
-	call	_gSetXY
-	pop	af
-;sys.c:79: gAppendNum(num);
-	ld	iy,#2
-	add	iy,sp
-	ld	l,2 (iy)
-	ld	h,3 (iy)
-	push	hl
-	ld	l,0 (iy)
-	ld	h,1 (iy)
-	push	hl
-	call	_gAppendNum
-	pop	af
-	pop	af
-	ret
-_gDrawNum_end::
-;sys.c:82: void sysDrawFileSize(u32 size, u16 x, u16 y) {
-;	---------------------------------
-; Function sysDrawFileSize
-; ---------------------------------
-_sysDrawFileSize_start::
-_sysDrawFileSize:
-	push	ix
-	ld	ix,#0
-	add	ix,sp
-	push	af
-;sys.c:85: gDrawNum(size, x, y);
-	ld	a,10 (ix)
-	ld	-1 (ix),a
-	ld	a,8 (ix)
-	ld	-2 (ix),a
-;sys.c:84: if (size < 1024) {
-	ld	a,5 (ix)
-	and	a, #0xFC
-	jr	NZ,00105$
-	ld	a,6 (ix)
-	or	a, a
-	jr	NZ,00105$
-	ld	a,7 (ix)
-	or	a, a
-	jr	NZ,00105$
-;sys.c:85: gDrawNum(size, x, y);
-	ld	h,-1 (ix)
-	ld	l,-2 (ix)
-	push	hl
-	ld	l,6 (ix)
-	ld	h,7 (ix)
-	push	hl
-	ld	l,4 (ix)
-	ld	h,5 (ix)
-	push	hl
-	call	_gDrawNum
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys.c:86: gAppendChar((u8) 'B');
-	ld	a,#0x42
-	push	af
-	inc	sp
-	call	_gAppendChar
-	inc	sp
-	jr	00107$
-00105$:
-;sys.c:87: } else if (size < 0x100000) {
-	ld	a,6 (ix)
-	and	a, #0xF0
-	jr	NZ,00102$
-	ld	a,7 (ix)
-	or	a, a
-	jr	NZ,00102$
-;sys.c:88: gDrawNum(size / 1024, x, y);
-	push	af
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	ld	c,6 (ix)
-	ld	b,7 (ix)
-	pop	af
-	ld	a,#0x0A
-00119$:
-	srl	b
-	rr	c
-	rr	d
-	rr	e
-	dec	a
-	jr	NZ,00119$
-	ld	h,-1 (ix)
-	ld	l,-2 (ix)
-	push	hl
-	push	bc
-	push	de
-	call	_gDrawNum
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys.c:89: gAppendChar((u8) 'K');
-	ld	a,#0x4B
-	push	af
-	inc	sp
-	call	_gAppendChar
-	inc	sp
-	jr	00107$
-00102$:
-;sys.c:91: gDrawNum(size / 0x100000, x, y);
-	push	af
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	ld	c,6 (ix)
-	ld	b,7 (ix)
-	pop	af
-	ld	a,#0x14
-00121$:
-	srl	b
-	rr	c
-	rr	d
-	rr	e
-	dec	a
-	jr	NZ,00121$
-	ld	h,-1 (ix)
-	ld	l,-2 (ix)
-	push	hl
-	push	bc
-	push	de
-	call	_gDrawNum
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys.c:92: gAppendChar((u8) 'M');
-	ld	a,#0x4D
-	push	af
-	inc	sp
-	call	_gAppendChar
-	inc	sp
-00107$:
-	ld	sp,ix
-	pop	ix
-	ret
-_sysDrawFileSize_end::
-;sys.c:96: void gDrawCursor(u8 *str, u16 x, u16 y) {
-;	---------------------------------
-; Function gDrawCursor
-; ---------------------------------
-_gDrawCursor_start::
-_gDrawCursor:
-	push	ix
-	ld	ix,#0
-	add	ix,sp
-;sys.c:100: cursor_strobe++;
-	ld	hl, #_gDrawCursor_cursor_strobe_1_75+0
-	inc	(hl)
-	jr	NZ,00109$
-	ld	hl, #_gDrawCursor_cursor_strobe_1_75+1
-	inc	(hl)
-00109$:
-;sys.c:102: if ((cursor_strobe & 15) < 8) {
-	ld	a,(#_gDrawCursor_cursor_strobe_1_75 + 0)
-	and	a, #0x0F
-	ld	l,a
-	ld	e,#0x00
-;sys.c:103: gDrawString(str, x, y);
-	ld	h,8 (ix)
-	ld	d,6 (ix)
-;sys.c:102: if ((cursor_strobe & 15) < 8) {
-	ld	a,l
-	sub	a, #0x08
-	ld	a,e
-	sbc	a, #0x00
-	jr	NC,00102$
-;sys.c:103: gDrawString(str, x, y);
-	push	hl
-	inc	sp
-	push	de
-	inc	sp
-	ld	l,4 (ix)
-	ld	h,5 (ix)
-	push	hl
-	call	_gDrawString
-	pop	af
-	pop	af
-	jr	00104$
-00102$:
-;sys.c:105: gDrawString(" ", x, y);
-	ld	bc,#__str_0
-	push	hl
-	inc	sp
-	push	de
-	inc	sp
-	push	bc
-	call	_gDrawString
-	pop	af
-	pop	af
-00104$:
-	pop	ix
-	ret
-_gDrawCursor_end::
-__str_0:
-	.ascii " "
-	.db 0x00
 	.area _CODE
 	.area _INITIALIZER
 	.area _CABS (ABS)

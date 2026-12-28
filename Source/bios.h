@@ -19,7 +19,6 @@ u8 bi_spi_to_rom(void *addr, u16 slen);
 void bi_ss_on();
 void bi_ss_off();
 void bi_spi_speed_on();
-u8 bi_get_cpld_ver();
 u8 bi_ram_to_spi(void *src, u16 slen);
 
 void bi_flash_erase(u32 base_addr, u16 len64k);

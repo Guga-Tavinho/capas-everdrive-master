@@ -6,94 +6,88 @@ Symbol Table
     .__.ABS.                                                    =  0000 G
     .__.CPU.                                                    =  0000 L
     .__.H$L.                                                    =  0000 L
-  0 __osLoadSram                                                   0CFF GR
-  0 __osLoadSram_end                                               0DCC GR
-  0 __osLoadSram_start                                             0CFF GR
-  0 __osSaveSram                                                   0BA4 GR
-  0 __osSaveSram_end                                               0CBF GR
-  0 __osSaveSram_start                                             0BA4 GR
-  0 __str_0                                                        00D1 R
-  0 __str_1                                                        00E6 R
-  0 __str_10                                                       0355 R
-  0 __str_11                                                       0359 R
-  0 __str_12                                                       0363 R
-  0 __str_13                                                       037D R
-  0 __str_14                                                       0382 R
-  0 __str_15                                                       0387 R
-  0 __str_16                                                       0480 R
-  0 __str_17                                                       048F R
-  0 __str_18                                                       049C R
-  0 __str_19                                                       04B7 R
-  0 __str_2                                                        0100 R
-  0 __str_20                                                       056B R
-  0 __str_21                                                       057C R
-  0 __str_22                                                       058B R
-  0 __str_23                                                       059D R
-  0 __str_24                                                       05B0 R
-  0 __str_25                                                       05B3 R
-  0 __str_26                                                       05B7 R
-  0 __str_27                                                       06C0 R
-  0 __str_28                                                       06C1 R
-  0 __str_29                                                       06CF R
-  0 __str_3                                                        0212 R
-  0 __str_30                                                       06DD R
-  0 __str_31                                                       06EC R
-  0 __str_32                                                       0707 R
-  0 __str_33                                                       0716 R
-  0 __str_34                                                       073D R
-  0 __str_35                                                       0746 R
-  0 __str_36                                                       0751 R
-  0 __str_37                                                       075F R
-  0 __str_38                                                       076A R
-  0 __str_39                                                       0784 R
-  0 __str_4                                                        0223 R
-  0 __str_40                                                       079E R
-  0 __str_41                                                       07AE R
-  0 __str_42                                                       07CE R
-  0 __str_43                                                       0953 R
-  0 __str_44                                                       0B30 R
-  0 __str_45                                                       0B31 R
-  0 __str_46                                                       0B42 R
-  0 __str_47                                                       0B56 R
-  0 __str_48                                                       0B6F R
-  0 __str_49                                                       0B8C R
-  0 __str_5                                                        0236 R
+  0 __osLoadSram                                                   132A GR
+  0 __osLoadSram_end                                               13F6 GR
+  0 __osLoadSram_start                                             132A GR
+  0 __osSaveSram                                                   11D1 GR
+  0 __osSaveSram_end                                               12EA GR
+  0 __osSaveSram_start                                             11D1 GR
+  0 __str_0                                                        00F9 R
+  0 __str_1                                                        010E R
+  0 __str_10                                                       0353 R
+  0 __str_11                                                       0357 R
+  0 __str_12                                                       0361 R
+  0 __str_13                                                       037B R
+  0 __str_14                                                       0380 R
+  0 __str_15                                                       0522 R
+  0 __str_16                                                       0531 R
+  0 __str_17                                                       053E R
+  0 __str_18                                                       0544 R
+  0 __str_19                                                       055B R
+  0 __str_2                                                        0128 R
+  0 __str_20                                                       0572 R
+  0 __str_21                                                       0582 R
+  0 __str_22                                                       0592 R
+  0 __str_23                                                       05A6 R
+  0 __str_24                                                       0AD9 R
+  0 __str_25                                                       0AE0 R
+  0 __str_26                                                       0AF7 R
+  0 __str_27                                                       0B0C R
+  0 __str_28                                                       0B48 R
+  0 __str_3                                                        023B R
+  0 __str_30                                                       0D4D R
+  0 __str_32                                                       0ED6 R
+  0 __str_33                                                       1159 R
+  0 __str_34                                                       115A R
+  0 __str_35                                                       116B R
+  0 __str_36                                                       117F R
+  0 __str_37                                                       1198 R
+  0 __str_38                                                       11B5 R
+  0 __str_39                                                       11B9 R
+  0 __str_4                                                        024C R
+  0 __str_40                                                       11C5 R
+  0 __str_41                                                       12EA R
+  0 __str_42                                                       1303 R
+  0 __str_43                                                       1309 R
+  0 __str_44                                                       13F6 R
+  0 __str_45                                                       13FC R
+  0 __str_46                                                       1400 R
+  0 __str_47                                                       14D9 R
+  0 __str_48                                                       14E3 R
+  0 __str_49                                                       14EA R
+  0 __str_5                                                        025F R
+  0 __str_50                                                       14FC R
+  0 __str_51                                                       16CA R
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 2.
 
 Symbol Table
 
-  0 __str_50                                                       0B98 R
-  0 __str_51                                                       0CBF R
-  0 __str_52                                                       0CD8 R
-  0 __str_53                                                       0CDE R
-  0 __str_54                                                       0DCC R
-  0 __str_55                                                       0DD2 R
-  0 __str_56                                                       0DD6 R
-  0 __str_57                                                       0ED1 R
-  0 __str_58                                                       0EDB R
-  0 __str_59                                                       0EE2 R
-  0 __str_6                                                        0246 R
-  0 __str_60                                                       0EF4 R
-  0 __str_61                                                       0F06 R
-  0 __str_62                                                       10CC R
-  0 __str_63                                                       10DD R
-  0 __str_64                                                       10E6 R
-  0 __str_65                                                       1211 R
-  0 __str_66                                                       122A R
-  0 __str_67                                                       1337 R
-  0 __str_68                                                       1346 R
-  0 __str_69                                                       1355 R
-  0 __str_7                                                        034A R
-  0 __str_70                                                       135F R
-  0 __str_71                                                       13CD R
-  0 __str_8                                                        034E R
-  0 __str_9                                                        0352 R
+  0 __str_52                                                       16DB R
+  0 __str_53                                                       16E4 R
+  0 __str_54                                                       1809 R
+  0 __str_55                                                       1822 R
+  0 __str_56                                                       192A R
+  0 __str_57                                                       1939 R
+  0 __str_58                                                       1948 R
+  0 __str_59                                                       1952 R
+  0 __str_6                                                        026F R
+  0 __str_60                                                       19BD R
+  0 __str_7                                                        0348 R
+  0 __str_8                                                        034C R
+  0 __str_9                                                        0350 R
   1 _bi_card_type                                                  0003 GR
+    _bi_cheats                                                     **** GX
+    _bi_est_remendo                                                **** GX
+    _bi_ficha_busca                                                **** GX
+    _bi_ficha_perfil                                               **** GX
+    _bi_ficha_setor                                                **** GX
     _bi_flash_erase                                                **** GX
-    _bi_get_cpld_ver                                               **** GX
     _bi_init                                                       **** GX
     _bi_install_os                                                 **** GX
     _bi_is_gg_cart                                                 **** GX
+    _bi_menu_grava                                                 **** GX
+    _bi_pause_scan                                                 **** GX
+    _bi_pause_sector                                               **** GX
     _bi_set_ram_bank                                               **** GX
     _bi_set_rom_bank                                               **** GX
     _bi_start_game                                                 **** GX
@@ -102,7 +96,15 @@ Symbol Table
     _bi_usb_to_rom                                                 **** GX
     _bi_usb_wr_byte                                                **** GX
   1 _cart_3e                                                       0000 GR
+  1 _cheat_fim                                                     121D GR
+  1 _cheat_lido                                                    121E GR
+  1 _cheat_rom                                                     11DC GR
+  1 _cheat_tam                                                     11DA GR
     _diskInit                                                      **** GX
+  1 _est_ficha                                                     1230 GR
+  1 _est_miracle                                                   1228 GR
+  1 _est_soma                                                      122C GR
+    _fat_dir                                                       **** GX
     _fat_init                                                      **** GX
     _fat_make_dir                                                  **** GX
     _fat_make_sync_name                                            **** GX
@@ -114,8 +116,6 @@ Symbol Table
     _file                                                          **** GX
   1 _flash_erase_code                                              1006 GR
     _gAppendChar                                                   **** GX
-    _gAppendNum                                                    **** GX
-    _gAppendString                                                 **** GX
     _gCleanScreen                                                  **** GX
     _gConsPrint                                                    **** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 3.
@@ -131,95 +131,132 @@ Symbol Table
     _gSetXY                                                        **** GX
     _g_set_vdp_reg                                                 **** GX
     _guiDrawMenu                                                   **** GX
-    _guiHexView                                                    **** GX
     _guiPrintError                                                 **** GX
   1 _joy                                                           0001 GR
-  0 _osAbout                                                       05D1 GR
-  0 _osAbout_end                                                   06C0 GR
-  0 _osAbout_start                                                 05D1 GR
-  0 _osCLeanGameSram                                               0E04 GR
-  0 _osCLeanGameSram_end                                           0E22 GR
-  0 _osCLeanGameSram_start                                         0E04 GR
-  0 _osExitBrowser                                                 04BD GR
-  0 _osExitBrowser_end                                             04C3 GR
-  0 _osExitBrowser_start                                           04BD GR
-  0 _osFileMenu                                                    025F GR
-  0 _osFileMenu_end                                                034A GR
-  0 _osFileMenu_start                                              025F GR
-  0 _osFileToSram                                                  0F0F GR
-  0 _osFileToSram_end                                              0FBB GR
-  0 _osFileToSram_start                                            0F0F GR
-  0 _osGetDate                                                     04C3 GR
-  0 _osGetDate_end                                                 04C7 GR
-  0 _osGetDate_start                                               04C3 GR
-  0 _osGetTime                                                     04C7 GR
-  0 _osGetTime_end                                                 04CB GR
-  0 _osGetTime_start                                               04C7 GR
+  0 _osAbout                                                       0B96 GR
+  0 _osAbout_end                                                   0C04 GR
+  0 _osAbout_start                                                 0B96 GR
+  0 _osBusca                                                       08E3 GR
+  0 _osBusca_end                                                   0970 GR
+  0 _osBusca_start                                                 08E3 GR
+  0 _osCLeanGameSram                                               142E GR
+  0 _osCLeanGameSram_end                                           144C GR
+  0 _osCLeanGameSram_start                                         142E GR
+  0 _osCfgToggle                                                   05BA GR
+  0 _osCfgToggle_end                                               05E5 GR
+  0 _osCfgToggle_start                                             05BA GR
+  0 _osCheats                                                      0970 GR
+  0 _osCheats_end                                                  0AD9 GR
+  0 _osCheats_start                                                0970 GR
+  0 _osExitBrowser                                                 0B88 GR
+  0 _osExitBrowser_end                                             0B8E GR
+  0 _osExitBrowser_start                                           0B88 GR
+  0 _osFicha                                                       0B22 GR
+  0 _osFicha_end                                                   0B48 GR
+  0 _osFicha_start                                                 0B22 GR
+  0 _osFileMenu                                                    0276 GR
+  0 _osFileMenu_end                                                0348 GR
+  0 _osFileMenu_start                                              0276 GR
+  0 _osFileToSram                                                  150E GR
+  0 _osFileToSram_end                                              15BC GR
+  0 _osFileToSram_start                                            150E GR
+  0 _osGetDate                                                     0B8E GR
+  0 _osGetDate_end                                                 0B92 GR
+  0 _osGetDate_start                                               0B8E GR
+  0 _osGetTime                                                     0B92 GR
+  0 _osGetTime_end                                                 0B96 GR
+  0 _osGetTime_start                                               0B92 GR
   0 _osInit                                                        0000 GR
-  0 _osInit_end                                                    00D1 GR
+  0 _osInit_end                                                    00E6 GR
   0 _osInit_start                                                  0000 GR
-  0 _osLoadSram                                                    0DE7 GR
-  0 _osLoadSram_end                                                0E04 GR
-  0 _osLoadSram_start                                              0DE7 GR
-  0 _osMainMenu                                                    0400 GR
-  0 _osMainMenu_end                                                0480 GR
-  0 _osMainMenu_start                                              0400 GR
-  0 _osMallocRam                                                   038C GR
-  0 _osMallocRam_end                                               03CB GR
-  0 _osMallocRam_start                                             038C GR
-  0 _osReleaseRam                                                  03CB GR
-  0 _osReleaseRam_end                                              0400 GR
-  0 _osReleaseRam_start                                            03CB GR
-  0 _osRomMenu                                                     0166 GR
-  0 _osRomMenu_end                                                 0212 GR
-  0 _osRomMenu_start                                               0166 GR
-  0 _osSaveRamMenu                                                 0E22 GR
-  0 _osSaveRamMenu_end                                             0ED1 GR
-  0 _osSaveRamMenu_start                                           0E22 GR
-  0 _osSaveSram                                                    0CE2 GR
-  0 _osSaveSram_end                                                0CFF GR
+  0 _osLoadSram                                                    1411 GR
+  0 _osLoadSram_end                                                142E GR
+  0 _osLoadSram_start                                              1411 GR
+  0 _osMainMenu                                                    03FA GR
+  0 _osMainMenu_end                                                0522 GR
+  0 _osMainMenu_start                                              03FA GR
+  0 _osMallocRam                                                   0385 GR
+  0 _osMallocRam_end                                               03C5 GR
+  0 _osMallocRam_start                                             0385 GR
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 4.
 
 Symbol Table
 
-  0 _osSaveSram_start                                              0CE2 GR
-  0 _osSelectGame                                                  0957 GR
-  0 _osSelectGameUsb                                               122F GR
-  0 _osSelectGameUsb_end                                           1337 GR
-  0 _osSelectGameUsb_start                                         122F GR
-  0 _osSelectGame_end                                              0B30 GR
-  0 _osSelectGame_start                                            0957 GR
-  0 _osSetRomCfg                                                   081E GR
-  0 _osSetRomCfg_end                                               0953 GR
-  0 _osSetRomCfg_start                                             081E GR
-  0 _osSramToFile                                                  0FBB GR
-  0 _osSramToFile_end                                              1077 GR
-  0 _osSramToFile_start                                            0FBB GR
-  0 _osStartGame                                                   07D2 GR
-  0 _osStartGame_end                                               081E GR
-  0 _osStartGame_start                                             07D2 GR
-  0 _osSysInfo                                                     04CB GR
-  0 _osSysInfo_end                                                 056B GR
-  0 _osSysInfo_start                                               04CB GR
-  0 _osUpdate                                                      10F9 GR
-  0 _osUpdateMenu                                                  1077 GR
-  0 _osUpdateMenu_end                                              10CC GR
-  0 _osUpdateMenu_start                                            1077 GR
-  0 _osUpdateUsb                                                   1375 GR
-  0 _osUpdateUsb_end                                               13CD GR
-  0 _osUpdateUsb_start                                             1375 GR
-  0 _osUpdate_end                                                  1211 GR
-  0 _osUpdate_start                                                10F9 GR
-  0 _osUsbListene2r                                                010E GR
-  0 _osUsbListene2r_end                                            0111 GR
-  0 _osUsbListene2r_start                                          010E GR
-  0 _osUsbListener                                                 0111 GR
-  0 _osUsbListener_end                                             0166 GR
-  0 _osUsbListener_start                                           0111 GR
+  0 _osOpenRom                                                     0B5E GR
+  0 _osOpenRom_end                                                 0B88 GR
+  0 _osOpenRom_start                                               0B5E GR
+  0 _osPauseFind                                                   07E3 GR
+  0 _osPauseFind_end                                               08E3 GR
+  0 _osPauseFind_start                                             07E3 GR
+  0 _osPausePass                                                   06B5 GR
+  0 _osPausePass_end                                               07E3 GR
+  0 _osPausePass_start                                             06B5 GR
+  0 _osPauseVelho                                                  05E5 GR
+  0 _osPauseVelho_end                                              06B5 GR
+  0 _osPauseVelho_start                                            05E5 GR
+  0 _osReleaseRam                                                  03C5 GR
+  0 _osReleaseRam_end                                              03FA GR
+  0 _osReleaseRam_start                                            03C5 GR
+  0 _osRomMenu                                                     018B GR
+  0 _osRomMenu_end                                                 023B GR
+  0 _osRomMenu_start                                               018B GR
+  0 _osSaveRamMenu                                                 144C GR
+  0 _osSaveRamMenu_end                                             14D9 GR
+  0 _osSaveRamMenu_start                                           144C GR
+  0 _osSaveSram                                                    130D GR
+  0 _osSaveSram_end                                                132A GR
+  0 _osSaveSram_start                                              130D GR
+  0 _osSelectGame                                                  0EDA GR
+  0 _osSelectGameUsb                                               1827 GR
+  0 _osSelectGameUsb_end                                           192A GR
+  0 _osSelectGameUsb_start                                         1827 GR
+  0 _osSelectGame_end                                              1159 GR
+  0 _osSelectGame_start                                            0EDA GR
+  0 _osSetRomCfg                                                   0DA1 GR
+  0 _osSetRomCfg_end                                               0ED6 GR
+  0 _osSetRomCfg_start                                             0DA1 GR
+  0 _osSramToFile                                                  15BC GR
+  0 _osSramToFile_end                                              1676 GR
+  0 _osSramToFile_start                                            15BC GR
+  0 _osStartGame                                                   0D55 GR
+  0 _osStartGame_end                                               0DA1 GR
+  0 _osStartGame_start                                             0D55 GR
+  0 _osUpdate                                                      16F7 GR
+  0 _osUpdateMenu                                                  1676 GR
+  0 _osUpdateMenu_end                                              16CA GR
+  0 _osUpdateMenu_start                                            1676 GR
+  0 _osUpdateUsb                                                   1968 GR
+  0 _osUpdateUsb_end                                               19BD GR
+  0 _osUpdateUsb_start                                             1968 GR
+  0 _osUpdate_end                                                  1809 GR
+  0 _osUpdate_start                                                16F7 GR
+  0 _osUsbListener                                                 0136 GR
+  0 _osUsbListener_end                                             018B GR
+  0 _osUsbListener_start                                           0136 GR
+  1 _os_cfg                                                        1237 GR
   1 _os_ram                                                        0006 GR
-    _os_ver                                                        **** GX
+  1 _pause_antigo                                                  122B GR
+  1 _pause_cdm                                                     1227 GR
+  1 _pause_fim                                                     1232 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 5.
+
+Symbol Table
+
+  1 _pause_hook                                                    1222 GR
+  1 _pause_len                                                     121F GR
+  1 _pause_menu                                                    1225 GR
+  1 _pause_org                                                     1188 GR
+  1 _pause_pos                                                     1186 GR
+  1 _pause_sig                                                     1229 GR
+  1 _pause_slot1                                                   1220 GR
+  1 _pause_tam                                                     1224 GR
+  1 _pause_tipo                                                    1226 GR
+  1 _pause_ult                                                     1221 GR
+  0 _pause_velho                                                   00E6 GR
+  1 _pause_volta                                                   1233 GR
   1 _ram_ptr                                                       0004 GR
-  1 _rom_inf                                                       1186 GR
+  1 _rom_inf                                                       1235 GR
+  0 _sobre_str                                                     0C04 GR
   1 _spi_to_rom_code                                               1086 GR
     _str_cmp_len                                                   **** GX
     _str_copy                                                      **** GX
@@ -230,12 +267,12 @@ Symbol Table
   1 _usb_to_rom_code                                               1106 GR
 
 
-ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 5.
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180), page 6.
 
 Area Table
 
-   0 _CODE                                      size 13DC   flags    0
-   1 _DATA                                      size 1188   flags    0
+   0 _CODE                                      size 19CC   flags    0
+   1 _DATA                                      size 1238   flags    0
    2 _INITIALIZED                               size    0   flags    0
    3 _DABS                                      size    0   flags    8
    4 _HOME                                      size    0   flags    0

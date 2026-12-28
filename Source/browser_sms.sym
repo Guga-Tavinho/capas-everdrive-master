@@ -10,7 +10,7 @@ Symbol Table
     __mulint_rrx_s                                                 **** GX
   1 _br_rec                                                        0000 GR
   0 _browser                                                       0000 GR
-  0 _browser_end                                                   0554 GR
+  0 _browser_end                                                   051E GR
   0 _browser_start                                                 0000 GR
     _fat_dir                                                       **** GX
     _fat_dir_size                                                  **** GX
@@ -31,7 +31,7 @@ Symbol Table
 
 Area Table
 
-   0 _CODE                                      size  554   flags    0
+   0 _CODE                                      size  51E   flags    0
    1 _DATA                                      size  125   flags    0
    2 _INITIALIZED                               size    0   flags    0
    3 _DABS                                      size    0   flags    8

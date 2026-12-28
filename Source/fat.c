@@ -247,7 +247,8 @@ u8 fat_load_dir(u32 entry) {
 
         resp = fat_get_next_cluster(&entry);
         if (resp)return resp;
-
+        //pasta exatamente cheia: nao tem a entrada 0 que marca o fim, a lista acaba com o ultimo cluster
+        if (entry >= FAT_END_MIN)return fat_filter_cover_records();
 
         sector = fat_cluster_to_sector(entry);
 

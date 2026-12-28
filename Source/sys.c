@@ -73,12 +73,15 @@ void gDrawStringMl(u8 *str, u8 x, u8 y, u16 len) {
     gAppendStringMl(str, len);
 }
 
+#if 0 //sem uso
 void gDrawNum(u32 num, u8 x, u8 y) {
 
     gSetXY(x, y);
     gAppendNum(num);
 }
+#endif
 
+#if 0 //sem uso, desligada para liberar espaco na rom
 void sysDrawFileSize(u32 size, u16 x, u16 y) {
 
     if (size < 1024) {
@@ -92,7 +95,9 @@ void sysDrawFileSize(u32 size, u16 x, u16 y) {
         gAppendChar((u8) 'M');
     }
 }
+#endif
 
+#if 0 //sem uso
 void gDrawCursor(u8 *str, u16 x, u16 y) {
 
     static u16 cursor_strobe;
@@ -106,3 +111,4 @@ void gDrawCursor(u8 *str, u16 x, u16 y) {
     }
 
 }
+#endif

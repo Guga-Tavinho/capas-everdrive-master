@@ -1,7 +1,7 @@
 ;--------------------------------------------------------
 ; File Created by SDCC : free open source ANSI-C Compiler
 ; Version 3.3.0 #8604 (May 11 2013) (MINGW64)
-; This file was generated Wed Jun 10 08:26:41 2026
+; This file was generated Mon Dec 28 01:16:48 2026
 ;--------------------------------------------------------
 	.module fat
 	.optsdcc -mz80
@@ -173,9 +173,9 @@ _fat_init:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-5
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	dec	sp
 ;fat.c:78: fat_dat = (u8 *) osMallocRam(512);
 	ld	hl,#0x0200
 	push	hl
@@ -341,25 +341,25 @@ _fat_init:
 	ld	hl,#_fat_sectors_per_fat + 0
 	ld	d, (hl)
 	ld	hl,#_fat_sectors_per_fat + 1
-	ld	b, (hl)
-	ld	hl,#_fat_sectors_per_fat + 2
 	ld	e, (hl)
+	ld	hl,#_fat_sectors_per_fat + 2
+	ld	b, (hl)
 	ld	hl,#_fat_sectors_per_fat + 3
 	ld	c, (hl)
 	pop	af
 	sla	d
-	rl	b
 	rl	e
+	rl	b
 	rl	c
 	ld	a,d
 	ld	hl,#_fat_pbr_entry
 	add	a, (hl)
 	ld	-4 (ix),a
-	ld	a,b
+	ld	a,e
 	inc	hl
 	adc	a, (hl)
 	ld	-3 (ix),a
-	ld	a,e
+	ld	a,b
 	inc	hl
 	adc	a, (hl)
 	ld	-2 (ix),a
@@ -368,41 +368,41 @@ _fat_init:
 	adc	a, (hl)
 	ld	-1 (ix),a
 	ld	hl,#_fat_reserved_sectors + 0
-	ld	e, (hl)
-	ld	hl,#_fat_reserved_sectors + 1
 	ld	d, (hl)
+	ld	hl,#_fat_reserved_sectors + 1
+	ld	e, (hl)
 	ld	bc,#0x0000
 	ld	a,-4 (ix)
 	ld	hl,#_fat_root_entry
-	add	a, e
+	add	a, d
 	ld	(hl),a
 	ld	a,-3 (ix)
-	adc	a, d
+	adc	a, e
 	inc	hl
 	ld	(hl),a
 	ld	a,-2 (ix)
-	adc	a, c
+	adc	a, b
 	inc	hl
 	ld	(hl),a
 	ld	a,-1 (ix)
-	adc	a, b
+	adc	a, c
 	inc	hl
 	ld	(hl),a
 ;fat.c:109: fat_entry = fat_pbr_entry + fat_reserved_sectors;
 	ld	hl,#_fat_entry
 	ld	a,(#_fat_pbr_entry + 0)
-	add	a, e
+	add	a, d
 	ld	(hl),a
 	ld	a,(#_fat_pbr_entry + 1)
-	adc	a, d
+	adc	a, e
 	inc	hl
 	ld	(hl),a
 	ld	a,(#_fat_pbr_entry + 2)
-	adc	a, c
+	adc	a, b
 	inc	hl
 	ld	(hl),a
 	ld	a,(#_fat_pbr_entry + 3)
-	adc	a, b
+	adc	a, c
 	inc	hl
 	ld	(hl),a
 ;fat.c:110: fat_data_entry = fat_root_entry;
@@ -521,8 +521,6 @@ _fat_cache_read_tab:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	push	af
-	push	af
 ;fat.c:138: if (sector == fat_tab_sector)return 0;
 	ld	a,4 (ix)
 	ld	iy,#_fat_tab_sector
@@ -545,7 +543,7 @@ _fat_cache_read_tab:
 00102$:
 ;fat.c:139: fat_tab_sector = sector;
 	ld	de, #_fat_tab_sector
-	ld	hl, #8
+	ld	hl, #4
 	add	hl, sp
 	ld	bc, #4
 	ldir
@@ -553,26 +551,23 @@ _fat_cache_read_tab:
 	ld	a,4 (ix)
 	ld	hl,#_fat_entry
 	add	a, (hl)
-	ld	-4 (ix),a
+	ld	d,a
 	ld	a,5 (ix)
 	inc	hl
 	adc	a, (hl)
-	ld	-3 (ix),a
+	ld	e,a
 	ld	a,6 (ix)
 	inc	hl
 	adc	a, (hl)
-	ld	-2 (ix),a
+	ld	c,a
 	ld	a,7 (ix)
 	inc	hl
 	adc	a, (hl)
-	ld	-1 (ix),a
-	ld	hl, #8
-	add	hl, sp
-	ex	de, hl
-	ld	hl, #0
-	add	hl, sp
-	ld	bc, #4
-	ldir
+	ld	b,a
+	ld	4 (ix),d
+	ld	5 (ix),e
+	ld	6 (ix),c
+	ld	7 (ix),b
 ;fat.c:142: return diskReadToRam(sector, fat_tab, 1);
 	ld	hl,(_fat_tab)
 	ld	bc,#0x0001
@@ -590,7 +585,6 @@ _fat_cache_read_tab:
 	pop	af
 	pop	af
 00103$:
-	ld	sp,ix
 	pop	ix
 	ret
 _fat_cache_read_tab_end::
@@ -622,17 +616,14 @@ _fat_get_type:
 00102$:
 ;fat.c:148: if (str_cmp_len(&fat_dat[0x52], "FAT", 3) != 0)return FAT_TYPE_32;
 	ld	de,#__str_0
-	ld	a,(#_fat_dat + 0)
-	add	a, #0x52
-	ld	c,a
-	ld	a,(#_fat_dat + 1)
-	adc	a, #0x00
-	ld	b,a
+	ld	iy,#0x0052
+	ld	bc,(_fat_dat)
+	add	iy, bc
 	ld	a,#0x03
 	push	af
 	inc	sp
 	push	de
-	push	bc
+	push	iy
 	call	_str_cmp_len
 	pop	af
 	pop	af
@@ -664,12 +655,13 @@ _fat_bytes_to_short:
 	ld	h,5 (ix)
 	ld	e,(hl)
 	inc	hl
-	ld	d, (hl)
-	ld	hl,#0x0000
+	ld	d,(hl)
+	ld	h,#0x00
+	ld	b,#0x00
 	ld	a,e
-	or	a, l
+	or	a, h
 	ld	l,a
-	ld	a,h
+	ld	a,b
 	or	a, d
 	ld	h,a
 	pop	ix
@@ -684,13 +676,13 @@ _fat_load_dir:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-24
+	ld	hl,#-23
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:170: lfn_record = 0;
-	ld	-19 (ix),#0x00
+	ld	-12 (ix),#0x00
 ;fat.c:171: first_char = 0;
-	ld	-5 (ix),#0x00
+	ld	-11 (ix),#0x00
 ;fat.c:172: fat_dir_size = 0;
 	ld	hl,#_fat_dir_size + 0
 	ld	(hl), #0x00
@@ -708,7 +700,7 @@ _fat_load_dir:
 	or	a,4 (ix)
 	jr	NZ,00104$
 ;fat.c:177: sector = fat_root_entry;
-	ld	hl, #0
+	ld	hl, #6
 	add	hl, sp
 	ex	de, hl
 	ld	hl, #_fat_root_entry
@@ -745,26 +737,26 @@ _fat_load_dir:
 	call	_fat_cluster_to_sector
 	pop	af
 	pop	af
-	ld	-24 (ix),l
-	ld	-23 (ix),h
-	ld	-22 (ix),e
-	ld	-21 (ix),d
+	ld	-17 (ix),l
+	ld	-16 (ix),h
+	ld	-15 (ix),e
+	ld	-14 (ix),d
 ;fat.c:185: resp = fat_cache_read_dat(sector);
-	ld	l,-22 (ix)
-	ld	h,-21 (ix)
+	ld	l,-15 (ix)
+	ld	h,-14 (ix)
 	push	hl
-	ld	l,-24 (ix)
-	ld	h,-23 (ix)
+	ld	l,-17 (ix)
+	ld	h,-16 (ix)
 	push	hl
 	call	_fat_cache_read_dat
 	pop	af
 	pop	af
 ;fat.c:186: if (resp)return resp;
-	ld	-13 (ix), l
+	ld	-18 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00102$
-	ld	l,-13 (ix)
+	ld	l,-18 (ix)
 	jp	00137$
 00102$:
 ;fat.c:188: fat_sub_dir_clust = fat_bytes_to_short(&fat_dat[0x34]);
@@ -803,190 +795,188 @@ _fat_load_dir:
 	push	iy
 	call	_fat_bytes_to_short
 	pop	af
-	ex	de,hl
+	ld	d,l
+	ld	e,h
 	ld	bc,#0x0000
 	ld	a,(#_fat_sub_dir_clust + 0)
-	or	a, e
+	or	a, d
 	ld	(#_fat_sub_dir_clust + 0),a
 	ld	a,(#_fat_sub_dir_clust + 1)
-	or	a, d
+	or	a, e
 	ld	(#_fat_sub_dir_clust + 1),a
 	ld	a,(#_fat_sub_dir_clust + 2)
-	or	a, c
+	or	a, b
 	ld	(#_fat_sub_dir_clust + 2),a
 	ld	a,(#_fat_sub_dir_clust + 3)
-	or	a, b
+	or	a, c
 	ld	iy,#_fat_sub_dir_clust
 	ld	3 (iy),a
 ;fat.c:198: for (u = 0; u < fat_cluster_size; u++) {
 00152$:
-	ld	hl, #12
+	ld	hl, #13
 	add	hl, sp
 	ex	de, hl
-	ld	hl, #0
+	ld	hl, #6
 	add	hl, sp
 	ld	bc, #4
 	ldir
-	ld	-18 (ix),#0x00
+	ld	-13 (ix),#0x00
 00133$:
 	ld	hl,#_fat_cluster_size
-	ld	a,-18 (ix)
+	ld	a,-13 (ix)
 	sub	a, (hl)
 	jp	NC,00127$
 ;fat.c:201: sector_32 = (u32) sector << 4;
 	push	af
-	ld	a,-12 (ix)
-	ld	-17 (ix),a
-	ld	a,-11 (ix)
-	ld	-16 (ix),a
 	ld	a,-10 (ix)
-	ld	-15 (ix),a
+	ld	-22 (ix),a
 	ld	a,-9 (ix)
-	ld	-14 (ix),a
+	ld	-21 (ix),a
+	ld	a,-8 (ix)
+	ld	-20 (ix),a
+	ld	a,-7 (ix)
+	ld	-19 (ix),a
 	pop	af
 	ld	b,#0x04
 00189$:
-	sla	-17 (ix)
-	rl	-16 (ix)
-	rl	-15 (ix)
-	rl	-14 (ix)
+	sla	-22 (ix)
+	rl	-21 (ix)
+	rl	-20 (ix)
+	rl	-19 (ix)
 	djnz	00189$
 ;fat.c:202: resp = fat_cache_read_dat(sector);
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
+	push	hl
 	ld	l,-10 (ix)
 	ld	h,-9 (ix)
-	push	hl
-	ld	l,-12 (ix)
-	ld	h,-11 (ix)
 	push	hl
 	call	_fat_cache_read_dat
 	pop	af
 	pop	af
 ;fat.c:203: if (resp)return resp;
-	ld	-13 (ix), l
+	ld	-18 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00107$
-	ld	l,-13 (ix)
+	ld	l,-18 (ix)
 	jp	00137$
 00107$:
 ;fat.c:204: ptr = fat_dat;
-	ld	hl,(_fat_dat)
-	ld	-7 (ix),l
-	ld	-6 (ix),h
+	ld	de,(_fat_dat)
 ;fat.c:206: for (i = 0; i < 16; i++, ptr += 32) {
-	ld	-20 (ix),#0x00
+	ld	-23 (ix),#0x00
 00131$:
 ;fat.c:208: if (*ptr == 0)return fat_filter_cover_records();
-	ld	l,-7 (ix)
-	ld	h,-6 (ix)
-	ld	c,(hl)
-	ld	a,c
+	ld	a,(de)
+	ld	-1 (ix), a
 	or	a, a
 	jr	NZ,00109$
 	call	_fat_filter_cover_records
 	jp	00137$
 00109$:
 ;fat.c:209: if (*ptr == 0xe5 || *ptr == 0x2e) {
-	ld	a,c
-	cp	a,#0xE5
+	ld	a,-1 (ix)
+	sub	a, #0xE5
 	jr	Z,00110$
+	ld	a,-1 (ix)
 	sub	a, #0x2E
 	jr	NZ,00111$
 00110$:
 ;fat.c:210: lfn_record = 0;
-	ld	-19 (ix),#0x00
+	ld	-12 (ix),#0x00
 ;fat.c:211: continue;
 	jp	00125$
 00111$:
 ;fat.c:215: if (ptr[0x0B] == 0x0F) {
-	ld	a,-7 (ix)
-	add	a, #0x0B
-	ld	l,a
-	ld	a,-6 (ix)
-	adc	a, #0x00
-	ld	h,a
+	ld	hl,#0x000B
+	add	hl,de
 	ld	a,(hl)
-	ld	-8 (ix),a
+	ld	-6 (ix),a
 ;fat.c:221: fat_dir[fat_dir_size] = sector_32 | i;
-	ld	de,(_fat_dir_size)
-	sla	e
-	rl	d
-	sla	e
-	rl	d
-	ld	a,-20 (ix)
-	ld	-4 (ix),a
+	ld	bc,(_fat_dir_size)
+	sla	c
+	rl	b
+	sla	c
+	rl	b
+	ld	a,-23 (ix)
+	ld	-5 (ix),a
+	ld	-4 (ix),#0x00
 	ld	-3 (ix),#0x00
 	ld	-2 (ix),#0x00
-	ld	-1 (ix),#0x00
-	ld	a,(#_fat_dir + 0)
-	add	a, e
-	ld	e,a
-	ld	a,(#_fat_dir + 1)
-	adc	a, d
-	ld	d,a
+	ld	iy,(_fat_dir)
+	add	iy, bc
+	ld	a,-5 (ix)
+	or	a, -22 (ix)
+	ld	-5 (ix),a
 	ld	a,-4 (ix)
-	or	a, -17 (ix)
+	or	a, -21 (ix)
 	ld	-4 (ix),a
 	ld	a,-3 (ix)
-	or	a, -16 (ix)
+	or	a, -20 (ix)
 	ld	-3 (ix),a
 	ld	a,-2 (ix)
-	or	a, -15 (ix)
+	or	a, -19 (ix)
 	ld	-2 (ix),a
-	ld	a,-1 (ix)
-	or	a, -14 (ix)
-	ld	-1 (ix),a
 ;fat.c:215: if (ptr[0x0B] == 0x0F) {
-	ld	a,-8 (ix)
+	ld	a,-6 (ix)
 	sub	a, #0x0F
 	jr	NZ,00116$
 ;fat.c:217: first_char = ptr[1];
-	ld	l,-7 (ix)
-	ld	h,-6 (ix)
+	ld	l, e
+	ld	h, d
 	inc	hl
 	ld	a,(hl)
-	ld	-5 (ix),a
+	ld	-11 (ix),a
 ;fat.c:219: if ((*ptr & 0xF0) == 0x40) {
-	ld	a,c
+	ld	a,-1 (ix)
 	and	a, #0xF0
 	sub	a, #0x40
 	jr	NZ,00125$
 ;fat.c:220: lfn_record = 1;
-	ld	-19 (ix),#0x01
+	ld	-12 (ix),#0x01
 ;fat.c:221: fat_dir[fat_dir_size] = sector_32 | i;
+	push	de
+	push	iy
+	pop	de
 	ld	hl, #0x0014
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
+	pop	de
 ;fat.c:224: continue;
 	jr	00125$
 00116$:
 ;fat.c:227: if ((first_char == (u8) '.' && lfn_record) || (ptr[0x0B] & 0x0A) != 0) {
-	ld	a,-5 (ix)
+	ld	a,-11 (ix)
 	sub	a, #0x2E
 	jr	NZ,00120$
-	ld	a,-19 (ix)
+	ld	a,-12 (ix)
 	or	a, a
 	jr	NZ,00117$
 00120$:
-	ld	a,-8 (ix)
+	ld	a,-6 (ix)
 	and	a, #0x0A
 	jr	Z,00118$
 00117$:
 ;fat.c:228: lfn_record = 0;
-	ld	-19 (ix),#0x00
+	ld	-12 (ix),#0x00
 ;fat.c:229: continue;
 	jr	00125$
 00118$:
 ;fat.c:232: if (lfn_record == 0) {
-	ld	a,-19 (ix)
+	ld	a,-12 (ix)
 	or	a, a
 	jr	NZ,00122$
 ;fat.c:233: fat_dir[fat_dir_size] = sector_32 | i;
+	push	de
+	push	iy
+	pop	de
 	ld	hl, #0x0014
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
+	pop	de
 00122$:
 ;fat.c:238: fat_dir_size++;
 	ld	hl, #_fat_dir_size+0
@@ -996,7 +986,7 @@ _fat_load_dir:
 	inc	(hl)
 00203$:
 ;fat.c:239: lfn_record = 0;
-	ld	-19 (ix),#0x00
+	ld	-12 (ix),#0x00
 ;fat.c:240: if (fat_dir_size == OS_MAX_DIR_SIZE)return fat_filter_cover_records();
 	ld	a,(#_fat_dir_size + 0)
 	or	a, a
@@ -1008,44 +998,54 @@ _fat_load_dir:
 	jr	00137$
 00125$:
 ;fat.c:206: for (i = 0; i < 16; i++, ptr += 32) {
-	inc	-20 (ix)
-	ld	a,-7 (ix)
-	add	a, #0x20
-	ld	-7 (ix),a
-	ld	a,-6 (ix)
-	adc	a, #0x00
-	ld	-6 (ix),a
-	ld	a,-20 (ix)
+	inc	-23 (ix)
+	ld	hl,#0x0020
+	add	hl,de
+	ex	de,hl
+	ld	a,-23 (ix)
 	sub	a, #0x10
 	jp	C,00131$
 ;fat.c:243: sector++;
-	inc	-12 (ix)
-	jr	NZ,00206$
-	inc	-11 (ix)
-	jr	NZ,00206$
 	inc	-10 (ix)
 	jr	NZ,00206$
 	inc	-9 (ix)
+	jr	NZ,00206$
+	inc	-8 (ix)
+	jr	NZ,00206$
+	inc	-7 (ix)
 00206$:
 ;fat.c:198: for (u = 0; u < fat_cluster_size; u++) {
-	inc	-18 (ix)
+	inc	-13 (ix)
 	jp	00133$
 00127$:
 ;fat.c:248: resp = fat_get_next_cluster(&entry);
-	ld	hl,#0x001C
+	ld	hl,#0x001B
 	add	hl,sp
 	push	hl
 	call	_fat_get_next_cluster
 	pop	af
 ;fat.c:249: if (resp)return resp;
-	ld	-13 (ix), l
+	ld	-18 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00129$
-	ld	l,-13 (ix)
+	ld	l,-18 (ix)
 	jr	00137$
 00129$:
-;fat.c:252: sector = fat_cluster_to_sector(entry);
+;fat.c:251: if (entry >= FAT_END_MIN)return fat_filter_cover_records();
+	ld	a,4 (ix)
+	sub	a, #0xF8
+	ld	a,5 (ix)
+	sbc	a, #0xFF
+	ld	a,6 (ix)
+	sbc	a, #0xFF
+	ld	a,7 (ix)
+	sbc	a, #0x0F
+	jr	C,00299$
+	call	_fat_filter_cover_records
+	jr	00137$
+00299$:
+;fat.c:253: sector = fat_cluster_to_sector(entry);
 	ld	l,6 (ix)
 	ld	h,7 (ix)
 	push	hl
@@ -1055,10 +1055,10 @@ _fat_load_dir:
 	call	_fat_cluster_to_sector
 	pop	af
 	pop	af
-	ld	-24 (ix),l
-	ld	-23 (ix),h
-	ld	-22 (ix),e
-	ld	-21 (ix),d
+	ld	-17 (ix),l
+	ld	-16 (ix),h
+	ld	-15 (ix),e
+	ld	-14 (ix),d
 	jp	00152$
 00137$:
 	ld	sp,ix
@@ -1074,7 +1074,7 @@ _fat_filter_cover_records:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-18
+	ld	hl,#-14
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:267: visible_size = 0;
@@ -1090,62 +1090,59 @@ _fat_filter_cover_records:
 	push	hl
 	call	_osMallocRam
 	pop	af
-	ld	-14 (ix),l
-	ld	-13 (ix),h
+	ld	-12 (ix),l
+	ld	-11 (ix),h
 ;fat.c:271: for (i = 0; i < fat_dir_size; i++) {
-	ld	a,-14 (ix)
-	ld	-10 (ix),a
-	ld	a,-13 (ix)
-	ld	-9 (ix),a
+	ld	a,-12 (ix)
+	ld	-8 (ix),a
+	ld	a,-11 (ix)
+	ld	-7 (ix),a
+	ld	-10 (ix),#0x00
+	ld	-9 (ix),#0x00
 	ld	hl,#0x0000
 	ex	(sp), hl
-	ld	-16 (ix),#0x00
-	ld	-15 (ix),#0x00
 00111$:
 	ld	hl,#_fat_dir_size
-	ld	a,-16 (ix)
+	ld	a,-14 (ix)
 	sub	a, (hl)
-	ld	a,-15 (ix)
+	ld	a,-13 (ix)
 	inc	hl
 	sbc	a, (hl)
 	jp	NC,00109$
 ;fat.c:272: resp = fat_get_full_record(fat_dir[i], rec);
-	ld	a,-16 (ix)
-	ld	-12 (ix),a
-	ld	a,-15 (ix)
-	ld	-11 (ix),a
-	ld	a,#0x02+1
-	jr	00134$
-00133$:
-	sla	-12 (ix)
-	rl	-11 (ix)
-00134$:
-	dec	a
-	jr	NZ,00133$
-	ld	a,(#_fat_dir + 0)
-	add	a, -12 (ix)
-	ld	-8 (ix),a
-	ld	a,(#_fat_dir + 1)
-	adc	a, -11 (ix)
-	ld	-7 (ix),a
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
-	ld	e,(hl)
-	inc	hl
-	ld	d,(hl)
-	inc	hl
-	ld	c,(hl)
-	inc	hl
-	ld	b,(hl)
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
-	push	hl
+	pop	bc
 	push	bc
-	push	de
+	sla	c
+	rl	b
+	sla	c
+	rl	b
+	ld	a,(#_fat_dir + 0)
+	add	a, c
+	ld	e,a
+	ld	iy,#_fat_dir
+	ld	a,1 (iy)
+	adc	a, b
+	ld	d,a
+	push	bc
+	ld	hl, #0x000C
+	add	hl, sp
+	ex	de, hl
+	ld	bc, #0x0004
+	ldir
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
+	push	hl
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	push	hl
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
+	push	hl
 	call	_fat_get_full_record
 	pop	af
 	pop	af
 	pop	af
+	pop	bc
 ;fat.c:273: if (resp) {
 	ld	a,l
 	or	a, a
@@ -1161,22 +1158,24 @@ _fat_filter_cover_records:
 	jp	00113$
 00102$:
 ;fat.c:278: if (!rec->is_dir && str_extension(".cov", rec->name)) {
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	ld	de, #0x00E4
 	add	hl, de
 	ld	a,(hl)
 	or	a, a
 	jr	NZ,00106$
 	ld	hl,#__str_1
-	ld	c,-14 (ix)
-	ld	b,-13 (ix)
 	push	bc
+	ld	e,-12 (ix)
+	ld	d,-11 (ix)
+	push	de
 	push	hl
 	call	_str_extension
 	pop	af
 	pop	af
 	ld	a,l
+	pop	bc
 	or	a, a
 	jr	Z,00106$
 ;fat.c:279: if (fat_cov_dir_size < FAT_MAX_COV_DIR_SIZE) {
@@ -1198,8 +1197,6 @@ _fat_filter_cover_records:
 	adc	a, d
 	ld	d,a
 	ld	iy,(_fat_dir)
-	ld	c,-12 (ix)
-	ld	b,-11 (ix)
 	add	iy, bc
 	ld	a,0 (iy)
 	ld	-4 (ix),a
@@ -1209,7 +1206,7 @@ _fat_filter_cover_records:
 	ld	-2 (ix),a
 	ld	a,3 (iy)
 	ld	-1 (ix),a
-	ld	hl, #0x000E
+	ld	hl, #0x000A
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
@@ -1222,48 +1219,47 @@ _fat_filter_cover_records:
 	jr	00112$
 00106$:
 ;fat.c:284: fat_dir[visible_size] = fat_dir[i];
-	pop	de
-	push	de
-	sla	e
-	rl	d
-	sla	e
-	rl	d
+	ld	d,-10 (ix)
+	ld	e,-9 (ix)
+	sla	d
+	rl	e
+	sla	d
+	rl	e
 	ld	a,(#_fat_dir + 0)
-	add	a, e
-	ld	e,a
-	ld	a,(#_fat_dir + 1)
-	adc	a, d
-	ld	d,a
-	ld	iy,(_fat_dir)
-	ld	c,-12 (ix)
-	ld	b,-11 (ix)
-	add	iy, bc
-	ld	a,0 (iy)
+	add	a, d
 	ld	-4 (ix),a
-	ld	a,1 (iy)
+	ld	a,(#_fat_dir + 1)
+	adc	a, e
 	ld	-3 (ix),a
-	ld	a,2 (iy)
-	ld	-2 (ix),a
-	ld	a,3 (iy)
-	ld	-1 (ix),a
-	ld	hl, #0x000E
-	add	hl, sp
-	ld	bc, #0x0004
-	ldir
+	ld	iy,(_fat_dir)
+	add	iy, bc
+	ld	d,0 (iy)
+	ld	b,1 (iy)
+	ld	e,2 (iy)
+	ld	c,3 (iy)
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
+	ld	(hl),d
+	inc	hl
+	ld	(hl),b
+	inc	hl
+	ld	(hl),e
+	inc	hl
+	ld	(hl),c
 ;fat.c:285: visible_size++;
-	inc	-18 (ix)
+	inc	-10 (ix)
 	jr	NZ,00140$
-	inc	-17 (ix)
+	inc	-9 (ix)
 00140$:
-	ld	a,-18 (ix)
+	ld	a,-10 (ix)
 	ld	-6 (ix),a
-	ld	a,-17 (ix)
+	ld	a,-9 (ix)
 	ld	-5 (ix),a
 00112$:
 ;fat.c:271: for (i = 0; i < fat_dir_size; i++) {
-	inc	-16 (ix)
+	inc	-14 (ix)
 	jp	NZ,00111$
-	inc	-15 (ix)
+	inc	-13 (ix)
 	jp	00111$
 00109$:
 ;fat.c:289: fat_dir_size = visible_size;
@@ -1472,17 +1468,17 @@ _fat_in_cluster_addr:
 	ld	e, (hl)
 	dec	e
 	ld	h,#0x00
-	ld	c,#0x00
 	ld	d,#0x00
+	ld	b,#0x00
 	ld	a,4 (ix)
 	and	a, e
 	ld	l,a
 	ld	a,5 (ix)
 	and	a, h
 	ld	a,6 (ix)
-	and	a, c
-	ld	a,7 (ix)
 	and	a, d
+	ld	a,7 (ix)
+	and	a, b
 	pop	ix
 	ret
 _fat_in_cluster_addr_end::
@@ -1528,8 +1524,8 @@ _fat_get_table_record:
 00110$:
 	sla	e
 	rl	d
-	rl	c
 	rl	b
+	rl	c
 	dec	a
 	jr	NZ,00110$
 	ld	a,(#_fat_tab + 0)
@@ -1591,22 +1587,22 @@ _fat_get_full_record:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-37
+	ld	hl,#-39
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:360: u8 *rec_name = (u8 *) rec->name;
 	ld	a,8 (ix)
-	ld	-6 (ix),a
+	ld	-18 (ix),a
 	ld	a,9 (ix)
-	ld	-5 (ix),a
-	ld	l,-6 (ix)
-	ld	h,-5 (ix)
-	ld	-23 (ix),l
-	ld	-22 (ix),h
+	ld	-17 (ix),a
+	ld	l,-18 (ix)
+	ld	h,-17 (ix)
+	ld	-30 (ix),l
+	ld	-29 (ix),h
 ;fat.c:363: u8 rec_idx = hdr_entry & 0x0f;
 	ld	a,4 (ix)
 	and	a, #0x0F
-	ld	-21 (ix), a
+	ld	-33 (ix), a
 ;fat.c:364: u32 sector = (u32) hdr_entry >> 4;
 	push	af
 	ld	a,4 (ix)
@@ -1635,10 +1631,10 @@ _fat_get_full_record:
 	call	_fat_sector_to_cluster
 	pop	af
 	pop	af
-	ld	-27 (ix),l
-	ld	-26 (ix),h
-	ld	-25 (ix),e
-	ld	-24 (ix),d
+	ld	-28 (ix),l
+	ld	-27 (ix),h
+	ld	-26 (ix),e
+	ld	-25 (ix),d
 ;fat.c:366: u8 in_cluster = fat_in_cluster_addr(sector);
 	ld	l,-35 (ix)
 	ld	h,-34 (ix)
@@ -1649,45 +1645,45 @@ _fat_get_full_record:
 	call	_fat_in_cluster_addr
 	pop	af
 	pop	af
-	ld	-20 (ix),l
+	ld	-22 (ix),l
 ;fat.c:369: ptr = (u8 *) & fat_dat[rec_idx * 32];
-	ld	a,-21 (ix)
-	ld	-9 (ix),a
-	ld	-8 (ix),#0x00
+	ld	a,-33 (ix)
+	ld	-21 (ix),a
+	ld	-20 (ix),#0x00
 	ld	a,#0x05+1
 	jr	00178$
 00177$:
-	sla	-9 (ix)
-	rl	-8 (ix)
+	sla	-21 (ix)
+	rl	-20 (ix)
 00178$:
 	dec	a
 	jr	NZ,00177$
 	ld	a,(#_fat_dat + 0)
-	add	a, -9 (ix)
-	ld	-33 (ix),a
+	add	a, -21 (ix)
+	ld	-24 (ix),a
 	ld	a,(#_fat_dat + 1)
-	adc	a, -8 (ix)
-	ld	-32 (ix),a
+	adc	a, -20 (ix)
+	ld	-23 (ix),a
 ;fat.c:371: rec_name[0] = 0;
-	ld	l,-23 (ix)
-	ld	h,-22 (ix)
+	ld	l,-30 (ix)
+	ld	h,-29 (ix)
 	ld	(hl),#0x00
 ;fat.c:372: rec_name[208] = 0;
-	ld	a,-23 (ix)
+	ld	a,-30 (ix)
 	add	a, #0xD0
 	ld	l,a
-	ld	a,-22 (ix)
+	ld	a,-29 (ix)
 	adc	a, #0x00
 	ld	h,a
 	ld	(hl),#0x00
 ;fat.c:373: rec->hdr_entry = hdr_entry;
-	ld	a,-6 (ix)
+	ld	a,-18 (ix)
 	add	a, #0xD4
 	ld	e,a
-	ld	a,-5 (ix)
+	ld	a,-17 (ix)
 	adc	a, #0x00
 	ld	d,a
-	ld	hl, #0x0029
+	ld	hl, #0x002B
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
@@ -1703,155 +1699,180 @@ _fat_get_full_record:
 	pop	af
 	pop	af
 ;fat.c:379: if (resp)return resp;
-	ld	-28 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00136$
-	ld	l,-28 (ix)
+	ld	l,-31 (ix)
 	jp	00128$
 00136$:
+	ld	a,-24 (ix)
+	ld	-21 (ix),a
+	ld	a,-23 (ix)
+	ld	-20 (ix),a
 	ld	a,-33 (ix)
-	ld	-9 (ix),a
-	ld	a,-32 (ix)
-	ld	-8 (ix),a
-	ld	a,-21 (ix)
-	ld	-7 (ix),a
+	ld	-19 (ix),a
 00122$:
 ;fat.c:382: for (; rec_idx < 16; rec_idx++) {
-	ld	a,-7 (ix)
+	ld	a,-19 (ix)
 	sub	a, #0x10
 	jp	NC,00146$
 ;fat.c:383: if (ptr[0x0B] != 0x0F)break;
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
+	ld	a,-21 (ix)
+	ld	-8 (ix),a
+	ld	a,-20 (ix)
+	ld	-7 (ix),a
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
 	ld	de, #0x000B
 	add	hl, de
 	ld	a,(hl)
 	sub	a, #0x0F
 	jp	NZ,00146$
 ;fat.c:385: name_ptr = (u8 *) & rec_name[((*ptr - 1) & 0x0f) * 13];
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
-	ld	e,(hl)
-	ld	l,e
-	ld	h,#0x00
+	ld	l,-21 (ix)
+	ld	h,-20 (ix)
+	ld	a,(hl)
+	ld	-8 (ix), a
+	ld	-2 (ix),a
+	ld	-1 (ix),#0x00
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	dec	hl
-	ld	a,l
+	ld	-2 (ix),l
+	ld	-1 (ix),h
+	ld	a,-2 (ix)
 	and	a, #0x0F
-	ld	l,a
-	ld	h,#0x00
-	ld	c, l
-	ld	b, h
+	ld	-2 (ix),a
+	ld	-1 (ix),#0x00
+	ld	c,-2 (ix)
+	ld	b,-1 (ix)
+	ld	l, c
+	ld	h, b
 	add	hl, hl
 	add	hl, bc
 	add	hl, hl
 	add	hl, hl
 	add	hl, bc
-	ld	c,-23 (ix)
-	ld	b,-22 (ix)
-	add	hl,bc
-	ld	-31 (ix),l
-	ld	-30 (ix),h
+	ld	-2 (ix),l
+	ld	-1 (ix),h
+	ld	a,-30 (ix)
+	add	a, -2 (ix)
+	ld	-39 (ix),a
+	ld	a,-29 (ix)
+	adc	a, -1 (ix)
+	ld	-38 (ix),a
 ;fat.c:386: if ((*ptr & 0x40) == 0x40)name_ptr[13] = 0;
-	ld	a,e
+	ld	a,-8 (ix)
 	and	a, #0x40
 	sub	a, #0x40
 	jr	NZ,00106$
-	ld	a,-31 (ix)
+	ld	a,-39 (ix)
 	add	a, #0x0D
-	ld	-11 (ix),a
-	ld	a,-30 (ix)
+	ld	-2 (ix),a
+	ld	a,-38 (ix)
 	adc	a, #0x00
-	ld	-10 (ix),a
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
+	ld	-1 (ix),a
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	ld	(hl),#0x00
 00106$:
 ;fat.c:388: lfn_struct_ptr = (u8*) lfn_char_struct;
-	ld	iy,#_lfn_char_struct
+	ld	-2 (ix),#<(_lfn_char_struct)
+	ld	-1 (ix),#>(_lfn_char_struct)
 ;fat.c:389: for (i = 0; i < 13; i++)*name_ptr++ = ptr[*lfn_struct_ptr++];
-	ld	e,-31 (ix)
-	ld	d,-30 (ix)
-	ld	b,#0x00
+	ld	a,-39 (ix)
+	ld	-8 (ix),a
+	ld	a,-38 (ix)
+	ld	-7 (ix),a
+	ld	d,#0x00
 00119$:
-	ld	h, 0 (iy)
-	inc	iy
-	ld	a,-9 (ix)
-	add	a, h
-	ld	l,a
-	ld	a,-8 (ix)
-	adc	a, #0x00
-	ld	h,a
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	c,(hl)
+	inc	-2 (ix)
+	jr	NZ,00183$
+	inc	-1 (ix)
+00183$:
+	ld	l,-21 (ix)
+	ld	h,-20 (ix)
+	ld	b,#0x00
+	add	hl, bc
 	ld	a,(hl)
-	ld	(de),a
-	inc	de
-	inc	b
-	ld	a,b
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
+	ld	(hl),a
+	inc	-8 (ix)
+	jr	NZ,00184$
+	inc	-7 (ix)
+00184$:
+	inc	d
+	ld	a,d
 	sub	a, #0x0D
 	jr	C,00119$
 ;fat.c:391: ptr += 32;
-	ld	a,-9 (ix)
+	ld	a,-21 (ix)
 	add	a, #0x20
-	ld	-9 (ix),a
-	ld	a,-8 (ix)
+	ld	-21 (ix),a
+	ld	a,-20 (ix)
 	adc	a, #0x00
-	ld	-8 (ix),a
+	ld	-20 (ix),a
 ;fat.c:382: for (; rec_idx < 16; rec_idx++) {
-	inc	-7 (ix)
+	inc	-19 (ix)
 	jp	00122$
 00146$:
-	ld	a,-9 (ix)
+	ld	a,-21 (ix)
+	ld	-24 (ix),a
+	ld	a,-20 (ix)
+	ld	-23 (ix),a
+	ld	a,-19 (ix)
 	ld	-33 (ix),a
-	ld	a,-8 (ix)
-	ld	-32 (ix),a
-	ld	a,-7 (ix)
-	ld	-21 (ix),a
 ;fat.c:393: if (rec_idx != 16)break;
-	ld	a,-7 (ix)
+	ld	a,-19 (ix)
 	sub	a, #0x10
 	jr	NZ,00115$
 ;fat.c:395: rec_idx = 0;
-	ld	-21 (ix),#0x00
+	ld	-33 (ix),#0x00
 ;fat.c:396: ptr = (u8 *) fat_dat;
 	ld	hl,(_fat_dat)
-	ld	-33 (ix),l
-	ld	-32 (ix),h
+	ld	-24 (ix),l
+	ld	-23 (ix),h
 ;fat.c:397: in_cluster++;
-	inc	-20 (ix)
+	inc	-22 (ix)
 ;fat.c:398: sector++;
 	inc	-37 (ix)
-	jr	NZ,00185$
+	jr	NZ,00187$
 	inc	-36 (ix)
-	jr	NZ,00185$
+	jr	NZ,00187$
 	inc	-35 (ix)
-	jr	NZ,00185$
+	jr	NZ,00187$
 	inc	-34 (ix)
-00185$:
+00187$:
 ;fat.c:400: if (in_cluster == fat_cluster_size) {
-	ld	a,-20 (ix)
+	ld	a,-22 (ix)
 	ld	iy,#_fat_cluster_size
 	sub	a, 0 (iy)
 	jp	NZ,00124$
 ;fat.c:402: resp = fat_get_next_cluster(&cluster);
-	ld	hl,#0x000A
+	ld	hl,#0x000B
 	add	hl,sp
 	push	hl
 	call	_fat_get_next_cluster
 	pop	af
 ;fat.c:403: if (resp)return resp;
-	ld	-28 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00112$
-	ld	l,-28 (ix)
+	ld	l,-31 (ix)
 	jp	00128$
 00112$:
 ;fat.c:405: sector = fat_cluster_to_sector(cluster);
-	ld	l,-25 (ix)
-	ld	h,-24 (ix)
+	ld	l,-26 (ix)
+	ld	h,-25 (ix)
 	push	hl
-	ld	l,-27 (ix)
-	ld	h,-26 (ix)
+	ld	l,-28 (ix)
+	ld	h,-27 (ix)
 	push	hl
 	call	_fat_cluster_to_sector
 	pop	af
@@ -1861,229 +1882,210 @@ _fat_get_full_record:
 	ld	-35 (ix),e
 	ld	-34 (ix),d
 ;fat.c:406: in_cluster = 0;
-	ld	-20 (ix),#0x00
+	ld	-22 (ix),#0x00
 	jp	00124$
 00115$:
 ;fat.c:411: if (rec_name[0] == 0) {
-	ld	l,-23 (ix)
-	ld	h,-22 (ix)
+	ld	l,-30 (ix)
+	ld	h,-29 (ix)
 	ld	a,(hl)
-	ld	-11 (ix), a
 	or	a, a
 	jr	NZ,00118$
 ;fat.c:412: for (i = 0; i < 11; i++)rec_name[i] = ptr[i];
-	ld	-29 (ix),#0x00
+	ld	-32 (ix),#0x00
 00126$:
-	ld	a,-23 (ix)
-	add	a, -29 (ix)
-	ld	-11 (ix),a
-	ld	a,-22 (ix)
-	adc	a, #0x00
-	ld	-10 (ix),a
-	ld	a,-33 (ix)
-	add	a, -29 (ix)
-	ld	-9 (ix),a
-	ld	a,-32 (ix)
-	adc	a, #0x00
-	ld	-8 (ix),a
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
-	ld	a,(hl)
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	ld	(hl),a
-	inc	-29 (ix)
+	ld	a,-30 (ix)
+	add	a, -32 (ix)
+	ld	-2 (ix),a
 	ld	a,-29 (ix)
+	adc	a, #0x00
+	ld	-1 (ix),a
+	ld	a,-24 (ix)
+	add	a, -32 (ix)
+	ld	-8 (ix),a
+	ld	a,-23 (ix)
+	adc	a, #0x00
+	ld	-7 (ix),a
+	ld	l,-8 (ix)
+	ld	h,-7 (ix)
+	ld	a,(hl)
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	(hl),a
+	inc	-32 (ix)
+	ld	a,-32 (ix)
 	sub	a, #0x0B
 	jr	C,00126$
 ;fat.c:413: rec_name[i] = 0;
-	ld	a,-23 (ix)
-	add	a, -29 (ix)
+	ld	a,-30 (ix)
+	add	a, -32 (ix)
 	ld	l,a
-	ld	a,-22 (ix)
+	ld	a,-29 (ix)
 	adc	a, #0x00
 	ld	h,a
 	ld	(hl),#0x00
 00118$:
 ;fat.c:416: rec->hdr_entry_8 = (sector << 4) | rec_idx;
-	ld	a,-6 (ix)
+	ld	a,-18 (ix)
 	add	a, #0xD8
-	ld	-11 (ix),a
-	ld	a,-5 (ix)
+	ld	-2 (ix),a
+	ld	a,-17 (ix)
 	adc	a, #0x00
-	ld	-10 (ix),a
+	ld	-1 (ix),a
 	push	af
 	ld	a,-37 (ix)
-	ld	-15 (ix),a
-	ld	a,-36 (ix)
-	ld	-14 (ix),a
-	ld	a,-35 (ix)
-	ld	-13 (ix),a
-	ld	a,-34 (ix)
 	ld	-12 (ix),a
+	ld	a,-36 (ix)
+	ld	-11 (ix),a
+	ld	a,-35 (ix)
+	ld	-10 (ix),a
+	ld	a,-34 (ix)
+	ld	-9 (ix),a
 	pop	af
 	ld	b,#0x04
-00188$:
-	sla	-15 (ix)
-	rl	-14 (ix)
-	rl	-13 (ix)
-	rl	-12 (ix)
-	djnz	00188$
-	ld	a,-21 (ix)
-	ld	-4 (ix),a
+00190$:
+	sla	-12 (ix)
+	rl	-11 (ix)
+	rl	-10 (ix)
+	rl	-9 (ix)
+	djnz	00190$
+	ld	a,-33 (ix)
+	ld	-6 (ix),a
+	ld	-5 (ix),#0x00
+	ld	-4 (ix),#0x00
 	ld	-3 (ix),#0x00
-	ld	-2 (ix),#0x00
-	ld	-1 (ix),#0x00
+	ld	a,-6 (ix)
+	or	a, -12 (ix)
+	ld	-6 (ix),a
+	ld	a,-5 (ix)
+	or	a, -11 (ix)
+	ld	-5 (ix),a
 	ld	a,-4 (ix)
-	or	a, -15 (ix)
+	or	a, -10 (ix)
 	ld	-4 (ix),a
 	ld	a,-3 (ix)
-	or	a, -14 (ix)
+	or	a, -9 (ix)
 	ld	-3 (ix),a
-	ld	a,-2 (ix)
-	or	a, -13 (ix)
-	ld	-2 (ix),a
-	ld	a,-1 (ix)
-	or	a, -12 (ix)
-	ld	-1 (ix),a
-	ld	e,-11 (ix)
-	ld	d,-10 (ix)
+	ld	e,-2 (ix)
+	ld	d,-1 (ix)
 	ld	hl, #0x0021
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
 ;fat.c:418: rec->is_dir = ptr[0x0B] & 0x10;
-	ld	a,-6 (ix)
+	ld	a,-18 (ix)
 	add	a, #0xE4
-	ld	-4 (ix),a
-	ld	a,-5 (ix)
+	ld	e,a
+	ld	a,-17 (ix)
 	adc	a, #0x00
-	ld	-3 (ix),a
-	ld	a,-33 (ix)
-	ld	-15 (ix),a
-	ld	a,-32 (ix)
-	ld	-14 (ix),a
-	ld	l,-15 (ix)
-	ld	h,-14 (ix)
-	ld	de, #0x000B
-	add	hl, de
+	ld	d,a
+	ld	l,-24 (ix)
+	ld	h,-23 (ix)
+	ld	bc, #0x000B
+	add	hl, bc
 	ld	a,(hl)
-	ld	-15 (ix), a
 	and	a, #0x10
-	ld	-15 (ix),a
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	a,-15 (ix)
-	ld	(hl),a
+	ld	(de),a
 ;fat.c:421: rec->data_clsut = fat_bytes_to_short(&ptr[0x14]);
-	ld	a,-6 (ix)
+	ld	a,-18 (ix)
 	add	a, #0xDC
-	ld	-4 (ix),a
-	ld	a,-5 (ix)
+	ld	-6 (ix),a
+	ld	a,-17 (ix)
 	adc	a, #0x00
-	ld	-3 (ix),a
-	ld	a,-33 (ix)
+	ld	-5 (ix),a
+	ld	a,-24 (ix)
 	add	a, #0x14
-	ld	-15 (ix),a
-	ld	a,-32 (ix)
+	ld	l,a
+	ld	a,-23 (ix)
 	adc	a, #0x00
-	ld	-14 (ix),a
-	ld	l,-15 (ix)
-	ld	h,-14 (ix)
+	ld	h,a
 	push	hl
 	call	_fat_bytes_to_short
 	pop	af
-	ld	-14 (ix),h
-	ld	-15 (ix), l
-	ld	d, l
-	ld	b,-14 (ix)
-	ld	e,#0x00
-	ld	c,#0x00
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
+	ld	d,l
+	ld	e,h
+	ld	bc,#0x0000
+	ld	l,-6 (ix)
+	ld	h,-5 (ix)
 	ld	(hl),d
 	inc	hl
-	ld	(hl),b
-	inc	hl
 	ld	(hl),e
+	inc	hl
+	ld	(hl),b
 	inc	hl
 	ld	(hl),c
 ;fat.c:422: rec->data_clsut <<= 16;
 	push	af
-	ld	-15 (ix),d
-	ld	-14 (ix),b
-	ld	-13 (ix),e
-	ld	-12 (ix),c
+	ld	-12 (ix),d
+	ld	-11 (ix),e
+	ld	-10 (ix),b
+	ld	-9 (ix),c
 	pop	af
 	ld	a,#0x10
-00190$:
-	sla	-15 (ix)
-	rl	-14 (ix)
-	rl	-13 (ix)
-	rl	-12 (ix)
+00192$:
+	sla	-12 (ix)
+	rl	-11 (ix)
+	rl	-10 (ix)
+	rl	-9 (ix)
 	dec	a
-	jr	NZ,00190$
-	ld	e,-4 (ix)
-	ld	d,-3 (ix)
-	ld	hl, #0x0016
+	jr	NZ,00192$
+	ld	e,-6 (ix)
+	ld	d,-5 (ix)
+	ld	hl, #0x001B
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
 ;fat.c:423: rec->data_clsut |= fat_bytes_to_short(&ptr[0x1a]);
-	ld	a,-33 (ix)
+	ld	a,-24 (ix)
 	add	a, #0x1A
-	ld	-11 (ix),a
-	ld	a,-32 (ix)
+	ld	l,a
+	ld	a,-23 (ix)
 	adc	a, #0x00
-	ld	-10 (ix),a
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
+	ld	h,a
 	push	hl
 	call	_fat_bytes_to_short
 	pop	af
-	ld	-10 (ix),h
-	ld	-11 (ix), l
-	ld	-19 (ix), l
-	ld	a,-10 (ix)
-	ld	-18 (ix),a
-	ld	-17 (ix),#0x00
-	ld	-16 (ix),#0x00
-	ld	a,-19 (ix)
-	or	a, -15 (ix)
-	ld	-19 (ix),a
-	ld	a,-18 (ix)
-	or	a, -14 (ix)
-	ld	-18 (ix),a
-	ld	a,-17 (ix)
-	or	a, -13 (ix)
-	ld	-17 (ix),a
+	ld	-1 (ix),h
+	ld	-2 (ix), l
+	ld	-16 (ix), l
+	ld	a,-1 (ix)
+	ld	-15 (ix),a
+	ld	-14 (ix),#0x00
+	ld	-13 (ix),#0x00
 	ld	a,-16 (ix)
 	or	a, -12 (ix)
 	ld	-16 (ix),a
-	ld	e,-4 (ix)
-	ld	d,-3 (ix)
-	ld	hl, #0x0012
+	ld	a,-15 (ix)
+	or	a, -11 (ix)
+	ld	-15 (ix),a
+	ld	a,-14 (ix)
+	or	a, -10 (ix)
+	ld	-14 (ix),a
+	ld	a,-13 (ix)
+	or	a, -9 (ix)
+	ld	-13 (ix),a
+	ld	e,-6 (ix)
+	ld	d,-5 (ix)
+	ld	hl, #0x0017
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
 ;fat.c:426: fat_bytes_to_int_le(&ptr[0x1c], &rec->size);
-	ld	a,-6 (ix)
+	ld	a,-18 (ix)
 	add	a, #0xE0
-	ld	-19 (ix),a
-	ld	a,-5 (ix)
+	ld	-16 (ix),a
+	ld	a,-17 (ix)
 	adc	a, #0x00
-	ld	-18 (ix),a
-	ld	a,-33 (ix)
+	ld	-15 (ix),a
+	ld	a,-24 (ix)
 	add	a, #0x1C
-	ld	-4 (ix),a
-	ld	a,-32 (ix)
+	ld	l,a
+	ld	a,-23 (ix)
 	adc	a, #0x00
-	ld	-3 (ix),a
-	ld	l,-19 (ix)
-	ld	h,-18 (ix)
-	push	hl
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
+	ld	h,a
+	ld	c,-16 (ix)
+	ld	b,-15 (ix)
+	push	bc
 	push	hl
 	call	_fat_bytes_to_int_le
 	pop	af
@@ -2104,34 +2106,34 @@ _fat_open_file:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-10
+	ld	hl,#-9
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:437: if (rec->is_dir)return FAT_ERR_NOT_FILE;
 	ld	a,4 (ix)
-	ld	-2 (ix),a
+	ld	-4 (ix),a
 	ld	a,5 (ix)
-	ld	-1 (ix),a
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	-3 (ix),a
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	ld	de, #0x00E4
 	add	hl, de
-	ld	a,(hl)
-	ld	-3 (ix), a
+	ld	c,(hl)
+	ld	a,c
 	or	a, a
 	jr	Z,00102$
 	ld	l,#0xF5
 	jp	00113$
 00102$:
 ;fat.c:439: file.size = rec->size;
-	ld	a,-2 (ix)
+	ld	a,-4 (ix)
 	add	a, #0xE0
-	ld	-5 (ix),a
-	ld	a,-1 (ix)
+	ld	-2 (ix),a
+	ld	a,-3 (ix)
 	adc	a, #0x00
-	ld	-4 (ix),a
-	ld	e,-5 (ix)
-	ld	d,-4 (ix)
+	ld	-1 (ix),a
+	ld	e,-2 (ix)
+	ld	d,-1 (ix)
 	ld	hl, #0x0001
 	add	hl, sp
 	ex	de, hl
@@ -2144,24 +2146,24 @@ _fat_open_file:
 	ldir
 ;fat.c:440: file.sec_available = file.size / 512;
 	push	af
-	ld	e,-9 (ix)
-	ld	d,-8 (ix)
-	ld	l,-7 (ix)
+	ld	e,-8 (ix)
+	ld	d,-7 (ix)
 	ld	h,-6 (ix)
+	ld	l,-5 (ix)
 	pop	af
 	ld	b,#0x09
 00138$:
-	srl	h
-	rr	l
+	srl	l
+	rr	h
 	rr	d
 	rr	e
 	djnz	00138$
 	ld	((_file + 0x000c)), de
 ;fat.c:441: if ((file.size & 511) != 0)file.sec_available++;
-	ld	a,-9 (ix)
+	ld	a,-8 (ix)
 	or	a, a
 	jr	NZ,00140$
-	bit	0, -8 (ix)
+	bit	0, -7 (ix)
 	jr	Z,00104$
 00140$:
 	ld	de, (#(_file + 0x000c) + 0)
@@ -2179,23 +2181,23 @@ _fat_open_file:
 	ld	l,6 (ix)
 	ld	h,7 (ix)
 	push	hl
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	push	hl
 	call	_fat_resize_file
 	pop	af
 	pop	af
 ;fat.c:445: if (resp)return resp;
-	ld	-10 (ix), l
+	ld	-9 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00106$
-	ld	l,-10 (ix)
+	ld	l,-9 (ix)
 	jp	00113$
 00106$:
 ;fat.c:446: resp = fat_get_full_record(rec->hdr_entry, rec);
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	ld	de, #0x00D4
 	add	hl, de
 	ld	e,(hl)
@@ -2205,8 +2207,8 @@ _fat_open_file:
 	ld	c,(hl)
 	inc	hl
 	ld	b,(hl)
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	push	hl
 	push	bc
 	push	de
@@ -2215,118 +2217,81 @@ _fat_open_file:
 	pop	af
 	pop	af
 ;fat.c:447: if (resp)return resp;
-	ld	-10 (ix), l
+	ld	-9 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00110$
-	ld	l,-10 (ix)
+	ld	l,-9 (ix)
 	jp	00113$
 00110$:
 ;fat.c:451: file.cluster = rec->data_clsut;
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	ld	de, #0x00DC
 	add	hl, de
-	ld	a,(hl)
-	ld	-9 (ix),a
+	ld	e,(hl)
 	inc	hl
-	ld	a,(hl)
-	ld	-8 (ix),a
+	ld	d,(hl)
 	inc	hl
-	ld	a,(hl)
-	ld	-7 (ix),a
+	ld	c,(hl)
 	inc	hl
-	ld	a,(hl)
-	ld	-6 (ix),a
-	ld	de,#_file
-	ld	hl, #0x0001
-	add	hl, sp
-	ld	bc, #0x0004
-	ldir
+	ld	b,(hl)
+	ld	(_file), de
+	ld	(_file + 2), bc
 ;fat.c:452: file.sector = fat_cluster_to_sector(file.cluster);
-	ld	l,-7 (ix)
-	ld	h,-6 (ix)
-	push	hl
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
-	push	hl
+	push	bc
+	push	de
 	call	_fat_cluster_to_sector
 	pop	af
 	pop	af
-	ld	-6 (ix),d
-	ld	-7 (ix),e
-	ld	-8 (ix),h
-	ld	-9 (ix),l
-	ld	de,#(_file + 0x0004)
-	ld	hl, #0x0001
-	add	hl, sp
-	ld	bc, #0x0004
-	ldir
+	ld	c,l
+	ld	b,h
+	ld	((_file + 0x0004)), bc
+	ld	((_file + 0x0004) + 2), de
 ;fat.c:453: file.in_cluster = 0;
-	ld	hl,#(_file + 0x000f)
+	ld	hl,#_file + 15
 	ld	(hl),#0x00
 ;fat.c:454: file.size = rec->size;
-	ld	e,-5 (ix)
-	ld	d,-4 (ix)
-	ld	hl, #0x0001
-	add	hl, sp
-	ex	de, hl
-	ld	bc, #0x0004
-	ldir
-	ld	de,#(_file + 0x0008)
-	ld	hl, #0x0001
-	add	hl, sp
-	ld	bc, #0x0004
-	ldir
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	e,(hl)
+	inc	hl
+	ld	d,(hl)
+	inc	hl
+	ld	c,(hl)
+	inc	hl
+	ld	b,(hl)
+	ld	((_file + 0x0008)), de
+	ld	((_file + 0x0008) + 2), bc
 ;fat.c:455: file.wr_slen = wr_slen ? 1 : 0;
+	ld	hl,#_file + 14
 	ld	a,7 (ix)
 	or	a,6 (ix)
 	jr	Z,00115$
-	ld	-9 (ix),#0x01
+	ld	a,#0x01
 	jr	00116$
 00115$:
-	ld	-9 (ix),#0x00
+	ld	a,#0x00
 00116$:
-	ld	hl,#(_file + 0x000e)
-	ld	a,-9 (ix)
 	ld	(hl),a
 ;fat.c:456: file.sec_available = file.size / 512;
-	ld	de,#(_file + 0x0008)
-	ld	hl, #0x0001
-	add	hl, sp
-	ex	de, hl
-	ld	bc, #0x0004
-	ldir
-	push	af
-	pop	af
+	ld	de, (#(_file + 0x0008) + 0)
+	ld	hl, (#(_file + 0x0008) + 2)
 	ld	b,#0x09
 00141$:
-	srl	-6 (ix)
-	rr	-7 (ix)
-	rr	-8 (ix)
-	rr	-9 (ix)
+	srl	h
+	rr	l
+	rr	d
+	rr	e
 	djnz	00141$
-	ld	a,-9 (ix)
-	ld	-9 (ix),a
-	ld	a,-8 (ix)
-	ld	-8 (ix),a
-	ld	hl,#(_file + 0x000c)
-	ld	a,-9 (ix)
-	ld	(hl),a
-	inc	hl
-	ld	a,-8 (ix)
-	ld	(hl),a
+	ld	((_file + 0x000c)), de
 ;fat.c:457: if ((file.size & 511) != 0)file.sec_available++;
-	ld	de,#(_file + 0x0008)
-	ld	hl, #0x0001
-	add	hl, sp
-	ex	de, hl
-	ld	bc, #0x0004
-	ldir
-	ld	a,-9 (ix)
+	ld	hl, (#(_file + 0x0008) + 0)
+	ld	de, (#(_file + 0x0008) + 2)
+	ld	a,l
 	or	a, a
 	jr	NZ,00143$
-	bit	0, -8 (ix)
+	bit	0, h
 	jr	Z,00112$
 00143$:
 	ld	de, (#(_file + 0x000c) + 0)
@@ -2351,25 +2316,20 @@ _fat_skip_sectors:
 	add	ix,sp
 	push	af
 ;fat.c:466: if (file.sec_available < slen)return FAT_ERR_OUT_OF_FILE;
-	ld	hl, #(_file + 0x000c) + 0
-	ld	a,(hl)
-	ld	-2 (ix),a
-	inc	hl
-	ld	a,(hl)
-	ld	-1 (ix),a
-	ld	a,-2 (ix)
+	ld	bc, (#(_file + 0x000c) + 0)
+	ld	a,c
 	sub	a, 4 (ix)
-	ld	a,-1 (ix)
+	ld	a,b
 	sbc	a, 5 (ix)
 	jr	NC,00102$
 	ld	l,#0xF3
 	jp	00110$
 00102$:
 ;fat.c:467: file.sec_available -= slen;
-	ld	a,-2 (ix)
+	ld	a,c
 	sub	a, 4 (ix)
 	ld	e,a
-	ld	a,-1 (ix)
+	ld	a,b
 	sbc	a, 5 (ix)
 	ld	d,a
 	ld	((_file + 0x000c)), de
@@ -2441,7 +2401,7 @@ _fat_skip_sectors:
 ;fat.c:484: return 0;
 	ld	l,#0x00
 00110$:
-	ld	sp,ix
+	pop	af
 	pop	ix
 	ret
 _fat_skip_sectors_end::
@@ -2454,9 +2414,9 @@ _fat_read:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-9
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	dec	sp
 ;fat.c:491: if (file.wr_slen)return FAT_ERR_FILE_MODE1;
 	ld	hl, #_file + 14
 	ld	c,(hl)
@@ -2491,124 +2451,116 @@ _fat_read:
 	jp	Z,00124$
 ;fat.c:498: if (file.in_cluster == 0) {
 	ld	hl, #(_file + 0x000f) + 0
-	ld	c,(hl)
+	ld	e,(hl)
 ;fat.c:499: len = slen > fat_cluster_size ? fat_cluster_size : slen;
-	ld	e,6 (ix)
-	ld	d,7 (ix)
+	ld	c,6 (ix)
+	ld	b,7 (ix)
 ;fat.c:498: if (file.in_cluster == 0) {
-	ld	a,c
+	ld	a,e
 	or	a, a
 	jr	NZ,00108$
 ;fat.c:499: len = slen > fat_cluster_size ? fat_cluster_size : slen;
 	ld	iy,#_fat_cluster_size
-	ld	c,0 (iy)
-	ld	h,#0x00
-	ld	a,c
+	ld	e,0 (iy)
+	ld	d,#0x00
+	ld	a,e
 	sub	a, 6 (ix)
-	ld	a,h
+	ld	a,d
 	sbc	a, 7 (ix)
-	jr	NC,00127$
-	ld	e,c
-	jr	00128$
-00127$:
-	ld	h,d
-00128$:
-	ld	-8 (ix),e
-	ld	-7 (ix),h
+	jr	C,00109$
+	ld	e, c
+	ld	d, b
 	jr	00109$
 00108$:
 ;fat.c:501: len = fat_cluster_size - file.in_cluster;
 	ld	iy,#_fat_cluster_size
 	ld	l,0 (iy)
 	ld	h,#0x00
-	ld	b,#0x00
+	ld	d,#0x00
 	cp	a, a
-	sbc	hl, bc
-	ld	-8 (ix),l
-	ld	-7 (ix),h
+	sbc	hl, de
+	ex	de,hl
 ;fat.c:502: if (len > slen)len = slen;
 	ld	a,6 (ix)
-	sub	a, -8 (ix)
+	sub	a, e
 	ld	a,7 (ix)
-	sbc	a, -7 (ix)
+	sbc	a, d
 	jr	NC,00109$
-	ld	-8 (ix),e
-	ld	-7 (ix),d
+	ld	e, c
+	ld	d, b
 00109$:
 ;fat.c:506: resp = diskReadToRom(file.sector, dst, len);
-	ld	a,4 (ix)
-	ld	-2 (ix),a
-	ld	a,5 (ix)
-	ld	-1 (ix),a
+	ld	c,4 (ix)
+	ld	b,5 (ix)
+	push	de
+	push	bc
 	ld	de,#(_file + 0x0004)
-	ld	hl, #0x0003
+	ld	hl, #0x0005
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
+	pop	bc
+	pop	de
 ;fat.c:505: if (memory == ROM) {
 	ld	a,8 (ix)
 	or	a, a
 	jr	NZ,00111$
 ;fat.c:506: resp = diskReadToRom(file.sector, dst, len);
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
-	push	hl
+	push	de
+	push	de
+	push	bc
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
 	push	hl
 	ld	l,-4 (ix)
 	ld	h,-3 (ix)
-	push	hl
-	ld	l,-6 (ix)
-	ld	h,-5 (ix)
 	push	hl
 	call	_diskReadToRom
 	pop	af
 	pop	af
 	pop	af
 	pop	af
-	ld	-9 (ix),l
+	pop	de
+	ld	-5 (ix),l
 ;fat.c:507: *((u16 *) dst) = *((u16 *) dst) + len;
 	ld	l,4 (ix)
 	ld	h,5 (ix)
 	push	hl
-	ld	e,(hl)
+	ld	c,(hl)
 	inc	hl
 	ld	b,(hl)
 	pop	hl
-	ld	a,-8 (ix)
-	add	a, e
-	ld	d,a
-	ld	a,-7 (ix)
+	ld	a,e
+	add	a, c
+	ld	c,a
+	ld	a,d
 	adc	a, b
-	ld	e,a
-	ld	(hl),d
+	ld	b,a
+	ld	(hl),c
 	inc	hl
-	ld	(hl),e
+	ld	(hl),b
 	jr	00112$
 00111$:
 ;fat.c:509: resp = diskReadToRam(file.sector, dst, len);
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
-	push	hl
+	push	de
+	push	de
+	push	bc
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
 	push	hl
 	ld	l,-4 (ix)
 	ld	h,-3 (ix)
 	push	hl
-	ld	l,-6 (ix)
-	ld	h,-5 (ix)
-	push	hl
 	call	_diskReadToRam
 	pop	af
 	pop	af
 	pop	af
 	pop	af
-	ld	-9 (ix),l
+	pop	de
+	ld	-5 (ix),l
 ;fat.c:510: dst += len * 512;
-	ld	a,-8 (ix)
+	ld	a,e
 	add	a, a
 	ld	l,a
 	ld	h,#0x00
@@ -2620,33 +2572,33 @@ _fat_read:
 	ld	5 (ix),a
 00112$:
 ;fat.c:512: if (resp)return resp;
-	ld	a,-9 (ix)
+	ld	a,-5 (ix)
 	or	a, a
 	jr	Z,00114$
-	ld	l,-9 (ix)
+	ld	l,-5 (ix)
 	jp	00125$
 00114$:
 ;fat.c:514: file.in_cluster += len;
 	ld	hl, #(_file + 0x000f) + 0
 	ld	h,(hl)
-	ld	l,-8 (ix)
+	ld	l,e
 	ld	a,h
 	add	a, l
-	ld	d,a
+	ld	b,a
 	ld	hl,#(_file + 0x000f)
-	ld	(hl),d
+	ld	(hl),b
 ;fat.c:516: slen -= len;
 	ld	a,6 (ix)
-	sub	a, -8 (ix)
+	sub	a, e
 	ld	6 (ix),a
 	ld	a,7 (ix)
-	sbc	a, -7 (ix)
+	sbc	a, d
 	ld	7 (ix),a
 ;fat.c:518: if (file.in_cluster == fat_cluster_size) {
 	ld	iy,#_fat_cluster_size
 	ld	a,0 (iy)
 ;fat.c:519: file.in_cluster = 0;
-	sub	a,d
+	sub	a,b
 	jr	NZ,00120$
 	ld	(hl),a
 ;fat.c:520: resp = fat_get_next_cluster(&file.cluster);
@@ -2655,11 +2607,11 @@ _fat_read:
 	call	_fat_get_next_cluster
 	pop	af
 ;fat.c:521: if (resp)return resp;
-	ld	-9 (ix), l
+	ld	-5 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00116$
-	ld	l,-9 (ix)
+	ld	l,-5 (ix)
 	jr	00125$
 00116$:
 ;fat.c:522: file.sector = fat_cluster_to_sector(file.cluster);
@@ -2675,36 +2627,36 @@ _fat_read:
 	ld	((_file + 0x0004)), bc
 	ld	((_file + 0x0004) + 2), de
 ;fat.c:523: if (resp)return resp;
-	ld	a,-9 (ix)
+	ld	a,-5 (ix)
 	or	a, a
 	jp	Z,00122$
-	ld	l,-9 (ix)
+	ld	l,-5 (ix)
 	jr	00125$
 00120$:
 ;fat.c:525: file.sector += len;
+	push	de
 	ld	de,#(_file + 0x0004)
 	ld	hl, #0x0003
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
-	ld	de,#0x0000
-	ld	a,-6 (ix)
-	add	a, l
-	ld	c,a
-	ld	a,-5 (ix)
-	adc	a, h
-	ld	b,a
+	pop	de
+	ld	hl,#0x0000
 	ld	a,-4 (ix)
-	adc	a, e
+	add	a, e
 	ld	e,a
 	ld	a,-3 (ix)
 	adc	a, d
 	ld	d,a
-	ld	((_file + 0x0004)), bc
-	ld	((_file + 0x0004) + 2), de
+	ld	a,-2 (ix)
+	adc	a, h
+	ld	c,a
+	ld	a,-1 (ix)
+	adc	a, l
+	ld	b,a
+	ld	((_file + 0x0004)), de
+	ld	((_file + 0x0004) + 2), bc
 	jp	00122$
 00124$:
 ;fat.c:529: return 0;
@@ -2777,96 +2729,81 @@ _fat_make_sync_name:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	dec	sp
 ;fat.c:542: u8 ext_exist = 0;
-	ld	-1 (ix),#0x00
+	ld	c,#0x00
 ;fat.c:544: dst[0] = 0;
-	ld	c,10 (ix)
-	ld	d,11 (ix)
-	ld	e,c
-	ld	b,d
-	ld	l, c
-	ld	h, d
+	ld	l,10 (ix)
+	ld	h,11 (ix)
+	push	hl
+	pop	iy
 	ld	(hl),#0x00
 ;fat.c:546: fat_make_path_name(dst, dir, filename);
+	push	hl
 	push	bc
+	push	iy
+	ld	e,6 (ix)
+	ld	d,7 (ix)
 	push	de
-	ld	l,6 (ix)
-	ld	h,7 (ix)
-	push	hl
-	ld	l,4 (ix)
-	ld	h,5 (ix)
-	push	hl
-	ld	e,c
+	ld	e,4 (ix)
+	ld	d,5 (ix)
 	push	de
+	push	hl
 	call	_fat_make_path_name
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-	pop	de
+	pop	af
+	pop	af
+	pop	af
+	pop	iy
 	pop	bc
+	pop	hl
 ;fat.c:549: while (*ptr != 0) {
 00103$:
-	ld	l, c
-	ld	h, d
 	ld	a,(hl)
 	or	a, a
 	jr	Z,00121$
 ;fat.c:550: if (*ptr == (u8) '.')ext_exist = 1;
 	sub	a, #0x2E
 	jr	NZ,00102$
-	ld	-1 (ix),#0x01
+	ld	c,#0x01
 00102$:
 ;fat.c:551: ptr++;
-	inc	c
-	jr	NZ,00103$
-	inc	d
+	inc	hl
 	jr	00103$
 00121$:
-	push	hl
-	ld	l,c
-	ld	h,d
-	push	hl
-	pop	iy
-	pop	hl
+	ld	e, l
+	ld	d, h
 ;fat.c:554: if (ext_exist) {
-	ld	a,-1 (ix)
+	ld	a,c
 	or	a, a
 	jr	Z,00110$
 ;fat.c:555: while (*ptr != (u8) '.')ptr--;
-	push	hl
-	ld	l,c
-	ld	h,d
-	push	hl
-	pop	iy
-	pop	hl
+	ex	de,hl
 00106$:
-	ld	a, 0 (iy)
+	ld	a,(de)
 	sub	a, #0x2E
 	jr	Z,00122$
-	dec	iy
+	dec	de
 	jr	00106$
 00122$:
 00110$:
 ;fat.c:558: if (*ext != (u8) '.')*ptr++ = (u8) '.';
-	ld	l,8 (ix)
-	ld	h,9 (ix)
-	ld	a,(hl)
+	ld	c,8 (ix)
+	ld	b,9 (ix)
+	ld	a,(bc)
 	sub	a, #0x2E
 	jr	Z,00112$
-	ld	0 (iy), #0x2E
-	inc	iy
+	ld	a,#0x2E
+	ld	(de),a
+	inc	de
 00112$:
 ;fat.c:559: *ptr = 0;
-	ld	0 (iy), #0x00
+	xor	a, a
+	ld	(de),a
 ;fat.c:561: str_append(dst, ext);
-	push	hl
-	ld	c,e
 	push	bc
+	push	iy
 	call	_str_append
 	pop	af
 	pop	af
-	inc	sp
 	pop	ix
 	ret
 _fat_make_sync_name_end::
@@ -2907,9 +2844,9 @@ _fat_open_file_by_name:
 	inc	sp
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;fat.c:571: if (resp == FAT_ERR_NOT_EXIST) {
-	ld	a,e
+	ld	a,d
 	sub	a, #0xF0
 	jp	NZ,00110$
 ;fat.c:572: if (wr_slen == 0)return FAT_ERR_NOT_EXIST;
@@ -2959,12 +2896,12 @@ _fat_open_file_by_name:
 	ld	sp,iy
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;fat.c:575: if (resp)return resp;
-	ld	a,e
+	ld	a,d
 	or	a, a
 	jr	Z,00106$
-	ld	l,e
+	ld	l,d
 	jr	00111$
 00106$:
 ;fat.c:577: resp = fat_seek_record(name, rec, &file_root, 0);
@@ -2985,12 +2922,12 @@ _fat_open_file_by_name:
 	pop	af
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;fat.c:578: if (resp)return resp;
-	ld	a,e
+	ld	a,d
 	or	a, a
 	jr	Z,00110$
-	ld	l,e
+	ld	l,d
 	jr	00111$
 00110$:
 ;fat.c:581: resp = fat_open_file(rec, wr_slen);
@@ -3020,26 +2957,26 @@ _fat_seek_record:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-28
+	ld	hl,#-26
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:590: u8 last_sub = 0;
-	ld	-24 (ix),#0x00
+	ld	-15 (ix),#0x00
 ;fat.c:591: u32 dir_addr = 0;
 	xor	a, a
-	ld	-28 (ix),a
-	ld	-27 (ix),a
-	ld	-26 (ix),a
-	ld	-25 (ix),a
+	ld	-23 (ix),a
+	ld	-22 (ix),a
+	ld	-21 (ix),a
+	ld	-20 (ix),a
 ;fat.c:592: u8 exist = 0;
-	ld	-20 (ix),#0x00
+	ld	-19 (ix),#0x00
 ;fat.c:597: *file_root = FAT_END_VAL;
 	ld	a,8 (ix)
-	ld	-4 (ix),a
+	ld	-10 (ix),a
 	ld	a,9 (ix)
-	ld	-3 (ix),a
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
+	ld	-9 (ix),a
+	ld	l,-10 (ix)
+	ld	h,-9 (ix)
 	ld	(hl),#0xFF
 	inc	hl
 	ld	(hl),#0xFF
@@ -3048,155 +2985,142 @@ _fat_seek_record:
 	inc	hl
 	ld	(hl),#0x0F
 	ld	a,6 (ix)
-	ld	-10 (ix),a
+	ld	-14 (ix),a
 	ld	a,7 (ix)
-	ld	-9 (ix),a
-	ld	a,-10 (ix)
+	ld	-13 (ix),a
+	ld	a,-14 (ix)
 	add	a, #0xE4
-	ld	-2 (ix),a
-	ld	a,-9 (ix)
-	adc	a, #0x00
-	ld	-1 (ix),a
-	ld	a,-10 (ix)
 	ld	-12 (ix),a
-	ld	a,-9 (ix)
+	ld	a,-13 (ix)
+	adc	a, #0x00
 	ld	-11 (ix),a
+	ld	a,-14 (ix)
+	ld	-2 (ix),a
+	ld	a,-13 (ix)
+	ld	-1 (ix),a
 00147$:
 ;fat.c:601: if (*name == (u8) '/')name++;
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	ld	a,(de)
+	ld	l,4 (ix)
+	ld	h,5 (ix)
+	ld	a,(hl)
 	sub	a, #0x2F
 	jr	NZ,00102$
-	inc	de
-	ld	4 (ix),e
-	ld	5 (ix),d
+	inc	hl
+	ld	4 (ix),l
+	ld	5 (ix),h
 00102$:
 ;fat.c:603: while (name[sub_name_len] != (u8) '/' && name[sub_name_len] != 0)sub_name_len++;
-	ld	-17 (ix),#0x00
+	ld	e,#0x00
 00104$:
-	ld	a,4 (ix)
-	add	a, -17 (ix)
-	ld	-14 (ix),a
-	ld	a,5 (ix)
-	adc	a, #0x00
-	ld	-13 (ix),a
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	l,4 (ix)
+	ld	h,5 (ix)
+	ld	d,#0x00
+	add	hl, de
 	ld	h,(hl)
 	ld	a,h
 	cp	a,#0x2F
 	jr	Z,00174$
 	or	a, a
 	jr	Z,00174$
-	inc	-17 (ix)
+	inc	e
 	jr	00104$
 00174$:
+	ld	-26 (ix),e
 ;fat.c:604: if (name[sub_name_len] == 0)last_sub = 1;
 	ld	a,h
 	or	a, a
 	jr	NZ,00108$
-	ld	-24 (ix),#0x01
+	ld	-15 (ix),#0x01
 00108$:
 ;fat.c:608: resp = fat_load_dir(dir_addr);
-	ld	l,-26 (ix)
-	ld	h,-25 (ix)
+	ld	l,-21 (ix)
+	ld	h,-20 (ix)
 	push	hl
-	ld	l,-28 (ix)
-	ld	h,-27 (ix)
+	ld	l,-23 (ix)
+	ld	h,-22 (ix)
 	push	hl
 	call	_fat_load_dir
 	pop	af
 	pop	af
 ;fat.c:609: if (resp)return resp;
-	ld	-23 (ix), l
+	ld	-25 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00110$
-	ld	l,-23 (ix)
+	ld	l,-25 (ix)
 	jp	00149$
 00110$:
 ;fat.c:611: for (i = 0; i < fat_dir_size; i++) {
-	ld	-14 (ix),#0x00
-	ld	-13 (ix),#0x00
-	ld	-19 (ix),#0x00
-	ld	-18 (ix),#0x00
+	ld	-8 (ix),#0x00
+	ld	-7 (ix),#0x00
+	ld	-17 (ix),#0x00
+	ld	-16 (ix),#0x00
 00146$:
 	ld	hl,#_fat_dir_size
-	ld	a,-19 (ix)
+	ld	a,-17 (ix)
 	sub	a, (hl)
-	ld	a,-18 (ix)
+	ld	a,-16 (ix)
 	inc	hl
 	sbc	a, (hl)
 	jp	NC,00132$
 ;fat.c:612: resp = fat_get_full_record(fat_dir[i], rec);
-	ld	a,-19 (ix)
-	ld	-16 (ix),a
-	ld	a,-18 (ix)
-	ld	-15 (ix),a
-	ld	a,#0x02+1
-	jr	00225$
-00224$:
-	sla	-16 (ix)
-	rl	-15 (ix)
-00225$:
-	dec	a
-	jr	NZ,00224$
-	ld	a,(#_fat_dir + 0)
-	add	a, -16 (ix)
-	ld	-16 (ix),a
-	ld	iy,#_fat_dir
+	ld	e,-17 (ix)
+	ld	d,-16 (ix)
+	sla	e
+	rl	d
+	sla	e
+	rl	d
+	ld	iy,(_fat_dir)
+	add	iy, de
+	ld	a,0 (iy)
+	ld	-6 (ix),a
 	ld	a,1 (iy)
-	adc	a, -15 (ix)
-	ld	-15 (ix),a
-	ld	e,-16 (ix)
-	ld	d,-15 (ix)
-	ld	hl, #0x0014
-	add	hl, sp
-	ex	de, hl
-	ld	bc, #0x0004
-	ldir
+	ld	-5 (ix),a
+	ld	a,2 (iy)
+	ld	-4 (ix),a
+	ld	a,3 (iy)
+	ld	-3 (ix),a
 	ld	l,6 (ix)
 	ld	h,7 (ix)
 	push	hl
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
+	push	hl
 	ld	l,-6 (ix)
 	ld	h,-5 (ix)
-	push	hl
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
 	push	hl
 	call	_fat_get_full_record
 	pop	af
 	pop	af
 	pop	af
 ;fat.c:613: if (resp)return resp;
-	ld	-23 (ix), l
+	ld	-25 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00112$
-	ld	l,-23 (ix)
+	ld	l,-25 (ix)
 	jp	00149$
 00112$:
 ;fat.c:614: if (!rec->is_dir && !last_sub)continue;
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	ld	a,(hl)
 	or	a, a
 	jr	NZ,00114$
-	ld	a,-24 (ix)
+	ld	a,-15 (ix)
 	or	a, a
 	jp	Z,00131$
 00114$:
 ;fat.c:617: str_empty = 1;
-	ld	-22 (ix),#0x01
+	ld	-24 (ix),#0x01
 ;fat.c:618: for (u = sub_name_len; rec->name[u] != 0; u++) {
-	ld	a,-17 (ix)
-	ld	-21 (ix),a
+	ld	a,-26 (ix)
+	ld	-18 (ix),a
 00143$:
-	ld	a,-10 (ix)
-	add	a, -21 (ix)
+	ld	a,-14 (ix)
+	add	a, -18 (ix)
 	ld	l,a
-	ld	a,-9 (ix)
+	ld	a,-13 (ix)
 	adc	a, #0x00
 	ld	h,a
 	ld	h,(hl)
@@ -3208,23 +3132,23 @@ _fat_seek_record:
 	sub	a, #0x20
 	jr	Z,00144$
 ;fat.c:620: str_empty = 0;
-	ld	-22 (ix),#0x00
+	ld	-24 (ix),#0x00
 ;fat.c:621: break;
 	jr	00118$
 00144$:
 ;fat.c:618: for (u = sub_name_len; rec->name[u] != 0; u++) {
-	inc	-21 (ix)
+	inc	-18 (ix)
 	jr	00143$
 00118$:
 ;fat.c:625: if (str_empty && str_cmp_len(name, rec->name, sub_name_len)) {
-	ld	a,-22 (ix)
+	ld	a,-24 (ix)
 	or	a, a
 	jp	Z,00131$
-	ld	a,-17 (ix)
+	ld	a,-26 (ix)
 	push	af
 	inc	sp
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
+	ld	l,-14 (ix)
+	ld	h,-13 (ix)
 	push	hl
 	ld	l,4 (ix)
 	ld	h,5 (ix)
@@ -3237,12 +3161,12 @@ _fat_seek_record:
 	or	a, a
 	jr	Z,00131$
 ;fat.c:626: if (last_sub) {
-	ld	a,-24 (ix)
+	ld	a,-15 (ix)
 	or	a, a
 	jr	Z,00126$
 ;fat.c:627: if (rec->is_dir && !dir)continue;
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	ld	h,(hl)
 	ld	a,h
 	or	a, a
@@ -3260,29 +3184,29 @@ _fat_seek_record:
 	jr	NZ,00131$
 00123$:
 ;fat.c:629: exist = 1;
-	ld	-20 (ix),#0x01
+	ld	-19 (ix),#0x01
 	jr	00127$
 00126$:
 ;fat.c:631: dir_addr = rec->data_clsut;
-	ld	l,-12 (ix)
-	ld	h,-11 (ix)
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	ld	de, #0x00DC
 	add	hl, de
 	ld	a,(hl)
-	ld	-28 (ix),a
+	ld	-23 (ix),a
 	inc	hl
 	ld	a,(hl)
-	ld	-27 (ix),a
+	ld	-22 (ix),a
 	inc	hl
 	ld	a,(hl)
-	ld	-26 (ix),a
+	ld	-21 (ix),a
 	inc	hl
 	ld	a,(hl)
-	ld	-25 (ix),a
+	ld	-20 (ix),a
 00127$:
 ;fat.c:633: name += sub_name_len;
 	ld	a,4 (ix)
-	add	a, -17 (ix)
+	add	a, -26 (ix)
 	ld	4 (ix),a
 	ld	a,5 (ix)
 	adc	a, #0x00
@@ -3291,43 +3215,43 @@ _fat_seek_record:
 	jr	00132$
 00131$:
 ;fat.c:611: for (i = 0; i < fat_dir_size; i++) {
-	inc	-19 (ix)
+	inc	-17 (ix)
 	jr	NZ,00228$
-	inc	-18 (ix)
+	inc	-16 (ix)
 00228$:
-	ld	a,-19 (ix)
-	ld	-14 (ix),a
-	ld	a,-18 (ix)
-	ld	-13 (ix),a
+	ld	a,-17 (ix)
+	ld	-8 (ix),a
+	ld	a,-16 (ix)
+	ld	-7 (ix),a
 	jp	00146$
 00132$:
 ;fat.c:639: if (resp || last_sub || i == fat_dir_size)break;
-	ld	a,-23 (ix)
+	ld	a,-25 (ix)
 	or	a, a
 	jr	NZ,00137$
-	ld	a,-24 (ix)
+	ld	a,-15 (ix)
 	or	a, a
 	jr	NZ,00137$
 	ld	a,(#_fat_dir_size + 0)
-	sub	a, -14 (ix)
+	sub	a, -8 (ix)
 	jp	NZ,00147$
 	ld	a,(#_fat_dir_size + 1)
-	sub	a, -13 (ix)
+	sub	a, -7 (ix)
 	jp	NZ,00147$
 00137$:
 ;fat.c:642: if (last_sub)*file_root = dir_addr;
-	ld	a,-24 (ix)
+	ld	a,-15 (ix)
 	or	a, a
 	jr	Z,00139$
-	ld	e,-4 (ix)
-	ld	d,-3 (ix)
-	ld	hl, #0x0000
+	ld	e,-10 (ix)
+	ld	d,-9 (ix)
+	ld	hl, #0x0003
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
 00139$:
 ;fat.c:643: if (!exist)return FAT_ERR_NOT_EXIST;
-	ld	a,-20 (ix)
+	ld	a,-19 (ix)
 	or	a, a
 	jr	NZ,00141$
 	ld	l,#0xF0
@@ -3355,10 +3279,10 @@ _fat_bytes_to_int_le:
 	ld	e,6 (ix)
 	ld	d,7 (ix)
 	ld	h,4 (ix)
-	ld	b,5 (ix)
+	ld	l,5 (ix)
 	push	de
 	ld	e, h
-	ld	d, b
+	ld	d, l
 	ld	hl, #0x0002
 	add	hl, sp
 	ex	de, hl
@@ -3409,8 +3333,8 @@ _fat_seek_free_cluster:
 	ld	d,a
 	ld	a,(#_fat_tab + 1)
 	adc	a, #0x01
-	ld	-21 (ix), d
-	ld	-20 (ix), a
+	ld	-15 (ix), d
+	ld	-14 (ix), a
 ;fat.c:694: sector = fat_first_free_clust / 128;
 	push	af
 	ld	hl,#_fat_first_free_clust + 0
@@ -3443,18 +3367,18 @@ _fat_seek_free_cluster:
 	pop	de
 	pop	bc
 ;fat.c:706: if (resp)return resp;
-	ld	-11 (ix), l
+	ld	-9 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00102$
-	ld	l,-11 (ix)
+	ld	l,-9 (ix)
 	jp	00127$
 00102$:
 ;fat.c:708: if (*ptr32 == 0)break;
 	push	de
 	push	bc
-	ld	e,-21 (ix)
-	ld	d,-20 (ix)
+	ld	e,-15 (ix)
+	ld	d,-14 (ix)
 	ld	hl, #0x0015
 	add	hl, sp
 	ex	de, hl
@@ -3499,49 +3423,52 @@ _fat_seek_free_cluster:
 00107$:
 ;fat.c:721: clust = sector * 128;
 	push	af
-	ld	-19 (ix),c
-	ld	-18 (ix),b
-	ld	-17 (ix),e
-	ld	-16 (ix),d
+	ld	-21 (ix),c
+	ld	-20 (ix),b
+	ld	-19 (ix),e
+	ld	-18 (ix),d
 	pop	af
 	ld	a,#0x07
 00161$:
-	sla	-19 (ix)
+	sla	-21 (ix)
+	rl	-20 (ix)
+	rl	-19 (ix)
 	rl	-18 (ix)
-	rl	-17 (ix)
-	rl	-16 (ix)
 	dec	a
 	jr	NZ,00161$
 ;fat.c:722: if (clust < 2)clust = 2;
-	ld	a,-19 (ix)
+	ld	a,-21 (ix)
 	sub	a, #0x02
+	ld	a,-20 (ix)
+	sbc	a, #0x00
+	ld	a,-19 (ix)
+	sbc	a, #0x00
 	ld	a,-18 (ix)
-	sbc	a, #0x00
-	ld	a,-17 (ix)
-	sbc	a, #0x00
-	ld	a,-16 (ix)
 	sbc	a, #0x00
 	jr	NC,00136$
-	ld	-19 (ix),#0x02
+	ld	-21 (ix),#0x02
 	xor	a, a
+	ld	-20 (ix),a
+	ld	-19 (ix),a
 	ld	-18 (ix),a
-	ld	-17 (ix),a
-	ld	-16 (ix),a
 ;fat.c:724: ctr = 0;
 00136$:
-	ld	a,-19 (ix)
-	ld	-4 (ix),a
-	ld	a,-18 (ix)
-	ld	-3 (ix),a
-	ld	a,-17 (ix)
-	ld	-2 (ix),a
-	ld	a,-16 (ix)
-	ld	-1 (ix),a
-	ld	-10 (ix),#0x00
-	ld	-9 (ix),#0x00
+	push	de
+	push	bc
+	ld	hl, #21
+	add	hl, sp
+	ex	de, hl
+	ld	hl, #4
+	add	hl, sp
+	ld	bc, #4
+	ldir
+	pop	bc
+	pop	de
+	ld	-17 (ix),#0x00
+	ld	-16 (ix),#0x00
 00123$:
 ;fat.c:727: resp = fat_get_table_record(clust, &tab_val);
-	ld	hl,#0x0006
+	ld	hl,#0x0008
 	add	hl,sp
 	push	bc
 	push	de
@@ -3559,11 +3486,11 @@ _fat_seek_free_cluster:
 	pop	de
 	pop	bc
 ;fat.c:728: if (resp)return resp;
-	ld	-11 (ix), l
+	ld	-9 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00111$
-	ld	l,-11 (ix)
+	ld	l,-9 (ix)
 	jp	00127$
 00111$:
 ;fat.c:729: clust++;
@@ -3576,40 +3503,40 @@ _fat_seek_free_cluster:
 	inc	-1 (ix)
 00163$:
 ;fat.c:731: if (tab_val == 0) {
-	ld	a,-12 (ix)
-	or	a, -13 (ix)
-	or	a, -14 (ix)
-	or	a,-15 (ix)
+	ld	a,-10 (ix)
+	or	a, -11 (ix)
+	or	a, -12 (ix)
+	or	a,-13 (ix)
 	jr	NZ,00117$
 ;fat.c:733: ctr++;
-	inc	-10 (ix)
+	inc	-17 (ix)
 	jr	NZ,00164$
-	inc	-9 (ix)
+	inc	-16 (ix)
 00164$:
 ;fat.c:734: if (ctr == clen) {
-	ld	a,-10 (ix)
+	ld	a,-17 (ix)
 	sub	a, 6 (ix)
 	jr	NZ,00123$
-	ld	a,-9 (ix)
+	ld	a,-16 (ix)
 	sub	a, 7 (ix)
 	jr	NZ,00123$
 ;fat.c:735: *base_clust = clust - clen;
 	ld	e,4 (ix)
 	ld	d,5 (ix)
-	ld	l,6 (ix)
-	ld	h,7 (ix)
+	ld	h,6 (ix)
+	ld	l,7 (ix)
 	ld	bc,#0x0000
 	ld	a,-4 (ix)
-	sub	a, l
+	sub	a, h
 	ld	-8 (ix),a
 	ld	a,-3 (ix)
-	sbc	a, h
+	sbc	a, l
 	ld	-7 (ix),a
 	ld	a,-2 (ix)
-	sbc	a, c
+	sbc	a, b
 	ld	-6 (ix),a
 	ld	a,-1 (ix)
-	sbc	a, b
+	sbc	a, c
 	ld	-5 (ix),a
 	ld	hl, #0x000D
 	add	hl, sp
@@ -3626,8 +3553,8 @@ _fat_seek_free_cluster:
 	jr	00127$
 00117$:
 ;fat.c:742: if (ctr != 0) break;
-	ld	a,-9 (ix)
-	or	a,-10 (ix)
+	ld	a,-16 (ix)
+	or	a,-17 (ix)
 	jp	Z,00123$
 ;fat.c:747: sector++;
 	inc	c
@@ -3765,7 +3692,7 @@ _fat_catch_clusters:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-11
+	ld	hl,#-9
 	add	hl,sp
 	ld	sp,hl
 00114$:
@@ -3790,81 +3717,75 @@ _fat_catch_clusters:
 	pop	af
 	pop	af
 ;fat.c:788: if (resp)return resp;
-	ld	-9 (ix), l
+	ld	-7 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00102$
-	ld	l,-9 (ix)
+	ld	l,-7 (ix)
 	jp	00116$
 00102$:
 ;fat.c:789: ptr = (u32 *) & fat_tab[(base & 127) * 4];
-	ld	e,4 (ix)
-	res	7, e
-	ld	d,#0x00
-	ld	bc,#0x0000
+	ld	d,4 (ix)
+	res	7, d
+	ld	b,#0x00
+	ld	e,#0x00
+	ld	c,#0x00
 	ld	a,#0x02
 00138$:
-	sla	e
-	rl	d
-	rl	c
+	sla	d
 	rl	b
+	rl	e
+	rl	c
 	dec	a
 	jr	NZ,00138$
 	ld	a,(#_fat_tab + 0)
-	add	a, e
-	ld	e,a
+	add	a, d
+	ld	d,a
 	ld	iy,#_fat_tab
 	ld	a,1 (iy)
-	adc	a, d
-	ld	d,a
-	inc	sp
-	inc	sp
-	push	de
-	ld	a,-11 (ix)
-	ld	-8 (ix),a
-	ld	a,-10 (ix)
-	ld	-7 (ix),a
+	adc	a, b
+	ld	b,a
+	ld	-9 (ix),d
+	ld	-8 (ix),b
+	ld	a,-9 (ix)
+	ld	-6 (ix),a
+	ld	a,-8 (ix)
+	ld	-5 (ix),a
 	ld	hl, #5
 	add	hl, sp
 	ex	de, hl
-	ld	hl, #15
+	ld	hl, #13
 	add	hl, sp
 	ld	bc, #4
 	ldir
-	ld	a,8 (ix)
-	ld	-2 (ix),a
-	ld	a,9 (ix)
-	ld	-1 (ix),a
+	ld	e,8 (ix)
+	ld	d,9 (ix)
 00112$:
 ;fat.c:793: base++;
-	inc	-6 (ix)
-	jr	NZ,00140$
-	inc	-5 (ix)
-	jr	NZ,00140$
 	inc	-4 (ix)
 	jr	NZ,00140$
 	inc	-3 (ix)
+	jr	NZ,00140$
+	inc	-2 (ix)
+	jr	NZ,00140$
+	inc	-1 (ix)
 00140$:
+	push	de
 	ld	hl, #15
 	add	hl, sp
 	ex	de, hl
-	ld	hl, #5
+	ld	hl, #7
 	add	hl, sp
 	ld	bc, #4
 	ldir
+	pop	de
 ;fat.c:794: clen--;
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
-	dec	hl
-	ld	-2 (ix),l
-	ld	-1 (ix),h
-	ld	a,-2 (ix)
-	ld	8 (ix),a
-	ld	a,-1 (ix)
-	ld	9 (ix),a
+	dec	de
+	ld	8 (ix),e
+	ld	9 (ix),d
 ;fat.c:795: if (clen == 0) {
-	ld	a,-1 (ix)
-	or	a,-2 (ix)
+	ld	a,d
+	or	a,e
 	jr	NZ,00104$
 ;fat.c:796: fat_int_to_bytes_le(FAT_END_VAL, (u8*) ptr);
 	pop	hl
@@ -3875,52 +3796,54 @@ _fat_catch_clusters:
 	ld	hl,#0xFFFF
 	push	hl
 	call	_fat_int_to_bytes_le
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 ;fat.c:797: resp = fat_cache_save_tab();
 	call	_fat_cache_save_tab
 ;fat.c:798: return resp;
-	ld	-9 (ix), l
+	ld	-7 (ix), l
 	jr	00116$
 00104$:
 ;fat.c:800: fat_int_to_bytes_le(base, (u8*) ptr);
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
+	ld	l,-6 (ix)
+	ld	h,-5 (ix)
+	push	de
+	push	hl
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	push	hl
 	ld	l,-4 (ix)
 	ld	h,-3 (ix)
 	push	hl
-	ld	l,-6 (ix)
-	ld	h,-5 (ix)
-	push	hl
 	call	_fat_int_to_bytes_le
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
+	pop	de
 ;fat.c:801: ptr++;
-	ld	a,-8 (ix)
-	add	a, #0x04
-	ld	-8 (ix),a
-	ld	a,-7 (ix)
-	adc	a, #0x00
-	ld	-7 (ix),a
-	ld	a,-8 (ix)
-	ld	-11 (ix),a
-	ld	a,-7 (ix)
-	ld	-10 (ix),a
-;fat.c:804: if ((base & 127) == 0) {
 	ld	a,-6 (ix)
+	add	a, #0x04
+	ld	-6 (ix),a
+	ld	a,-5 (ix)
+	adc	a, #0x00
+	ld	-5 (ix),a
+	ld	a,-6 (ix)
+	ld	-9 (ix),a
+	ld	a,-5 (ix)
+	ld	-8 (ix),a
+;fat.c:804: if ((base & 127) == 0) {
+	ld	a,-4 (ix)
 	and	a, #0x7F
 	jp	NZ,00112$
 ;fat.c:805: resp = fat_cache_save_tab();
 	call	_fat_cache_save_tab
 ;fat.c:806: if (resp)return resp;
-	ld	-9 (ix), l
+	ld	-7 (ix), l
 	ld	a, l
 	or	a, a
 	jp	Z,00114$
-	ld	l,-9 (ix)
+	ld	l,-7 (ix)
 ;fat.c:807: break;
 00116$:
 	ld	sp,ix
@@ -3936,7 +3859,7 @@ _fat_resize_file:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-23
+	ld	hl,#-21
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:829: new_size = (u32) slen * 512;
@@ -3948,20 +3871,20 @@ _fat_resize_file:
 	ld	-1 (ix),#0x00
 	push	af
 	ld	a,-4 (ix)
-	ld	-14 (ix),a
+	ld	-17 (ix),a
 	ld	a,-3 (ix)
-	ld	-13 (ix),a
+	ld	-16 (ix),a
 	ld	a,-2 (ix)
-	ld	-12 (ix),a
+	ld	-15 (ix),a
 	ld	a,-1 (ix)
-	ld	-11 (ix),a
+	ld	-14 (ix),a
 	pop	af
 	ld	b,#0x09
 00143$:
-	sla	-14 (ix)
-	rl	-13 (ix)
-	rl	-12 (ix)
-	rl	-11 (ix)
+	sla	-17 (ix)
+	rl	-16 (ix)
+	rl	-15 (ix)
+	rl	-14 (ix)
 	djnz	00143$
 ;fat.c:833: if (new_size <= rec->size)return FAT_ERR_SIZE_EQ;
 	ld	a,4 (ix)
@@ -3970,27 +3893,27 @@ _fat_resize_file:
 	ld	-3 (ix),a
 	ld	a,-4 (ix)
 	add	a, #0xE0
-	ld	-10 (ix),a
+	ld	-6 (ix),a
 	ld	a,-3 (ix)
 	adc	a, #0x00
-	ld	-9 (ix),a
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
-	ld	e,(hl)
-	inc	hl
+	ld	-5 (ix),a
+	ld	l,-6 (ix)
+	ld	h,-5 (ix)
 	ld	d,(hl)
 	inc	hl
-	ld	c,(hl)
+	ld	e,(hl)
+	inc	hl
+	ld	b,(hl)
 	inc	hl
 	ld	h,(hl)
-	ld	a,e
-	sub	a, -14 (ix)
 	ld	a,d
-	sbc	a, -13 (ix)
-	ld	a,c
-	sbc	a, -12 (ix)
+	sub	a, -17 (ix)
+	ld	a,e
+	sbc	a, -16 (ix)
+	ld	a,b
+	sbc	a, -15 (ix)
 	ld	a,h
-	sbc	a, -11 (ix)
+	sbc	a, -14 (ix)
 	jr	C,00102$
 	ld	l,#0xFC
 	jp	00117$
@@ -4006,26 +3929,26 @@ _fat_resize_file:
 	inc	hl
 	ld	c,(hl)
 	inc	hl
-	ld	b,(hl)
+	ld	h,(hl)
 	ld	a,e
 	and	a, #0x0F
-	ld	-8 (ix),a
+	ld	-10 (ix),a
+	ld	-9 (ix),#0x00
+	ld	-8 (ix),#0x00
 	ld	-7 (ix),#0x00
-	ld	-6 (ix),#0x00
-	ld	-5 (ix),#0x00
-	ld	l,-8 (ix)
+	ld	l,-10 (ix)
 ;fat.c:835: hdr_sector = rec->hdr_entry_8 >> 4;
-	ld	a,#0x04
+	ld	b,#0x04
 00145$:
-	srl	b
+	srl	h
 	rr	c
 	rr	d
 	rr	e
-	dec	a
-	jr	NZ,00145$
+	djnz	00145$
 ;fat.c:836: resp = fat_cache_read_dat(hdr_sector);
 	push	hl
-	push	bc
+	ld	l, c
+	push	hl
 	push	de
 	call	_fat_cache_read_dat
 	pop	af
@@ -4033,10 +3956,10 @@ _fat_resize_file:
 	ld	a,l
 	pop	hl
 ;fat.c:837: if (resp)return resp;
-	ld	-15 (ix), a
+	ld	-11 (ix), a
 	or	a, a
 	jr	Z,00104$
-	ld	l,-15 (ix)
+	ld	l,-11 (ix)
 	jp	00117$
 00104$:
 ;fat.c:841: ptr = (u8 *) & fat_dat[(u16) hdr_idx * 32];
@@ -4046,210 +3969,181 @@ _fat_resize_file:
 	add	hl, hl
 	add	hl, hl
 	add	hl, hl
-	ld	d,l
-	ld	e,h
-	ld	a,(#_fat_dat + 0)
-	add	a, d
-	ld	c,a
-	ld	a,(#_fat_dat + 1)
-	adc	a, e
-	ld	b,a
+	ex	de,hl
+	ld	iy,(_fat_dat)
+	add	iy, de
 ;fat.c:844: fat_int_to_bytes_le(new_size, &ptr[0x1c]);
-	ld	hl,#0x001C
-	add	hl,bc
+	ld	de,#0x001C
+	add	iy, de
+	push	iy
+	ld	l,-15 (ix)
+	ld	h,-14 (ix)
 	push	hl
-	ld	l,-12 (ix)
-	ld	h,-11 (ix)
-	push	hl
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	l,-17 (ix)
+	ld	h,-16 (ix)
 	push	hl
 	call	_fat_int_to_bytes_le
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 ;fat.c:847: resp = fat_cache_save_data();
 	call	_fat_cache_save_data
 ;fat.c:848: if (resp)return resp;
-	ld	-15 (ix), l
+	ld	-11 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00106$
-	ld	l,-15 (ix)
+	ld	l,-11 (ix)
 	jp	00117$
 00106$:
 ;fat.c:851: old_slen = rec->size / 512;
-	ld	e,-10 (ix)
-	ld	d,-9 (ix)
-	ld	hl, #0x000F
+	ld	e,-6 (ix)
+	ld	d,-5 (ix)
+	ld	hl, #0x000B
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
 	push	af
-	ld	c,-8 (ix)
-	ld	h,-7 (ix)
-	ld	l,-6 (ix)
-	ld	d,-5 (ix)
+	ld	h,-10 (ix)
+	ld	l,-9 (ix)
+	ld	d,-8 (ix)
+	ld	e,-7 (ix)
 	pop	af
 	ld	b,#0x09
 00147$:
-	srl	d
+	srl	e
+	rr	d
 	rr	l
 	rr	h
-	rr	c
 	djnz	00147$
-	ld	b, h
+	ld	-13 (ix),h
+	ld	-12 (ix),l
 ;fat.c:852: if ((rec->size & 511) != 0)old_slen++;
-	ld	a,-8 (ix)
+	ld	a,-10 (ix)
 	or	a, a
 	jr	NZ,00149$
-	bit	0, -7 (ix)
+	bit	0, -9 (ix)
 	jr	Z,00108$
 00149$:
-	inc	bc
+	inc	-13 (ix)
+	jr	NZ,00150$
+	inc	-12 (ix)
+00150$:
 00108$:
 ;fat.c:855: old_clen = old_slen >> fat_cluster_size_pow;
-	ld	a,(#_fat_cluster_size_pow + 0)
-	ld	h,c
-	ld	l,b
-	inc	a
-	jr	00151$
-00150$:
-	srl	l
-	rr	h
+	ld	hl,#_fat_cluster_size_pow + 0
+	ld	b, (hl)
+	push	af
+	ld	c,-13 (ix)
+	ld	h,-12 (ix)
+	pop	af
+	inc	b
+	jr	00152$
 00151$:
-	dec	a
-	jr	NZ,00150$
-	ld	-23 (ix),h
-	ld	-22 (ix),l
+	srl	h
+	rr	c
+00152$:
+	djnz	00151$
+	ld	b, h
 ;fat.c:856: if ((old_slen & (fat_cluster_size - 1)) != 0)old_clen++;
 	ld	iy,#_fat_cluster_size
 	ld	l,0 (iy)
 	ld	h,#0x00
 	dec	hl
 	ld	a,l
-	and	a, c
-	ld	-8 (ix),a
+	and	a, -13 (ix)
+	ld	e,a
 	ld	a,h
-	and	a, b
-	ld	-7 (ix), a
-	or	a,-8 (ix)
+	and	a, -12 (ix)
+	or	a,e
 	jr	Z,00110$
-	inc	-23 (ix)
-	jr	NZ,00152$
-	inc	-22 (ix)
-00152$:
+	inc	bc
 00110$:
 ;fat.c:859: new_clen = slen >> fat_cluster_size_pow;
-	ld	iy,#_fat_cluster_size_pow
-	ld	b,0 (iy)
+	ld	a,(#_fat_cluster_size_pow + 0)
 	push	af
-	ld	d,6 (ix)
-	ld	e,7 (ix)
+	ld	e,6 (ix)
+	ld	d,7 (ix)
 	pop	af
-	inc	b
+	inc	a
 	jr	00154$
 00153$:
-	srl	e
-	rr	d
+	srl	d
+	rr	e
 00154$:
-	djnz	00153$
-	ld	-21 (ix),d
-	ld	-20 (ix),e
+	dec	a
+	jr	NZ,00153$
 ;fat.c:860: if ((slen & (fat_cluster_size - 1)) != 0)new_clen++;
 	ld	a,l
 	and	a, 6 (ix)
-	ld	-8 (ix),a
+	ld	l,a
 	ld	a,h
 	and	a, 7 (ix)
-	ld	-7 (ix), a
-	or	a,-8 (ix)
+	or	a,l
 	jr	Z,00112$
-	inc	-21 (ix)
-	jr	NZ,00155$
-	inc	-20 (ix)
-00155$:
+	inc	de
 00112$:
 ;fat.c:863: if (old_clen == new_clen)return 0;
-	ld	a,-23 (ix)
-	sub	a, -21 (ix)
+	ld	a,c
+	sub	a, e
 	jr	NZ,00114$
-	ld	a,-22 (ix)
-	sub	a, -20 (ix)
+	ld	a,b
+	sub	a,d
 	jr	NZ,00114$
-	ld	l,#0x00
-	jp	00117$
+	ld	l,a
+	jr	00117$
 00114$:
 ;fat.c:865: new_clen -= old_clen;
-	ld	a,-21 (ix)
-	sub	a, -23 (ix)
-	ld	-21 (ix),a
-	ld	a,-20 (ix)
-	sbc	a, -22 (ix)
-	ld	-20 (ix),a
+	ld	a,e
+	sub	a, c
+	ld	e,a
+	ld	a,d
+	sbc	a, b
+	ld	d,a
 ;fat.c:868: resp = fat_seek_rec_end(rec->data_clsut, &end_cluster);
-	ld	hl,#0x0004
-	add	hl,sp
-	ld	-8 (ix),l
-	ld	-7 (ix),h
-	ld	a,-8 (ix)
-	ld	-8 (ix),a
-	ld	a,-7 (ix)
-	ld	-7 (ix),a
-	ld	a,-4 (ix)
-	ld	-10 (ix),a
-	ld	a,-3 (ix)
-	ld	-9 (ix),a
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
-	ld	de, #0x00DC
-	add	hl, de
-	ld	a,(hl)
-	ld	-4 (ix),a
-	inc	hl
-	ld	a,(hl)
-	ld	-3 (ix),a
-	inc	hl
-	ld	a,(hl)
-	ld	-2 (ix),a
-	inc	hl
-	ld	a,(hl)
-	ld	-1 (ix),a
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
-	push	hl
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
-	push	hl
+	ld	iy,#0x0000
+	add	iy,sp
 	ld	l,-4 (ix)
 	ld	h,-3 (ix)
+	ld	bc, #0x00DC
+	add	hl, bc
+	ld	c,(hl)
+	inc	hl
+	ld	b,(hl)
+	inc	hl
+	inc	hl
+	ld	a,(hl)
+	dec	hl
+	ld	l,(hl)
+	ld	h,a
+	push	de
+	push	iy
 	push	hl
+	push	bc
 	call	_fat_seek_rec_end
 	pop	af
 	pop	af
 	pop	af
-	ld	-8 (ix), l
-	ld	a, l
+	pop	de
 ;fat.c:869: if (resp)return resp;
-	ld	-15 (ix), a
+	ld	-11 (ix), l
+	ld	a, l
 	or	a, a
 	jr	Z,00116$
-	ld	l,-15 (ix)
+	ld	l,-11 (ix)
 	jr	00117$
 00116$:
 ;fat.c:872: return fat_expand(end_cluster, new_clen, 0);
 	xor	a, a
 	push	af
 	inc	sp
-	ld	l,-21 (ix)
-	ld	h,-20 (ix)
-	push	hl
-	ld	l,-17 (ix)
-	ld	h,-16 (ix)
-	push	hl
+	push	de
 	ld	l,-19 (ix)
 	ld	h,-18 (ix)
+	push	hl
+	ld	l,-21 (ix)
+	ld	h,-20 (ix)
 	push	hl
 	call	_fat_expand
 	pop	af
@@ -4369,8 +4263,8 @@ _fat_join:
 00114$:
 	sla	e
 	rl	d
-	rl	c
 	rl	b
+	rl	c
 	dec	a
 	jr	NZ,00114$
 	ld	a,(#_fat_tab + 0)
@@ -4388,9 +4282,9 @@ _fat_join:
 	ld	h,9 (ix)
 	push	hl
 	call	_fat_int_to_bytes_le
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 ;fat.c:905: return fat_cache_save_tab();
 	call	_fat_cache_save_tab
 00105$:
@@ -4407,9 +4301,10 @@ _fat_write_file:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-11
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	push	af
+	dec	sp
 ;fat.c:913: if (!file.wr_slen)return FAT_ERR_FILE_MODE2;
 	ld	bc,#_file + 14
 	ld	a,(bc)
@@ -4453,36 +4348,27 @@ _fat_write_file:
 	ld	hl, #(_file + 0x000f) + 0
 	ld	e,(hl)
 ;fat.c:921: len = slen > fat_cluster_size ? fat_cluster_size : slen;
-	ld	a,6 (ix)
-	ld	-2 (ix),a
-	ld	a,7 (ix)
-	ld	-1 (ix),a
+	ld	c,6 (ix)
+	ld	b,7 (ix)
 ;fat.c:920: if (file.in_cluster == 0) {
 	ld	a,e
 	or	a, a
 	jr	NZ,00110$
 ;fat.c:921: len = slen > fat_cluster_size ? fat_cluster_size : slen;
-	ld	a,(#_fat_cluster_size + 0)
-	ld	-8 (ix),a
-	ld	-7 (ix),#0x00
-	ld	a,-8 (ix)
+	ld	iy,#_fat_cluster_size
+	ld	e,0 (iy)
+	ld	d,#0x00
+	ld	a,e
 	sub	a, 6 (ix)
-	ld	a,-7 (ix)
+	ld	a,d
 	sbc	a, 7 (ix)
-	jr	NC,00126$
-	ld	a,-8 (ix)
-	ld	-10 (ix),a
-	ld	a,-7 (ix)
-	ld	-9 (ix),a
-	jr	00127$
-00126$:
-	ld	a,-2 (ix)
-	ld	-10 (ix),a
-	ld	a,-1 (ix)
-	ld	-9 (ix),a
+	jr	C,00127$
+	ld	e, c
+	ld	d, b
 00127$:
-	ld	c,-10 (ix)
-	ld	b,-9 (ix)
+	inc	sp
+	inc	sp
+	push	de
 	jr	00111$
 00110$:
 ;fat.c:923: len = fat_cluster_size - file.in_cluster;
@@ -4490,28 +4376,29 @@ _fat_write_file:
 	ld	l,0 (iy)
 	ld	h,#0x00
 	ld	d,#0x00
-	ld	a,l
-	sub	a, e
-	ld	c,a
-	ld	a,h
-	sbc	a, d
-	ld	b,a
+	cp	a, a
+	sbc	hl, de
+	inc	sp
+	inc	sp
+	push	hl
 ;fat.c:924: if (len > slen)len = slen;
 	ld	a,6 (ix)
-	sub	a, c
+	sub	a, -7 (ix)
 	ld	a,7 (ix)
-	sbc	a, b
+	sbc	a, -6 (ix)
 	jr	NC,00111$
-	ld	c,-2 (ix)
-	ld	b,-1 (ix)
+	inc	sp
+	inc	sp
+	push	bc
 00111$:
 ;fat.c:928: resp = diskWrite(file.sector, src, len);
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	push	de
+	ld	c,4 (ix)
+	ld	b,5 (ix)
+	push	bc
 	pop	iy
 	ld	hl, (#(_file + 0x0004) + 0)
 	ld	de, (#(_file + 0x0004) + 2)
+	pop	bc
 	push	bc
 	push	bc
 	push	iy
@@ -4522,26 +4409,25 @@ _fat_write_file:
 	pop	af
 	pop	af
 	pop	af
-	pop	bc
 ;fat.c:929: if (resp)return resp;
-	ld	-11 (ix), l
+	ld	-5 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00113$
-	ld	l,-11 (ix)
+	ld	l,-5 (ix)
 	jp	00124$
 00113$:
 ;fat.c:931: file.in_cluster += len;
 	ld	hl, #(_file + 0x000f) + 0
 	ld	h,(hl)
-	ld	l,c
+	ld	l,-7 (ix)
 	ld	a,h
 	add	a, l
 	ld	d,a
 	ld	hl,#(_file + 0x000f)
 	ld	(hl),d
 ;fat.c:932: src += len * 512;
-	ld	a,c
+	ld	a,-7 (ix)
 	add	a, a
 	ld	l,a
 	ld	h,#0x00
@@ -4553,10 +4439,10 @@ _fat_write_file:
 	ld	5 (ix),a
 ;fat.c:933: slen -= len;
 	ld	a,6 (ix)
-	sub	a, c
+	sub	a, -7 (ix)
 	ld	6 (ix),a
 	ld	a,7 (ix)
-	sbc	a, b
+	sbc	a, -6 (ix)
 	ld	7 (ix),a
 ;fat.c:935: if (file.in_cluster == fat_cluster_size) {
 	ld	iy,#_fat_cluster_size
@@ -4572,11 +4458,11 @@ _fat_write_file:
 	call	_fat_get_next_cluster
 	pop	af
 ;fat.c:938: if (resp)return resp;
-	ld	-11 (ix), l
+	ld	-5 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00115$
-	ld	l,-11 (ix)
+	ld	l,-5 (ix)
 	jr	00124$
 00115$:
 ;fat.c:939: file.sector = fat_cluster_to_sector(file.cluster);
@@ -4592,36 +4478,36 @@ _fat_write_file:
 	ld	((_file + 0x0004)), bc
 	ld	((_file + 0x0004) + 2), de
 ;fat.c:940: if (resp)return resp;
-	ld	a,-11 (ix)
+	ld	a,-5 (ix)
 	or	a, a
 	jp	Z,00121$
-	ld	l,-11 (ix)
+	ld	l,-5 (ix)
 	jr	00124$
 00119$:
 ;fat.c:942: file.sector += len;
-	push	bc
 	ld	de,#(_file + 0x0004)
-	ld	hl, #0x0007
+	ld	hl, #0x0003
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
-	pop	bc
-	ld	hl,#0x0000
-	ld	a,-6 (ix)
-	add	a, c
-	ld	e,a
-	ld	a,-5 (ix)
-	adc	a, b
-	ld	d,a
+	ld	h,-7 (ix)
+	ld	l,-6 (ix)
+	ld	de,#0x0000
 	ld	a,-4 (ix)
-	adc	a, l
+	add	a, h
 	ld	c,a
 	ld	a,-3 (ix)
-	adc	a, h
+	adc	a, l
 	ld	b,a
-	ld	((_file + 0x0004)), de
-	ld	((_file + 0x0004) + 2), bc
+	ld	a,-2 (ix)
+	adc	a, e
+	ld	e,a
+	ld	a,-1 (ix)
+	adc	a, d
+	ld	d,a
+	ld	((_file + 0x0004)), bc
+	ld	((_file + 0x0004) + 2), de
 	jp	00121$
 00123$:
 ;fat.c:947: return 0;
@@ -4773,9 +4659,10 @@ _fat_clean_cluster:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-9
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	push	af
+	push	af
 ;fat.c:982: sector = fat_cluster_to_sector(cluster);
 	ld	l,6 (ix)
 	ld	h,7 (ix)
@@ -4812,36 +4699,38 @@ _fat_clean_cluster:
 	pop	af
 	inc	sp
 ;fat.c:986: while (clen--) {
-	ld	c,8 (ix)
-	ld	b,9 (ix)
+	ld	e,8 (ix)
+	ld	d,9 (ix)
 00104$:
-	ld	e,c
-	ld	h,b
-	dec	bc
-	ld	a,h
-	or	a,e
+	ld	h,e
+	ld	b,d
+	dec	de
+	ld	a,b
+	or	a,h
 	jr	Z,00106$
 ;fat.c:987: for (i = 0; i < fat_cluster_size; i++) {
-	ld	a,-8 (ix)
-	ld	-4 (ix),a
-	ld	a,-7 (ix)
-	ld	-3 (ix),a
-	ld	a,-6 (ix)
-	ld	-2 (ix),a
-	ld	a,-5 (ix)
-	ld	-1 (ix),a
-	ld	-9 (ix),#0x00
+	push	de
+	ld	hl, #6
+	add	hl, sp
+	ex	de, hl
+	ld	hl, #2
+	add	hl, sp
+	ld	bc, #4
+	ldir
+	pop	de
+	ld	b,#0x00
 00108$:
 	ld	hl,#_fat_cluster_size
-	ld	a,-9 (ix)
+	ld	a,b
 	sub	a, (hl)
 	jr	NC,00104$
 ;fat.c:988: resp = diskWrite(sector, fat_dat, 1);
-	ld	hl,(_fat_dat)
+	ld	iy,(_fat_dat)
 	push	bc
-	ld	de,#0x0001
 	push	de
+	ld	hl,#0x0001
 	push	hl
+	push	iy
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
 	push	hl
@@ -4853,6 +4742,7 @@ _fat_clean_cluster:
 	pop	af
 	pop	af
 	pop	af
+	pop	de
 	pop	bc
 ;fat.c:989: if (resp)return resp;
 	ld	a,l
@@ -4867,16 +4757,19 @@ _fat_clean_cluster:
 	jr	NZ,00127$
 	inc	-1 (ix)
 00127$:
-	ld	a,-4 (ix)
-	ld	-8 (ix),a
-	ld	a,-3 (ix)
-	ld	-7 (ix),a
-	ld	a,-2 (ix)
-	ld	-6 (ix),a
-	ld	a,-1 (ix)
-	ld	-5 (ix),a
+	push	de
+	push	bc
+	ld	hl, #4
+	add	hl, sp
+	ex	de, hl
+	ld	hl, #8
+	add	hl, sp
+	ld	bc, #4
+	ldir
+	pop	bc
+	pop	de
 ;fat.c:987: for (i = 0; i < fat_cluster_size; i++) {
-	inc	-9 (ix)
+	inc	b
 	jr	00108$
 00106$:
 ;fat.c:994: return 0;
@@ -4895,17 +4788,23 @@ _fat_make_hdr:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-7
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	push	af
+	dec	sp
 ;fat.c:1018: date = osGetDate();
+	push	de
 	call	_osGetDate
+	pop	de
+	ld	-4 (ix),l
+	ld	-3 (ix),h
 ;fat.c:1019: time = osGetTime();
-	push	hl
+	push	de
 	call	_osGetTime
 	pop	de
-	ld	-5 (ix),l
-	ld	-4 (ix),h
+	inc	sp
+	inc	sp
+	push	hl
 ;fat.c:1021: ptr = (u8 *) & fat_dat[(u16) rec_idx * 32];
 	ld	l,6 (ix)
 	ld	h,#0x00
@@ -4919,20 +4818,14 @@ _fat_make_hdr:
 	ld	iy,(_fat_dat)
 	add	iy, bc
 	push	iy
-	pop	af
-	ld	-6 (ix),a
-	push	iy
-	dec	sp
-	pop	af
-	inc	sp
-	ld	-7 (ix),a
+	pop	de
 ;fat.c:1023: for (i = 0; i < 11; i++)*ptr++ = name[i];
-	pop	bc
-	push	bc
-	ld	-3 (ix),#0x00
+	ld	c, e
+	ld	b, d
+	ld	-5 (ix),#0x00
 00103$:
 	ld	a,4 (ix)
-	add	a, -3 (ix)
+	add	a, -5 (ix)
 	ld	l,a
 	ld	a,5 (ix)
 	adc	a, #0x00
@@ -4940,30 +4833,27 @@ _fat_make_hdr:
 	ld	a,(hl)
 	ld	(bc),a
 	inc	bc
-	inc	-3 (ix)
-	ld	a,-3 (ix)
+	inc	-5 (ix)
+	ld	a,-5 (ix)
 	sub	a, #0x0B
 	jr	C,00103$
 ;fat.c:1024: *ptr++ = attrib;
 	ld	a,7 (ix)
 	ld	(bc),a
-	inc	bc
-	inc	sp
-	inc	sp
-	push	bc
+	ld	e, c
+	ld	d, b
+	inc	de
 ;fat.c:1025: for (i = 0; i < 8; i++)ptr++;
-	ld	l,#0x08
-	ld	a,-7 (ix)
-	ld	-2 (ix),a
-	ld	a,-6 (ix)
-	ld	-1 (ix),a
+	ld	h,#0x08
+	ld	-2 (ix),e
+	ld	-1 (ix),d
 00107$:
 	inc	-2 (ix)
 	jr	NZ,00124$
 	inc	-1 (ix)
 00124$:
-	dec	l
-	ld	a,l
+	dec	h
+	ld	a,h
 	or	a, a
 	jr	NZ,00107$
 ;fat.c:1027: *ptr++ = (entry >> 16) & 0xff;
@@ -4984,103 +4874,68 @@ _fat_make_hdr:
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
 	ld	(hl),b
-	ld	a,-2 (ix)
-	add	a, #0x01
-	ld	-7 (ix),a
-	ld	a,-1 (ix)
-	adc	a, #0x00
-	ld	-6 (ix),a
+	ld	e,-2 (ix)
+	ld	d,-1 (ix)
+	inc	de
 ;fat.c:1028: *ptr++ = (entry >> 24) & 0xff;
 	push	af
-	ld	b,8 (ix)
+	ld	l,8 (ix)
 	ld	h,9 (ix)
-	ld	l,10 (ix)
-	ld	c,11 (ix)
+	ld	c,10 (ix)
+	ld	b,11 (ix)
 	pop	af
 	ld	a,#0x18
 00127$:
-	srl	c
-	rr	l
+	srl	b
+	rr	c
 	rr	h
-	rr	b
+	rr	l
 	dec	a
 	jr	NZ,00127$
-	pop	hl
-	push	hl
-	ld	(hl),b
-	inc	-7 (ix)
-	jr	NZ,00129$
-	inc	-6 (ix)
-00129$:
+	ld	a,l
+	ld	(de),a
+	inc	de
 ;fat.c:1030: *ptr++ = time & 0xff; //time
-	ld	b,-5 (ix)
-	pop	hl
-	push	hl
-	ld	(hl),b
-	inc	-7 (ix)
-	jr	NZ,00130$
-	inc	-6 (ix)
-00130$:
+	ld	a, -7 (ix)
+	ld	(de),a
+	inc	de
 ;fat.c:1031: *ptr++ = time >> 8;
-	ld	b,-4 (ix)
-	pop	hl
-	push	hl
-	ld	(hl),b
-	inc	-7 (ix)
-	jr	NZ,00131$
-	inc	-6 (ix)
-00131$:
+	ld	a, -6 (ix)
+	ld	(de),a
+	inc	de
 ;fat.c:1033: *ptr++ = date & 0xff; //date
-	ld	b,e
-	pop	hl
-	push	hl
-	ld	(hl),b
-	inc	-7 (ix)
-	jr	NZ,00132$
-	inc	-6 (ix)
-00132$:
+	ld	a, -4 (ix)
+	ld	(de),a
+	inc	de
 ;fat.c:1034: *ptr++ = date >> 8;
-	pop	hl
-	push	hl
-	ld	(hl),d
-	inc	-7 (ix)
-	jr	NZ,00133$
-	inc	-6 (ix)
-00133$:
+	ld	a, -3 (ix)
+	ld	(de),a
+	inc	de
 ;fat.c:1036: *ptr++ = entry & 0xff;
-	ld	d,8 (ix)
-	pop	hl
-	push	hl
-	ld	(hl),d
-	inc	-7 (ix)
-	jr	NZ,00134$
-	inc	-6 (ix)
-00134$:
+	ld	a, 8 (ix)
+	ld	(de),a
+	inc	de
 ;fat.c:1037: *ptr++ = (entry >> 8) & 0xff;
 	push	af
-	ld	e,8 (ix)
-	ld	h,9 (ix)
-	ld	l,10 (ix)
-	ld	d,11 (ix)
+	ld	h,8 (ix)
+	ld	l,9 (ix)
+	ld	b,10 (ix)
+	ld	c,11 (ix)
 	pop	af
-	ld	b,#0x08
-00135$:
-	srl	d
+	ld	a,#0x08
+00129$:
+	srl	c
+	rr	b
 	rr	l
 	rr	h
-	rr	e
-	djnz	00135$
-	pop	hl
-	push	hl
-	ld	(hl),e
-	inc	-7 (ix)
-	jr	NZ,00137$
-	inc	-6 (ix)
-00137$:
+	dec	a
+	jr	NZ,00129$
+	ld	a,h
+	ld	(de),a
+	inc	de
 ;fat.c:1039: fat_int_to_bytes_le(size, ptr);
-	pop	hl
-	push	hl
-	push	hl
+	push	de
+	push	de
 	ld	l,14 (ix)
 	ld	h,15 (ix)
 	push	hl
@@ -5088,11 +4943,11 @@ _fat_make_hdr:
 	ld	h,13 (ix)
 	push	hl
 	call	_fat_int_to_bytes_le
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;fat.c:1041: return fat_cache_save_data();
+	pop	af
+	pop	af
+	pop	af
 	call	_fat_cache_save_data
+	pop	de
 	ld	sp,ix
 	pop	ix
 	ret
@@ -5109,7 +4964,7 @@ _fat_make_lfn:
 	push	af
 	push	af
 ;fat.c:1051: u8 mask = 0;
-	ld	-2 (ix),#0x00
+	ld	-4 (ix),#0x00
 ;fat.c:1053: dat_ptr = (u8 *) & fat_dat[(u16) rec_idx * 32];
 	ld	l,6 (ix)
 	ld	h,#0x00
@@ -5119,108 +4974,104 @@ _fat_make_lfn:
 	add	hl, hl
 	add	hl, hl
 	ex	de,hl
-	ld	a,(#_fat_dat + 0)
-	add	a, e
-	ld	c,a
-	ld	a,(#_fat_dat + 1)
-	adc	a, d
-	ld	b,a
+	ld	iy,(_fat_dat)
+	add	iy, de
+	push	iy
+	pop	de
 ;fat.c:1054: lfn_ptr = (u8 *) & name[lfn_idx * 13];
-	ld	e,7 (ix)
-	ld	d,#0x00
-	ld	l, e
-	ld	h, d
+	ld	c,7 (ix)
+	ld	b,#0x00
+	ld	l, c
+	ld	h, b
 	add	hl, hl
-	add	hl, de
+	add	hl, bc
 	add	hl, hl
 	add	hl, hl
-	add	hl, de
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	add	hl,de
-	ex	de,hl
-;fat.c:1056: sysMemSet(dat_ptr, 0, 32);
-	push	bc
+	add	hl, bc
+	ld	c,4 (ix)
+	ld	b,5 (ix)
+	add	hl,bc
+	push	hl
 	pop	iy
-	push	bc
+;fat.c:1056: sysMemSet(dat_ptr, 0, 32);
+	ld	c, e
+	ld	b, d
 	push	de
+	push	iy
 	ld	hl,#0x0020
 	push	hl
 	xor	a, a
 	push	af
 	inc	sp
-	push	iy
+	push	bc
 	call	_sysMemSet
 	pop	af
 	pop	af
 	inc	sp
+	pop	iy
 	pop	de
-	pop	bc
 ;fat.c:1058: for (i = 0; i < 13; i++) {
-	ld	-4 (ix),#0x00
+	ld	c,#0x00
 00107$:
 ;fat.c:1059: idx = lfn_char_struct[i];
-	ld	a,#<(_lfn_char_struct)
-	add	a, -4 (ix)
-	ld	l,a
-	ld	a,#>(_lfn_char_struct)
-	adc	a, #0x00
-	ld	h,a
+	ld	hl,#_lfn_char_struct
+	ld	b,#0x00
+	add	hl, bc
 	ld	a,(hl)
-	ld	-3 (ix),a
 ;fat.c:1060: dat_ptr[idx] = *lfn_ptr++ | mask;
-	push	hl
-	ld	l,-3 (ix)
-	ld	h,#0x00
-	push	hl
-	pop	iy
-	pop	hl
-	add	iy, bc
-	ld	a,(de)
-	inc	de
-	or	a, -2 (ix)
-	ld	-1 (ix), a
-	ld	0 (iy), a
+	ld	-3 (ix), a
+	add	a, e
+	ld	-2 (ix),a
+	ld	a,#0x00
+	adc	a, d
+	ld	-1 (ix),a
+	ld	a, 0 (iy)
+	inc	iy
+	or	a, -4 (ix)
+	ld	b,a
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	(hl),b
 ;fat.c:1061: dat_ptr[idx + 1] = mask;
 	ld	l,-3 (ix)
 	ld	h,#0x00
 	inc	hl
-	add	hl,bc
-	ld	a,-2 (ix)
+	add	hl,de
+	ld	a,-4 (ix)
 	ld	(hl),a
 ;fat.c:1062: if (dat_ptr[idx] == 0)mask = 0xff;
-	ld	a,-1 (ix)
+	ld	a,b
 	or	a, a
 	jr	NZ,00108$
-	ld	-2 (ix),#0xFF
+	ld	-4 (ix),#0xFF
 00108$:
 ;fat.c:1058: for (i = 0; i < 13; i++) {
-	inc	-4 (ix)
-	ld	a,-4 (ix)
+	inc	c
+	ld	a,c
 	sub	a, #0x0D
 	jr	C,00107$
 ;fat.c:1065: if (mask != 0 || *lfn_ptr == 0)mask = 0x40;
-	ld	a,-2 (ix)
+	ld	a,-4 (ix)
 	or	a, a
 	jr	NZ,00104$
-	ld	a,(de)
+	ld	a, 0 (iy)
 	or	a, a
 	jr	NZ,00105$
 00104$:
-	ld	-2 (ix),#0x40
+	ld	-4 (ix),#0x40
 00105$:
 ;fat.c:1067: dat_ptr[0x00] = (lfn_idx + 1) | mask;
 	ld	a,7 (ix)
 	inc	a
-	or	a, -2 (ix)
-	ld	(bc),a
+	or	a, -4 (ix)
+	ld	(de),a
 ;fat.c:1068: dat_ptr[0x0B] = 0x0F;
 	ld	hl,#0x000B
-	add	hl,bc
+	add	hl,de
 	ld	(hl),#0x0F
 ;fat.c:1069: dat_ptr[0x0D] = crc;
 	ld	hl,#0x000D
-	add	hl,bc
+	add	hl,de
 	ld	a,8 (ix)
 	ld	(hl),a
 	ld	sp,ix
@@ -5241,12 +5092,12 @@ _fat_next_dir_sector:
 	ld	sp,hl
 ;fat.c:1080: if (*sector == 0) {
 	ld	a,6 (ix)
-	ld	-10 (ix),a
+	ld	-2 (ix),a
 	ld	a,7 (ix)
-	ld	-9 (ix),a
-	ld	e,-10 (ix)
-	ld	d,-9 (ix)
-	ld	hl, #0x000B
+	ld	-1 (ix),a
+	ld	e,-2 (ix)
+	ld	d,-1 (ix)
+	ld	hl, #0x0005
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
@@ -5258,33 +5109,32 @@ _fat_next_dir_sector:
 	ld	e,4 (ix)
 	ld	d,5 (ix)
 ;fat.c:1080: if (*sector == 0) {
-	ld	a,-1 (ix)
-	or	a, -2 (ix)
-	or	a, -3 (ix)
-	or	a,-4 (ix)
+	ld	a,-7 (ix)
+	or	a, -8 (ix)
+	or	a, -9 (ix)
+	or	a,-10 (ix)
 	jr	NZ,00112$
 ;fat.c:1082: *in_clust = 0;
 	xor	a, a
 	ld	(bc),a
 ;fat.c:1083: *sector = fat_cluster_to_sector(*clust);
-	ld	hl, #0x000B
-	add	hl, sp
-	ex	de, hl
-	ld	bc, #0x0004
-	ldir
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
-	push	hl
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	push	hl
+	ex	de,hl
+	ld	e,(hl)
+	inc	hl
+	ld	d,(hl)
+	inc	hl
+	ld	c,(hl)
+	inc	hl
+	ld	b,(hl)
+	push	bc
+	push	de
 	call	_fat_cluster_to_sector
 	pop	af
 	pop	af
 	ld	c,l
 	ld	b,h
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	ld	(hl),c
 	inc	hl
 	ld	(hl),b
@@ -5297,33 +5147,33 @@ _fat_next_dir_sector:
 ;fat.c:1087: *in_clust = *in_clust + 1;
 	ld	a,(bc)
 	inc	a
-	ld	-4 (ix), a
+	ld	-10 (ix), a
 	ld	(bc),a
 ;fat.c:1088: *sector = *sector + 1;
 	push	de
 	push	bc
-	ld	e,-10 (ix)
-	ld	d,-9 (ix)
-	ld	hl, #0x000B
+	ld	e,-2 (ix)
+	ld	d,-1 (ix)
+	ld	hl, #0x000D
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
 	ldir
 	pop	bc
 	pop	de
-	inc	-8 (ix)
-	jr	NZ,00134$
-	inc	-7 (ix)
-	jr	NZ,00134$
 	inc	-6 (ix)
 	jr	NZ,00134$
 	inc	-5 (ix)
+	jr	NZ,00134$
+	inc	-4 (ix)
+	jr	NZ,00134$
+	inc	-3 (ix)
 00134$:
 	push	de
 	push	bc
-	ld	e,-10 (ix)
-	ld	d,-9 (ix)
-	ld	hl, #0x000B
+	ld	e,-2 (ix)
+	ld	d,-1 (ix)
+	ld	hl, #0x000D
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
@@ -5332,14 +5182,14 @@ _fat_next_dir_sector:
 ;fat.c:1090: if (*in_clust == fat_cluster_size) {
 	ld	iy,#_fat_cluster_size
 	ld	a,0 (iy)
-	sub	a, -4 (ix)
+	sub	a, -10 (ix)
 	jp	NZ,00113$
 ;fat.c:1091: *in_clust = 0;
 	xor	a, a
 	ld	(bc),a
 ;fat.c:1092: last_clust = *clust;
 	push	de
-	ld	hl, #0x0003
+	ld	hl, #0x0002
 	add	hl, sp
 	ex	de, hl
 	ld	bc, #0x0004
@@ -5352,11 +5202,11 @@ _fat_next_dir_sector:
 	pop	af
 	pop	de
 ;fat.c:1094: if (resp)return resp;
-	ld	-15 (ix), l
+	ld	-11 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00102$
-	ld	l,-15 (ix)
+	ld	l,-11 (ix)
 	jp	00114$
 00102$:
 ;fat.c:1096: if (*clust == FAT_END_VAL) {
@@ -5387,11 +5237,11 @@ _fat_next_dir_sector:
 	inc	sp
 	ld	hl,#0x0001
 	push	hl
-	ld	l,-12 (ix)
-	ld	h,-11 (ix)
+	ld	l,-13 (ix)
+	ld	h,-12 (ix)
 	push	hl
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	l,-15 (ix)
+	ld	h,-14 (ix)
 	push	hl
 	call	_fat_expand
 	pop	af
@@ -5400,16 +5250,16 @@ _fat_next_dir_sector:
 	inc	sp
 	pop	de
 ;fat.c:1098: if (resp)return resp;
-	ld	-15 (ix), l
+	ld	-11 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00104$
-	ld	l,-15 (ix)
+	ld	l,-11 (ix)
 	jr	00114$
 00104$:
 ;fat.c:1099: *clust = last_clust;
 	push	de
-	ld	hl, #0x0003
+	ld	hl, #0x0002
 	add	hl, sp
 	ld	bc, #0x0004
 	ldir
@@ -5421,11 +5271,11 @@ _fat_next_dir_sector:
 	pop	af
 	pop	de
 ;fat.c:1101: if (resp)return resp;
-	ld	-15 (ix), l
+	ld	-11 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00108$
-	ld	l,-15 (ix)
+	ld	l,-11 (ix)
 	jr	00114$
 00108$:
 ;fat.c:1104: *sector = fat_cluster_to_sector(*clust);
@@ -5442,21 +5292,21 @@ _fat_next_dir_sector:
 	call	_fat_cluster_to_sector
 	pop	af
 	pop	af
-	ld	c,l
-	ld	b,h
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
-	ld	(hl),c
-	inc	hl
+	ld	b,l
+	ld	c,h
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	ld	(hl),b
+	inc	hl
+	ld	(hl),c
 	inc	hl
 	ld	(hl),e
 	inc	hl
 	ld	(hl),d
 00113$:
 ;fat.c:1109: resp = fat_cache_read_dat(*sector);
-	ld	l,-10 (ix)
-	ld	h,-9 (ix)
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	ld	e,(hl)
 	inc	hl
 	ld	d,(hl)
@@ -5470,7 +5320,7 @@ _fat_next_dir_sector:
 	pop	af
 	pop	af
 ;fat.c:1112: return resp;
-	ld	-15 (ix), l
+	ld	-11 (ix), l
 00114$:
 	ld	sp,ix
 	pop	ix
@@ -5485,7 +5335,6 @@ _fat_make_dos_name:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	push	af
 ;fat.c:1121: sysMemCopy(lfn_name, dos_name, 8);
 	ld	hl,#0x0008
 	push	hl
@@ -5496,9 +5345,9 @@ _fat_make_dos_name:
 	ld	h,5 (ix)
 	push	hl
 	call	_sysMemCopy
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 ;fat.c:1123: dos_name[8] = (u8) ' ';
 	ld	a,6 (ix)
 	add	a, #0x08
@@ -5524,14 +5373,14 @@ _fat_make_dos_name:
 	ld	h,a
 	ld	(hl),#0x20
 ;fat.c:1126: dot = 0;
-	ld	c,#0x00
+	ld	d,#0x00
 ;fat.c:1128: for (i = 0; lfn_name[i] != 0; i++) {
-	ld	e,#0x00
+	ld	c,#0x00
 00115$:
 	ld	l,4 (ix)
 	ld	h,5 (ix)
-	ld	d,#0x00
-	add	hl, de
+	ld	b,#0x00
+	add	hl, bc
 	ld	h,(hl)
 	ld	a,h
 	or	a, a
@@ -5540,24 +5389,24 @@ _fat_make_dos_name:
 	ld	a,h
 	sub	a, #0x2E
 	jr	NZ,00116$
-	ld	c,e
+	ld	d,c
 00116$:
 ;fat.c:1128: for (i = 0; lfn_name[i] != 0; i++) {
-	inc	e
+	inc	c
 	jr	00115$
 00103$:
 ;fat.c:1132: if (dot != 0) {
-	ld	a,c
+	ld	a,d
 	or	a, a
 	jr	Z,00133$
 ;fat.c:1133: dot++;
-	inc	c
+	inc	d
 ;fat.c:1135: for (i = 0; i < 3; i++) {
-	ld	b,#0x00
+	ld	e,#0x00
 00117$:
 ;fat.c:1136: if (lfn_name[i] == 0)break;
 	ld	a,4 (ix)
-	add	a, b
+	add	a, e
 	ld	l,a
 	ld	a,5 (ix)
 	adc	a, #0x00
@@ -5566,29 +5415,26 @@ _fat_make_dos_name:
 	or	a, a
 	jr	Z,00133$
 ;fat.c:1137: dos_name[i + 8] = lfn_name[i + dot];
-	ld	e,b
-	ld	d,#0x00
-	ld	hl,#0x0008
-	add	hl,de
-	ld	a,6 (ix)
-	add	a, l
-	ld	-2 (ix),a
-	ld	a,7 (ix)
-	adc	a, h
-	ld	-1 (ix),a
-	ld	l,c
+	ld	c,e
+	ld	b,#0x00
+	ld	iy,#0x0008
+	add	iy,bc
+	push	bc
+	ld	c,6 (ix)
+	ld	b,7 (ix)
+	add	iy, bc
+	pop	bc
+	ld	l,d
 	ld	h,#0x00
-	add	hl,de
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	add	hl,de
+	add	hl,bc
+	ld	c,4 (ix)
+	ld	b,5 (ix)
+	add	hl,bc
 	ld	a,(hl)
-	pop	hl
-	push	hl
-	ld	(hl),a
+	ld	0 (iy), a
 ;fat.c:1135: for (i = 0; i < 3; i++) {
-	inc	b
-	ld	a,b
+	inc	e
+	ld	a,e
 	sub	a, #0x03
 	jr	C,00117$
 ;fat.c:1141: for (i = 0; i < 11; i++) {
@@ -5721,7 +5567,6 @@ _fat_make_dos_name:
 	sub	a, #0x0B
 	jr	C,00121$
 ;fat.c:1154: return crc;
-	ld	sp,ix
 	pop	ix
 	ret
 _fat_make_dos_name_end::
@@ -5734,19 +5579,19 @@ _fat_make_record:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-63
+	ld	hl,#-53
 	add	hl,sp
 	ld	sp,hl
 ;fat.c:1169: u8 crc = 0;
-	ld	-58 (ix),#0x00
+	ld	-49 (ix),#0x00
 ;fat.c:1178: name_ptr = name;
 	ld	a,4 (ix)
-	ld	-43 (ix),a
+	ld	-53 (ix),a
 	ld	a,5 (ix)
-	ld	-42 (ix),a
+	ld	-52 (ix),a
 ;fat.c:1179: while (*name != 0) {
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
+	pop	hl
+	push	hl
 00103$:
 	ld	a,(hl)
 	or	a, a
@@ -5754,22 +5599,23 @@ _fat_make_record:
 ;fat.c:1180: if (*name == (u8) '/')name_ptr = name;
 	sub	a, #0x2F
 	jr	NZ,00102$
-	ld	-43 (ix),l
-	ld	-42 (ix),h
+	inc	sp
+	inc	sp
+	push	hl
 00102$:
 ;fat.c:1181: name++;
 	inc	hl
 	jr	00103$
 00105$:
 ;fat.c:1183: if (*name_ptr == (u8) '/')name_ptr++;
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
+	pop	hl
+	push	hl
 	ld	a,(hl)
 	sub	a, #0x2F
 	jr	NZ,00107$
-	inc	-43 (ix)
+	inc	-53 (ix)
 	jr	NZ,00256$
-	inc	-42 (ix)
+	inc	-52 (ix)
 00256$:
 00107$:
 ;fat.c:1186: if (dir_entry < 2)dir_entry = 2;
@@ -5789,89 +5635,87 @@ _fat_make_record:
 	ld	9 (ix),a
 00109$:
 ;fat.c:1188: str_len = str_length(name_ptr);
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
+	pop	hl
+	push	hl
 	push	hl
 	call	_str_length
 	pop	af
 ;fat.c:1189: if (str_len < 11) {
-	ld	-44 (ix), l
+	ld	-48 (ix), l
 	ld	a, l
 	sub	a, #0x0B
 	jr	NC,00112$
 ;fat.c:1191: sysMemSet(new_dos_name, ' ', 11);
-	ld	hl,#0x0007
+	ld	hl,#0x0019
 	add	hl,sp
-	ld	c,l
-	ld	b,h
-	ld	e, c
-	ld	d, b
-	push	bc
+	ex	de,hl
+	ld	c, e
+	ld	b, d
+	push	de
 	ld	hl,#0x000B
 	push	hl
 	ld	a,#0x20
 	push	af
 	inc	sp
-	push	de
+	push	bc
 	call	_sysMemSet
 	pop	af
 	pop	af
 	inc	sp
-	pop	bc
+	pop	de
 ;fat.c:1192: new_dos_name[11] = 0;
 	ld	hl,#0x000B
-	add	hl,bc
+	add	hl,de
 	ld	(hl),#0x00
 ;fat.c:1193: for (i = 0; name_ptr[i] != 0; i++)new_dos_name[i] = name_ptr[i];
-	ld	e,#0x00
+	ld	c,#0x00
 00150$:
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
-	ld	d,#0x00
-	add	hl, de
+	pop	hl
+	push	hl
+	ld	b,#0x00
+	add	hl, bc
 	ld	a,(hl)
-	ld	-9 (ix), a
+	ld	-1 (ix), a
 	or	a, a
 	jr	Z,00110$
-	ld	l,e
+	ld	l,c
 	ld	h,#0x00
-	add	hl,bc
-	ld	a,-9 (ix)
+	add	hl,de
+	ld	a,-1 (ix)
 	ld	(hl),a
-	inc	e
+	inc	c
 	jr	00150$
 00110$:
 ;fat.c:1194: name_ptr = (u8 *) new_dos_name;
-	ld	-43 (ix),c
-	ld	-42 (ix),b
+	inc	sp
+	inc	sp
+	push	de
 ;fat.c:1195: str_len = 11;
-	ld	-44 (ix),#0x0B
+	ld	-48 (ix),#0x0B
 00112$:
 ;fat.c:1200: entry = 0;
 	xor	a, a
-	ld	-21 (ix),a
-	ld	-20 (ix),a
-	ld	-19 (ix),a
-	ld	-18 (ix),a
+	ld	-12 (ix),a
+	ld	-11 (ix),a
+	ld	-10 (ix),a
+	ld	-9 (ix),a
 ;fat.c:1202: clen = slen / fat_cluster_size;
-	ld	a,(#_fat_cluster_size + 0)
-	ld	-2 (ix),a
-	ld	-1 (ix),#0x00
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
-	push	hl
+	ld	hl,#_fat_cluster_size + 0
+	ld	e, (hl)
+	ld	d,#0x00
+	push	de
+	push	de
 	ld	l,10 (ix)
 	ld	h,11 (ix)
 	push	hl
 	call	__divuint_rrx_s
 	pop	af
 	pop	af
-	ld	-22 (ix),h
-	ld	-23 (ix),l
+	pop	de
+	ld	-34 (ix),l
+	ld	-33 (ix),h
 ;fat.c:1203: if (slen % fat_cluster_size != 0)clen++;
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
-	push	hl
+	push	de
 	ld	l,10 (ix)
 	ld	h,11 (ix)
 	push	hl
@@ -5881,53 +5725,49 @@ _fat_make_record:
 	ld	a,h
 	or	a,l
 	jr	Z,00114$
-	inc	-23 (ix)
+	inc	-34 (ix)
 	jr	NZ,00258$
-	inc	-22 (ix)
+	inc	-33 (ix)
 00258$:
 00114$:
 ;fat.c:1204: resp = fat_seek_free_cluster(&entry, clen);
-	ld	hl,#0x002A
+	ld	hl,#0x0029
 	add	hl,sp
-	ld	-2 (ix),l
-	ld	-1 (ix),h
-	ld	l,-23 (ix)
-	ld	h,-22 (ix)
-	push	hl
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+	ld	c,-34 (ix)
+	ld	b,-33 (ix)
+	push	bc
 	push	hl
 	call	_fat_seek_free_cluster
 	pop	af
 	pop	af
 ;fat.c:1205: if (resp)return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00116$
-	ld	l,-57 (ix)
+	ld	l,-31 (ix)
 	jp	00158$
 00116$:
 ;fat.c:1206: resp = fat_catch_clusters(entry, clen);
-	ld	l,-23 (ix)
-	ld	h,-22 (ix)
+	ld	l,-34 (ix)
+	ld	h,-33 (ix)
 	push	hl
-	ld	l,-19 (ix)
-	ld	h,-18 (ix)
+	ld	l,-10 (ix)
+	ld	h,-9 (ix)
 	push	hl
-	ld	l,-21 (ix)
-	ld	h,-20 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	push	hl
 	call	_fat_catch_clusters
 	pop	af
 	pop	af
 	pop	af
 ;fat.c:1207: if (resp)return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00118$
-	ld	l,-57 (ix)
+	ld	l,-31 (ix)
 	jp	00158$
 00118$:
 ;fat.c:1209: if (is_dir) {
@@ -5937,63 +5777,63 @@ _fat_make_record:
 ;fat.c:1210: resp = fat_clean_cluster(entry, 1);
 	ld	hl,#0x0001
 	push	hl
-	ld	l,-19 (ix)
-	ld	h,-18 (ix)
+	ld	l,-10 (ix)
+	ld	h,-9 (ix)
 	push	hl
-	ld	l,-21 (ix)
-	ld	h,-20 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	push	hl
 	call	_fat_clean_cluster
 	pop	af
 	pop	af
 	pop	af
 ;fat.c:1211: if (resp)return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00122$
-	ld	l,-57 (ix)
+	ld	l,-31 (ix)
 	jp	00158$
 00122$:
 ;fat.c:1215: len32 = 0;
-	ld	-30 (ix),#0x00
+	ld	-8 (ix),#0x00
 ;fat.c:1216: if (str_len == 11) {
-	ld	a,-44 (ix)
+	ld	a,-48 (ix)
 	sub	a, #0x0B
 	jr	NZ,00124$
 ;fat.c:1217: sysMemCopy(name_ptr, dos_name, 11);
-	ld	hl,#0x0016
+	ld	hl,#0x0006
 	add	hl,sp
 	ld	bc,#0x000B
 	push	bc
 	push	hl
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
+	ld	l,-53 (ix)
+	ld	h,-52 (ix)
 	push	hl
 	call	_sysMemCopy
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 00124$:
 ;fat.c:1219: if (str_len > 11) {
 	ld	a,#0x0B
-	sub	a, -44 (ix)
+	sub	a, -48 (ix)
 	jr	NC,00128$
 ;fat.c:1220: len32 = str_len / 13;
 	ld	a,#0x0D
 	push	af
 	inc	sp
-	ld	a,-44 (ix)
+	ld	a,-48 (ix)
 	push	af
 	inc	sp
 	call	__divuchar_rrx_s
 	pop	af
-	ld	-30 (ix),l
+	ld	-8 (ix),l
 ;fat.c:1221: if (str_len % 13 != 0)len32++;
 	ld	a,#0x0D
 	push	af
 	inc	sp
-	ld	a,-44 (ix)
+	ld	a,-48 (ix)
 	push	af
 	inc	sp
 	call	__moduchar_rrx_s
@@ -6001,23 +5841,23 @@ _fat_make_record:
 	ld	a,l
 	or	a, a
 	jr	Z,00126$
-	inc	-30 (ix)
+	inc	-8 (ix)
 00126$:
 ;fat.c:1223: crc = fat_make_dos_name(name_ptr, dos_name, fat_dir_size);
-	ld	hl,#0x0016
+	ld	hl,#0x0006
 	add	hl,sp
 	ex	de,hl
 	ld	hl,(_fat_dir_size)
 	push	hl
 	push	de
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
+	ld	l,-53 (ix)
+	ld	h,-52 (ix)
 	push	hl
 	call	_fat_make_dos_name
 	pop	af
 	pop	af
 	pop	af
-	ld	-58 (ix),l
+	ld	-49 (ix),l
 00128$:
 ;fat.c:1227: attrib = is_dir ? 0x10 : 0x20;
 	ld	a,12 (ix)
@@ -6028,202 +5868,181 @@ _fat_make_record:
 00160$:
 	ld	a,#0x20
 00161$:
-	ld	-59 (ix),a
+	ld	-36 (ix),a
 ;fat.c:1229: sector = 0;
 	xor	a, a
-	ld	-29 (ix),a
-	ld	-28 (ix),a
-	ld	-27 (ix),a
-	ld	-26 (ix),a
+	ld	-16 (ix),a
+	ld	-15 (ix),a
+	ld	-14 (ix),a
+	ld	-13 (ix),a
 ;fat.c:1230: ptr = (u8 *) & fat_dat[512 - 32];
 	ld	a,(#_fat_dat + 0)
 	add	a, #0xE0
-	ld	-62 (ix),a
+	ld	-30 (ix),a
 	ld	a,(#_fat_dat + 1)
 	adc	a, #0x01
-	ld	-61 (ix),a
+	ld	-29 (ix),a
 00154$:
 ;fat.c:1233: resp = fat_next_dir_sector(&dir_entry, &sector, &in_clust);
-	ld	hl,#0x0003
+	ld	hl,#0x0015
 	add	hl,sp
-	ld	-2 (ix),l
-	ld	-1 (ix),h
-	ld	a,-2 (ix)
-	ld	-11 (ix),a
-	ld	a,-1 (ix)
-	ld	-10 (ix),a
-	ld	hl,#0x0022
+	ld	-7 (ix),l
+	ld	-6 (ix),h
+	ld	c,l
+	ld	b,h
+	ld	hl,#0x0025
 	add	hl,sp
-	ld	-4 (ix),l
-	ld	-3 (ix),h
-	ld	a,-4 (ix)
-	ld	-15 (ix),a
-	ld	a,-3 (ix)
-	ld	-14 (ix),a
-	ld	hl,#0x0045
+	ld	-3 (ix),l
+	ld	-2 (ix),h
+	ex	de,hl
+	ld	hl,#0x003B
 	add	hl,sp
-	ld	-13 (ix),l
-	ld	-12 (ix),h
-	ld	a,-13 (ix)
-	ld	-17 (ix),a
-	ld	a,-12 (ix)
-	ld	-16 (ix),a
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	push	hl
-	ld	l,-15 (ix)
-	ld	h,-14 (ix)
-	push	hl
-	ld	l,-17 (ix)
-	ld	h,-16 (ix)
+	ld	-5 (ix),l
+	ld	-4 (ix),h
+	ld	l,-5 (ix)
+	ld	h,-4 (ix)
+	push	bc
+	push	de
 	push	hl
 	call	_fat_next_dir_sector
 	pop	af
 	pop	af
 	pop	af
 ;fat.c:1234: if (resp)return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00130$
-	ld	l,-57 (ix)
+	ld	l,-31 (ix)
 	jp	00158$
 00130$:
 ;fat.c:1236: if (*ptr != 0)continue;
-	ld	l,-62 (ix)
-	ld	h,-61 (ix)
+	ld	l,-30 (ix)
+	ld	h,-29 (ix)
 	ld	a,(hl)
-	ld	-17 (ix), a
 	or	a, a
 	jr	NZ,00154$
 ;fat.c:1238: for (rec_idx = 0; rec_idx < 512; rec_idx += 32) {
-	ld	-25 (ix),#0x00
-	ld	-24 (ix),#0x00
+	ld	-51 (ix),#0x00
+	ld	-50 (ix),#0x00
 00152$:
 ;fat.c:1239: if (fat_dat[rec_idx] == 0)break;
 	ld	iy,(_fat_dat)
-	ld	e,-25 (ix)
-	ld	d,-24 (ix)
+	ld	e,-51 (ix)
+	ld	d,-50 (ix)
 	add	iy, de
 	ld	a, 0 (iy)
 	or	a, a
 	jr	Z,00135$
 ;fat.c:1238: for (rec_idx = 0; rec_idx < 512; rec_idx += 32) {
-	ld	a,-25 (ix)
+	ld	a,-51 (ix)
 	add	a, #0x20
-	ld	-25 (ix),a
-	ld	a,-24 (ix)
+	ld	-51 (ix),a
+	ld	a,-50 (ix)
 	adc	a, #0x00
-	ld	-24 (ix), a
+	ld	-50 (ix), a
 	and	a, #0xFE
 	jr	Z,00152$
 00135$:
 ;fat.c:1241: if (rec_idx != 512)break;
-	ld	a,-25 (ix)
+	ld	a,-51 (ix)
 	or	a, a
 	jr	NZ,00262$
-	ld	a,-24 (ix)
+	ld	a,-50 (ix)
 	sub	a, #0x02
 	jp	Z,00154$
 00262$:
 ;fat.c:1245: rec_idx /= 32;
-	srl	-24 (ix)
-	rr	-25 (ix)
-	srl	-24 (ix)
-	rr	-25 (ix)
-	srl	-24 (ix)
-	rr	-25 (ix)
-	srl	-24 (ix)
-	rr	-25 (ix)
-	srl	-24 (ix)
-	rr	-25 (ix)
+	pop	bc
+	pop	de
+	push	de
+	push	bc
+	ld	b,#0x05
+00263$:
+	srl	d
+	rr	e
+	djnz	00263$
 ;fat.c:1246: for (i = 0; i < len32; i++) {
-	ld	a,-2 (ix)
-	ld	-17 (ix),a
-	ld	a,-1 (ix)
-	ld	-16 (ix),a
-	ld	a,-4 (ix)
-	ld	-15 (ix),a
-	ld	a,-3 (ix)
-	ld	-14 (ix),a
-	ld	-63 (ix),#0x00
+	ld	-35 (ix),#0x00
 00156$:
 ;fat.c:1248: fat_make_lfn(name_ptr, rec_idx, len32 - i - 1, crc);
-	ld	a,-25 (ix)
-	ld	-4 (ix),a
+	ld	-1 (ix),e
 ;fat.c:1246: for (i = 0; i < len32; i++) {
-	ld	a,-63 (ix)
-	sub	a, -30 (ix)
+	ld	a,-35 (ix)
+	sub	a, -8 (ix)
 	jr	NC,00146$
 ;fat.c:1248: fat_make_lfn(name_ptr, rec_idx, len32 - i - 1, crc);
-	ld	a,-30 (ix)
-	sub	a, -63 (ix)
-	ld	d,a
-	dec	d
-	ld	a,-58 (ix)
-	push	af
-	inc	sp
+	ld	a,-8 (ix)
+	sub	a, -35 (ix)
+	ld	b,a
+	dec	b
 	push	de
-	inc	sp
-	ld	a,-4 (ix)
+	ld	a,-49 (ix)
 	push	af
 	inc	sp
-	ld	l,-43 (ix)
-	ld	h,-42 (ix)
+	push	bc
+	inc	sp
+	ld	a,-1 (ix)
+	push	af
+	inc	sp
+	ld	l,-53 (ix)
+	ld	h,-52 (ix)
 	push	hl
 	call	_fat_make_lfn
 	pop	af
 	pop	af
 	inc	sp
+	pop	de
 ;fat.c:1249: rec_idx++;
-	inc	-25 (ix)
-	jr	NZ,00263$
-	inc	-24 (ix)
-00263$:
+	inc	de
 ;fat.c:1250: if (rec_idx == 16) {
-	ld	a,-25 (ix)
-	sub	a, #0x10
+	ld	a,e
+	sub	a,#0x10
 	jr	NZ,00157$
-	ld	a,-24 (ix)
-	or	a, a
+	or	a,d
 	jr	NZ,00157$
 ;fat.c:1251: rec_idx = 0;
-	ld	-25 (ix),#0x00
-	ld	-24 (ix),#0x00
+	ld	de,#0x0000
 ;fat.c:1252: resp = fat_cache_save_data();
+	push	de
 	call	_fat_cache_save_data
+	pop	de
 ;fat.c:1253: if (resp)return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00141$
-	ld	l,-57 (ix)
+	ld	l,-31 (ix)
 	jp	00158$
 00141$:
 ;fat.c:1254: resp = fat_next_dir_sector(&dir_entry, &sector, &in_clust);
-	ld	l,-17 (ix)
-	ld	h,-16 (ix)
-	ld	e,-15 (ix)
-	ld	d,-14 (ix)
-	ld	c,-13 (ix)
-	ld	b,-12 (ix)
-	push	hl
+	ld	c,-7 (ix)
+	ld	b,-6 (ix)
+	push	bc
+	pop	iy
+	ld	l,-3 (ix)
+	ld	h,-2 (ix)
+	ld	c,-5 (ix)
+	ld	b,-4 (ix)
 	push	de
+	push	iy
+	push	hl
 	push	bc
 	call	_fat_next_dir_sector
 	pop	af
 	pop	af
 	pop	af
+	pop	de
 ;fat.c:1255: if (resp)return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00157$
-	ld	l,-57 (ix)
-	jp	00158$
+	ld	l,-31 (ix)
+	jr	00158$
 00157$:
 ;fat.c:1246: for (i = 0; i < len32; i++) {
-	inc	-63 (ix)
+	inc	-35 (ix)
 	jp	00156$
 00146$:
 ;fat.c:1259: if (is_dir)slen = 0;
@@ -6234,49 +6053,37 @@ _fat_make_record:
 	ld	11 (ix),#0x00
 00148$:
 ;fat.c:1260: resp = fat_make_hdr(dos_name, rec_idx, attrib, entry, (u32) slen * 512);
-	ld	a,10 (ix)
-	ld	-8 (ix),a
-	ld	a,11 (ix)
-	ld	-7 (ix),a
-	ld	-6 (ix),#0x00
-	ld	-5 (ix),#0x00
-	push	af
-	pop	af
-	ld	b,#0x09
+	ld	e,10 (ix)
+	ld	d,11 (ix)
+	ld	bc,#0x0000
+	ld	a,#0x09
 00266$:
-	sla	-8 (ix)
-	rl	-7 (ix)
-	rl	-6 (ix)
-	rl	-5 (ix)
-	djnz	00266$
-	ld	hl,#0x0016
-	add	hl,sp
-	ld	-17 (ix),l
-	ld	-16 (ix),h
-	ld	l,-6 (ix)
-	ld	h,-5 (ix)
+	sla	e
+	rl	d
+	rl	c
+	rl	b
+	dec	a
+	jr	NZ,00266$
+	ld	iy,#0x0006
+	add	iy,sp
+	push	bc
+	push	de
+	ld	l,-10 (ix)
+	ld	h,-9 (ix)
 	push	hl
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	push	hl
-	ld	l,-19 (ix)
-	ld	h,-18 (ix)
+	ld	h,-36 (ix)
+	ld	l,-1 (ix)
 	push	hl
-	ld	l,-21 (ix)
-	ld	h,-20 (ix)
-	push	hl
-	ld	h,-59 (ix)
-	ld	l,-4 (ix)
-	push	hl
-	ld	l,-17 (ix)
-	ld	h,-16 (ix)
-	push	hl
+	push	iy
 	call	_fat_make_hdr
 	ld	iy,#0x000C
 	add	iy,sp
 	ld	sp,iy
 ;fat.c:1263: return resp;
-	ld	-57 (ix), l
+	ld	-31 (ix), l
 00158$:
 	ld	sp,ix
 	pop	ix
@@ -6291,9 +6098,9 @@ _fat_make_dir:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-5
-	add	hl,sp
-	ld	sp,hl
+	push	af
+	push	af
+	dec	sp
 ;fat.c:1276: resp = fat_seek_record(name, rec, &root, 1);
 	ld	hl,#0x0000
 	add	hl,sp

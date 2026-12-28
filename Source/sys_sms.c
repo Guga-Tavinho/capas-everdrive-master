@@ -299,13 +299,17 @@ void gAppendChar(u8 str) {
     gfx_buff[g_ptr++] = str | (g_current_pal << 8);
 }
 
+#if 0 //sem uso
 void gCopyActiveToRam(u16 *buff) {
     buff;
 }
+#endif
 
+#if 0 //sem uso
 void gCopyRamToBack(u16 *buff) {
     buff;
 }
+#endif
 
 void guiPrintError(u8 code) {
 
@@ -362,7 +366,6 @@ u8 guiDrawBrowser(u8 full_repaint, u16 selector) {
     i = fat_dir_size / SYS_BR_ROWS;
     if (fat_dir_size % SYS_BR_ROWS != 0)i++;
     gAppendNum(i);
-    gDrawString("Instagram: @tavinho.games", 1, y + 1);
     y += 2;
 
     resp = 0;
@@ -657,6 +660,7 @@ u8 guiDrawMenu(u8 *str[], u16 def_select) {
     u16 h;
     u16 selector = def_select;
     u16 items = 0;
+    u8 passo = 2;
 
     while (str[items] != 0)items++;
     items--;
@@ -668,7 +672,13 @@ u8 guiDrawMenu(u8 *str[], u16 def_select) {
         if (h > w)w = h;
     }
 
-    h = items * 2 + 1;
+    h = items;
+    if (h > 9) {
+        passo = 1; //lista grande: sem linha vazia entre os itens, cabem 18
+    } else {
+        h += h;
+    }
+    h++;
     x = (gScreenW() - w) / 2;
     y = (gScreenH() - h) / 2 - 1;
 
@@ -678,8 +688,10 @@ u8 guiDrawMenu(u8 *str[], u16 def_select) {
     gSetPal(3);
     gDrawStringCx(str[0], y - 1);
 
+    y += 2;
     for (;;) {
 
+        w = y;
         for (i = 0; i < items; i++) {
 
             if (selector == i) {
@@ -687,7 +699,8 @@ u8 guiDrawMenu(u8 *str[], u16 def_select) {
             } else {
                 gSetPal(0);
             }
-            gDrawStringCx(str[i + 1], i * 2 + 2 + y);
+            gDrawStringCx(str[i + 1], w);
+            w += passo;
         }
 
         gRepaint();
@@ -724,134 +737,17 @@ void guiDrawForm(u16 x, u16 y, u16 w, u16 h) {
 
 }
 
-u8 guiHexView(FatFullRecord *rec) {
-
-    u8 buff[512];
-    u8 str_buff[33];
-    u16 resp;
-    u32 sector;
-    u32 ptr = 0;
-
-    u16 *ptr16;
-    u8 *ptr8;
-    u32 size;
-    u16 i;
-    u16 x = 0;
-    u16 y = 2;
-    u32 old_sec = 0;
-    u16 repaint = 1;
-    u16 u;
-    u16 timer = 0;
-    //u16 key_lock = 0;
-    //u16 txt_y = y + 17;
-
-    gCleanScreen();
-    gSetPal(0);
-
-
-
-    sector = fat_cluster_to_sector(rec->data_clsut);
-    size = rec->size;
-    str_buff[32] = 0;
-
-    if (size % 512 != 0)size = size / 512 * 512 + 512;
-
-    for (;;) {
-
-        if (old_sec != sector + ptr / 512) {
-            old_sec = sector + ptr / 512;
-            resp = diskReadToRam(old_sec, buff, 1);
-            //resp = diskRead(old_sec, buff, 1);
-            if (resp)return resp;
-        }
-
-
-        if (repaint) {
-            //gLockRepaint(1);
-            gSetPal(4);
-            gDrawString("Offset: ", x, y - 1);
-            gAppendHex32(ptr);
-
-            ptr16 = (u16*) & buff[ptr % 512];
-            for (i = 0; i < 16; i++) {
-
-                //gSetPal(2);
-                // gDrawHex16(ptr + i * 16, x, y + i);
-                // gAppendString(":");
-                //gDrawString("", i * 16, y + i);
-                gSetXY(x, y + i);
-                for (u = 0; u < 4; u++) {
-                    gSetPal(2);
-                    gAppendHex16SW(*ptr16++);
-                    gSetPal(0);
-                    gAppendHex16SW(*ptr16++);
-                }
-
-
-
-            }
-            gSetPal(0);
-            gDrawString("--------------------------------", x, y + 16);
-
-            ptr8 = (u8*) & buff[ptr % 512];
-            for (i = 0; i < 8; i++) {
-
-                gSetPal(0);
-                for (u = 0; u < 32; u++) {
-                    str_buff[u] = *ptr8++;
-                    if (str_buff[u] == 0)str_buff[u] = ' ';
-                }
-
-                gDrawString(str_buff, x, y + i + 17);
-
-            }
-
-            repaint = 0;
-
-        }
-
-
-
-        gRepaint();
-        //osJoyWait();
-        sysJoyRead();
-        while (joy != 0 && timer < 40) {
-            timer++;
-            sysJoyRead();
-        }
-        while (joy == 0) {
-            timer = 0;
-            sysJoyRead();
-        }
-
-        if (timer >= 20)timer -= 3;
-
-        if ((joy & JOY_A))return 0;
-
-        if ((joy & JOY_U)) {
-            ptr = ptr == 0 ? size - 256 : ptr - 256;
-            repaint = 1;
-        }
-
-        if ((joy & JOY_D)) {
-            ptr = ptr + 256 >= size ? 0 : ptr + 256;
-            repaint = 1;
-        }
-
-    }
-
-
-
-}
 
 u8 guiGetMaxRows() {
     return SYS_BR_ROWS;
 }
 
+#if 0 //sem uso
 u8 sysGetRomRegion(u8 *rom_hdr) {
     rom_hdr;
     return 0;
 }
+#endif
 
 u8 gScreenW() {
     return G_SCREEN_W;

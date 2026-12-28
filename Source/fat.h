@@ -13,6 +13,7 @@
 #define FAT_TYPE_16 1
 #define FAT_TYPE_32 2
 #define FAT_END_VAL 0x0fffffff
+#define FAT_END_MIN 0x0ffffff8 //daqui para cima e fim da cadeia
 
 typedef struct {
     u8 name[212];

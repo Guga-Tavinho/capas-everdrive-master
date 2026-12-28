@@ -1,7 +1,7 @@
 ;--------------------------------------------------------
 ; File Created by SDCC : free open source ANSI-C Compiler
 ; Version 3.3.0 #8604 (May 11 2013) (MINGW64)
-; This file was generated Wed Jun 10 08:26:36 2026
+; This file was generated Mon Dec 28 01:15:06 2026
 ;--------------------------------------------------------
 	.module disk
 	.optsdcc -mz80
@@ -75,72 +75,53 @@ _diskCrc7:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-10
-	add	hl,sp
-	ld	sp,hl
+	dec	sp
 ;disk.c:40: u16 crc = 0;
-	ld	-7 (ix),#0x00
-	ld	-6 (ix),#0x00
+	ld	bc,#0x0000
 ;disk.c:43: while (len--) {
-	ld	a,4 (ix)
-	ld	-3 (ix),a
-	ld	a,5 (ix)
-	ld	-2 (ix),a
-	ld	-10 (ix),#0x05
+	ld	l,4 (ix)
+	ld	h,5 (ix)
+	ld	-1 (ix),#0x05
 00106$:
-	ld	a,-10 (ix)
-	ld	-1 (ix),a
-	dec	-10 (ix)
-	ld	a,-1 (ix)
+	ld	d,-1 (ix)
+	dec	-1 (ix)
+	ld	a,d
 	or	a, a
 	jr	Z,00108$
 ;disk.c:44: crc ^= *buff++;
-	ld	l,-3 (ix)
-	ld	h,-2 (ix)
-	ld	a,(hl)
-	ld	-1 (ix),a
-	inc	-3 (ix)
-	jr	NZ,00128$
-	inc	-2 (ix)
-00128$:
-	ld	a,-1 (ix)
-	ld	-5 (ix),a
-	ld	-4 (ix),#0x00
-	ld	a,-7 (ix)
-	xor	a, -5 (ix)
-	ld	-7 (ix),a
-	ld	a,-6 (ix)
-	xor	a, -4 (ix)
-	ld	-6 (ix),a
+	ld	d,(hl)
+	inc	hl
+	ld	e,#0x00
+	ld	a,c
+	xor	a, d
+	ld	c,a
+	ld	a,b
+	xor	a, e
+	ld	b,a
 ;disk.c:46: do {
-	ld	-9 (ix),#0x08
-	ld	-8 (ix),#0x00
+	ld	de,#0x0008
 00103$:
 ;disk.c:47: crc <<= 1;
-	sla	-7 (ix)
-	rl	-6 (ix)
+	sla	c
+	rl	b
 ;disk.c:48: if (crc & (1 << 8)) crc ^= 0x12;
-	bit	0, -6 (ix)
+	bit	0, b
 	jr	Z,00104$
-	ld	a,-7 (ix)
+	ld	a,c
 	xor	a, #0x12
-	ld	-7 (ix),a
+	ld	c,a
 00104$:
 ;disk.c:49: } while (--a);
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
-	dec	hl
-	ld	-9 (ix),l
-	ld	-8 (ix), h
-	ld	a, h
-	or	a,-9 (ix)
+	dec	de
+	ld	a,d
+	or	a,e
 	jr	NZ,00103$
 	jr	00106$
 00108$:
 ;disk.c:51: return (crc & 0xfe);
-	ld	l,-7 (ix)
+	ld	l,c
 	res	0, l
-	ld	sp,ix
+	inc	sp
 	pop	ix
 	ret
 _diskCrc7_end::
@@ -153,47 +134,17 @@ _diskCmd:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-20
+	ld	hl,#-18
 	add	hl,sp
 	ld	sp,hl
 ;disk.c:61: buff[0] = cmd;
-	ld	hl,#0x0000
+	ld	hl,#0x0001
 	add	hl,sp
-	ex	de,hl
 	ld	a,4 (ix)
-	ld	(de),a
-;disk.c:62: buff[1] = (arg >> 24) & 0xff;
-	ld	l, e
-	ld	h, d
-	inc	hl
-	push	af
-	ld	a,5 (ix)
-	ld	-4 (ix),a
-	ld	a,6 (ix)
-	ld	-3 (ix),a
-	ld	a,7 (ix)
-	ld	-2 (ix),a
-	ld	a,8 (ix)
-	ld	-1 (ix),a
-	pop	af
-	ld	b,#0x18
-00115$:
-	srl	-1 (ix)
-	rr	-2 (ix)
-	rr	-3 (ix)
-	rr	-4 (ix)
-	djnz	00115$
-	ld	a,-4 (ix)
-	ld	-8 (ix),a
-	ld	-7 (ix),#0x00
-	ld	-6 (ix),#0x00
-	ld	-5 (ix),#0x00
-	ld	a,-8 (ix)
 	ld	(hl),a
-;disk.c:63: buff[2] = (arg >> 16) & 0xff;
-	push	de
+;disk.c:62: buff[1] = (arg >> 24) & 0xff;
+	push	hl
 	pop	iy
-	inc	iy
 	inc	iy
 	push	af
 	ld	a,5 (ix)
@@ -205,20 +156,20 @@ _diskCmd:
 	ld	a,8 (ix)
 	ld	-5 (ix),a
 	pop	af
-	ld	b,#0x10
-00117$:
+	ld	b,#0x18
+00115$:
 	srl	-5 (ix)
 	rr	-6 (ix)
 	rr	-7 (ix)
 	rr	-8 (ix)
-	djnz	00117$
-	ld	l,-8 (ix)
-	ld	0 (iy), l
-;disk.c:64: buff[3] = (arg >> 8) & 0xff;
-	ld	hl,#0x0003
-	add	hl,de
-	ld	-14 (ix),l
-	ld	-13 (ix),h
+	djnz	00115$
+	ld	d,-8 (ix)
+	ld	0 (iy), d
+;disk.c:63: buff[2] = (arg >> 16) & 0xff;
+	push	hl
+	pop	iy
+	inc	iy
+	inc	iy
 	push	af
 	ld	a,5 (ix)
 	ld	-12 (ix),a
@@ -229,31 +180,56 @@ _diskCmd:
 	ld	a,8 (ix)
 	ld	-9 (ix),a
 	pop	af
-	ld	b,#0x08
-00119$:
+	ld	b,#0x10
+00117$:
 	srl	-9 (ix)
 	rr	-10 (ix)
 	rr	-11 (ix)
 	rr	-12 (ix)
+	djnz	00117$
+	ld	d,-12 (ix)
+	ld	0 (iy), d
+;disk.c:64: buff[3] = (arg >> 8) & 0xff;
+	push	hl
+	pop	iy
+	inc	iy
+	inc	iy
+	inc	iy
+	push	af
+	ld	a,5 (ix)
+	ld	-4 (ix),a
+	ld	a,6 (ix)
+	ld	-3 (ix),a
+	ld	a,7 (ix)
+	ld	-2 (ix),a
+	ld	a,8 (ix)
+	ld	-1 (ix),a
+	pop	af
+	ld	b,#0x08
+00119$:
+	srl	-1 (ix)
+	rr	-2 (ix)
+	rr	-3 (ix)
+	rr	-4 (ix)
 	djnz	00119$
-	ld	b,-12 (ix)
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
-	ld	(hl),b
+	ld	d,-4 (ix)
+	ld	0 (iy), d
 ;disk.c:65: buff[4] = (arg >> 0) & 0xff;
 	ld	iy,#0x0004
+	ld	e, l
+	ld	d, h
 	add	iy, de
 	push	af
-	ld	l,5 (ix)
+	ld	e,5 (ix)
 	pop	af
-	ld	0 (iy), l
+	ld	0 (iy), e
 ;disk.c:66: crc = diskCrc7(buff) | 1;
-	push	de
+	push	hl
 	call	_diskCrc7
 	pop	af
 	ld	a,l
 	set	0, a
-	ld	-15 (ix),a
+	ld	-18 (ix),a
 ;disk.c:68: bi_ss_on();
 	call	_bi_ss_on
 ;disk.c:69: bi_spi(0xff);
@@ -269,19 +245,19 @@ _diskCmd:
 	call	_bi_spi
 	inc	sp
 ;disk.c:71: bi_spi(arg >> 24);
-	ld	h,-4 (ix)
-	push	hl
-	inc	sp
-	call	_bi_spi
-	inc	sp
-;disk.c:72: bi_spi(arg >> 16);
 	ld	h,-8 (ix)
 	push	hl
 	inc	sp
 	call	_bi_spi
 	inc	sp
-;disk.c:73: bi_spi(arg >> 8);
+;disk.c:72: bi_spi(arg >> 16);
 	ld	h,-12 (ix)
+	push	hl
+	inc	sp
+	call	_bi_spi
+	inc	sp
+;disk.c:73: bi_spi(arg >> 8);
+	ld	h,-4 (ix)
 	push	hl
 	inc	sp
 	call	_bi_spi
@@ -293,7 +269,7 @@ _diskCmd:
 	call	_bi_spi
 	inc	sp
 ;disk.c:75: bi_spi(crc);
-	ld	a,-15 (ix)
+	ld	a,-18 (ix)
 	push	af
 	inc	sp
 	call	_bi_spi
@@ -370,19 +346,18 @@ _diskCmdFast:
 	push	af
 	ld	iy,#5
 	add	iy,sp
-	ld	l,0 (iy)
-	ld	h,1 (iy)
-	ld	e,2 (iy)
-	ld	d,3 (iy)
+	ld	h,0 (iy)
+	ld	l,1 (iy)
+	ld	d,2 (iy)
+	ld	e,3 (iy)
 	pop	af
 	ld	b,#0x18
 00115$:
-	srl	d
-	rr	e
-	rr	h
+	srl	e
+	rr	d
 	rr	l
+	rr	h
 	djnz	00115$
-	ld	h,l
 	push	hl
 	inc	sp
 	call	_bi_spi_qq
@@ -391,19 +366,18 @@ _diskCmdFast:
 	push	af
 	ld	iy,#5
 	add	iy,sp
-	ld	l,0 (iy)
-	ld	h,1 (iy)
-	ld	e,2 (iy)
-	ld	d,3 (iy)
+	ld	h,0 (iy)
+	ld	l,1 (iy)
+	ld	d,2 (iy)
+	ld	e,3 (iy)
 	pop	af
 	ld	b,#0x10
 00117$:
-	srl	d
-	rr	e
-	rr	h
+	srl	e
+	rr	d
 	rr	l
+	rr	h
 	djnz	00117$
-	ld	h,l
 	push	hl
 	inc	sp
 	call	_bi_spi_qq
@@ -412,19 +386,18 @@ _diskCmdFast:
 	push	af
 	ld	iy,#5
 	add	iy,sp
-	ld	l,0 (iy)
-	ld	h,1 (iy)
-	ld	e,2 (iy)
-	ld	d,3 (iy)
+	ld	h,0 (iy)
+	ld	l,1 (iy)
+	ld	d,2 (iy)
+	ld	e,3 (iy)
 	pop	af
 	ld	b,#0x08
 00119$:
-	srl	d
-	rr	e
-	rr	h
+	srl	e
+	rr	d
 	rr	l
+	rr	h
 	djnz	00119$
-	ld	h,l
 	push	hl
 	inc	sp
 	call	_bi_spi_qq
@@ -470,13 +443,13 @@ _diskCmdFast:
 	inc	sp
 	pop	de
 ;disk.c:110: if (i++ == WAIT_LEN)break;
-	ld	c,e
-	ld	h,d
+	ld	h,e
+	ld	b,d
 	inc	de
-	ld	a,c
+	ld	a,h
 	or	a, a
 	jr	NZ,00103$
-	ld	a,h
+	ld	a,b
 	sub	a, #0x08
 	jr	NZ,00103$
 00105$:
@@ -534,12 +507,12 @@ _diskInit:
 	call	_diskStop
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;disk.c:150: if (resp)return resp;
-	ld	a,e
+	ld	a,d
 	or	a, a
 	jr	Z,00103$
-	ld	l,e
+	ld	l,d
 	jp	00158$
 00103$:
 ;disk.c:152: resp = diskCmd(CMD8, 0x1aa);
@@ -556,7 +529,7 @@ _diskInit:
 	pop	af
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;disk.c:153: for (i = 0; i < 5; i++)bi_spi(0xff);
 	ld	hl,#0x0000
 00152$:
@@ -576,14 +549,14 @@ _diskInit:
 	sbc	a, #0x00
 	jr	C,00152$
 ;disk.c:154: if (resp == 0xff)return DISK_ERR_INIT + 1;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00106$
 	ld	l,#0xC1
 	jp	00158$
 00106$:
 ;disk.c:155: if (resp != 5)bi_card_type |= SD_V2;
-	ld	a,e
+	ld	a,d
 	sub	a, #0x05
 	jr	Z,00108$
 	ld	a,(#_bi_card_type + 0)
@@ -616,16 +589,16 @@ _diskInit:
 	inc	sp
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;disk.c:163: if (resp == 0xff)return DISK_ERR_INIT + 2;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00110$
 	ld	l,#0xC2
 	jp	00158$
 00110$:
 ;disk.c:164: if (resp != 1)continue;
-	ld	a,e
+	ld	a,d
 	dec	a
 	jr	NZ,00117$
 ;disk.c:166: resp = diskCmd(CMD41, 0x40300000);
@@ -644,16 +617,16 @@ _diskInit:
 	inc	sp
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;disk.c:167: if (resp == 0xff)return DISK_ERR_INIT + 3;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00114$
 	ld	l,#0xC3
 	jp	00158$
 00114$:
 ;disk.c:168: if (resp != 0)continue;
-	ld	a,e
+	ld	a,d
 	or	a, a
 	jr	Z,00118$
 ;disk.c:170: break;
@@ -691,9 +664,9 @@ _diskInit:
 	pop	af
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;disk.c:175: if (resp == 0xff)return DISK_ERR_INIT + 5;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00122$
 	ld	l,#0xC5
@@ -708,7 +681,7 @@ _diskInit:
 	call	_bi_spi
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;disk.c:178: for (i = 0; i < 3; i++)bi_spi(0xff);
 	ld	hl,#0x0000
 00155$:
@@ -728,7 +701,7 @@ _diskInit:
 	sbc	a, #0x00
 	jr	C,00155$
 ;disk.c:179: if ((resp & 0x40))bi_card_type |= 1;
-	bit	6, e
+	bit	6, d
 	jp	Z,00149$
 	ld	a,(#_bi_card_type + 0)
 	set	0, a
@@ -749,9 +722,9 @@ _diskInit:
 	pop	af
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;disk.c:187: if (resp == 0xff)return DISK_ERR_INIT + 6;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00127$
 	ld	l,#0xC6
@@ -771,9 +744,9 @@ _diskInit:
 	pop	af
 	inc	sp
 	pop	de
-	ld	e,l
+	ld	d,l
 ;disk.c:189: if (resp == 0xff)return DISK_ERR_INIT + 7;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00129$
 	ld	l,#0xC7
@@ -785,7 +758,7 @@ _diskInit:
 	ld	bc,#0x0000
 00157$:
 ;disk.c:193: if (resp < 1) {
-	ld	a,e
+	ld	a,d
 	sub	a, #0x01
 	jr	NC,00141$
 ;disk.c:195: resp = diskCmd(CMD55, 0);
@@ -804,16 +777,16 @@ _diskInit:
 	inc	sp
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;disk.c:196: if (resp == 0xff)return DISK_ERR_INIT + 8;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00131$
 	ld	l,#0xC8
 	jp	00158$
 00131$:
 ;disk.c:197: if (resp != 1)continue;
-	ld	a,e
+	ld	a,d
 	dec	a
 	jr	NZ,00143$
 ;disk.c:199: resp = diskCmd(CMD41, 0);
@@ -832,16 +805,16 @@ _diskInit:
 	inc	sp
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;disk.c:200: if (resp == 0xff)return DISK_ERR_INIT + 9;
-	ld	a,e
+	ld	a,d
 	inc	a
 	jr	NZ,00135$
 	ld	l,#0xC9
 	jr	00158$
 00135$:
 ;disk.c:201: if (resp != 0)continue;
-	ld	a,e
+	ld	a,d
 	or	a, a
 	jr	Z,00144$
 	jr	00143$
@@ -862,9 +835,9 @@ _diskInit:
 	inc	sp
 	pop	de
 	pop	bc
-	ld	e,l
+	ld	d,l
 ;disk.c:206: if (resp != 0)continue;
-	ld	a,e
+	ld	a,d
 	or	a, a
 	jr	Z,00144$
 ;disk.c:209: break;
@@ -905,7 +878,7 @@ _diskInit:
 ;disk.c:221: return 0;
 	ld	l,#0x00
 00158$:
-	ld	sp,ix
+	pop	af
 	pop	ix
 	ret
 _diskInit_end::

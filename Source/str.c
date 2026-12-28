@@ -91,22 +91,27 @@ void str_append_hex8(u8 num, u8 *dst) {
 
 }
 
+#if 0 //sem uso
 void str_append_hex16(u16 num, u8 *dst) {
 
     str_append_hex8(num >> 8, dst);
     str_append_hex8(num & 0xff, dst);
 }
+#endif
 
 #ifndef SYS_GBX
 
+#if 0 //sem uso, desligada para liberar espaco na rom
 void str_append_hex32(u32 num, u8 *dst) {
 
     str_append_hex16(num >> 16, dst);
     str_append_hex16(num & 0xffff, dst);
 }
+#endif
 
 
 
+#if 0 //sem uso, desligada para liberar espaco na rom
 u8 str_contains(u8 *target, u8 *str) {
 
     u16 targ_len = str_length(target);
@@ -128,8 +133,10 @@ u8 str_contains(u8 *target, u8 *str) {
     return 1;
 
 }
+#endif
 
 
+#if 0 //sem uso
 void str_append_num(u32 num, u8 *dst) {
 
     u16 i;
@@ -147,5 +154,6 @@ void str_append_num(u32 num, u8 *dst) {
     str_append(dst, str);
 
 }
+#endif
 
 #endif

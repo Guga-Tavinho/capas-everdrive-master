@@ -1,7 +1,7 @@
 ;--------------------------------------------------------
 ; File Created by SDCC : free open source ANSI-C Compiler
 ; Version 3.3.0 #8604 (May 11 2013) (MINGW64)
-; This file was generated Wed Jun 10 08:26:50 2026
+; This file was generated Mon Dec 28 01:16:13 2026
 ;--------------------------------------------------------
 	.module sys_sms
 	.optsdcc -mz80
@@ -15,15 +15,12 @@
 	.globl _g_vram_wr
 	.globl _g_set_pal
 	.globl _bi_is_gg_cart
-	.globl _diskReadToRam
 	.globl _str_eq_ncase
 	.globl _str_extension
 	.globl _str_length
 	.globl _sysMemSet
 	.globl _gDrawStringMl
 	.globl _gAppendNum
-	.globl _gAppendHex32
-	.globl _gAppendHex16SW
 	.globl _gAppendHex8
 	.globl _gDrawStringCx
 	.globl _gDrawString
@@ -32,7 +29,6 @@
 	.globl _osReleaseRam
 	.globl _osMallocRam
 	.globl _osUsbListener
-	.globl _fat_cluster_to_sector
 	.globl _fat_read
 	.globl _fat_open_file
 	.globl _fat_get_full_record
@@ -60,8 +56,6 @@
 	.globl _gSetXY
 	.globl _gMoveXY
 	.globl _gAppendChar
-	.globl _gCopyActiveToRam
-	.globl _gCopyRamToBack
 	.globl _guiPrintError
 	.globl _guiDrawBrowser
 	.globl _guiDrawCover
@@ -75,9 +69,7 @@
 	.globl _guiSetCoverMiss
 	.globl _guiDrawMenu
 	.globl _guiDrawForm
-	.globl _guiHexView
 	.globl _guiGetMaxRows
-	.globl _sysGetRomRegion
 	.globl _gScreenW
 	.globl _gScreenH
 	.globl _gSetPal
@@ -109,13 +101,13 @@ _cover_miss::
 	.ds 64
 _sysJoyRead_joy_ctr_1_91:
 	.ds 1
-_guiDrawBrowser_old_selector_1_123:
+_guiDrawBrowser_old_selector_1_119:
 	.ds 2
-_guiDrawCover_old_selector_1_135:
+_guiDrawCover_old_selector_1_131:
 	.ds 2
-_guiDrawCover_old_valid_1_135:
+_guiDrawCover_old_valid_1_131:
 	.ds 1
-_guiDrawCover_old_found_1_135:
+_guiDrawCover_old_found_1_131:
 	.ds 1
 ;--------------------------------------------------------
 ; ram data
@@ -438,7 +430,7 @@ _gSetFont:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-71
+	ld	hl,#-70
 	add	hl,sp
 	ld	sp,hl
 ;sys_sms.c:225: g_set_vdp_reg(VDP_REG_MODE2, 0);
@@ -449,120 +441,117 @@ _gSetFont:
 ;sys_sms.c:227: for (i = 0; i < 64; i++)buff[i] = 0;
 	ld	hl,#0x0002
 	add	hl,sp
-	ld	c,l
-	ld	b,h
-	ld	de,#0x0000
+	ex	de,hl
+	ld	bc,#0x0000
 00104$:
-	ld	l, c
-	ld	h, b
-	add	hl,de
+	ld	l, e
+	ld	h, d
+	add	hl,bc
 	ld	(hl),#0x00
-	inc	de
-	ld	a,e
+	inc	bc
+	ld	a,c
 	sub	a, #0x40
-	ld	a,d
+	ld	a,b
 	sbc	a, #0x00
 	jr	C,00104$
 ;sys_sms.c:228: g_vram_wr(buff, 0, 64);
-	ld	l, c
-	ld	h, b
+	ld	l, e
+	ld	h, d
+	push	de
+	ld	bc,#0x0040
 	push	bc
-	ld	de,#0x0040
-	push	de
-	ld	de,#0x0000
-	push	de
+	ld	bc,#0x0000
+	push	bc
 	push	hl
 	call	_g_vram_wr
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-	pop	bc
+	pop	af
+	pop	af
+	pop	af
+	pop	de
 ;sys_sms.c:231: ptr2 = ptr;
 	ld	l,4 (ix)
 	ld	h,5 (ix)
 ;sys_sms.c:232: for (i = 0; i < 4096; i += 64) {
-	ld	-2 (ix),c
-	ld	-1 (ix),b
-	ld	-71 (ix),#0x00
+	ld	-4 (ix),e
+	ld	-3 (ix),d
 	ld	-70 (ix),#0x00
+	ld	-69 (ix),#0x00
 ;sys_sms.c:233: for (u = 0; u < 64; u += 4) {
 00114$:
-	ld	e,#0x00
+	push	hl
+	pop	iy
+	ld	b,#0x00
 00106$:
 ;sys_sms.c:234: buff[u] = *ptr2++;
-	push	hl
-	ld	l,e
-	ld	h,#0x00
-	push	hl
-	pop	iy
-	pop	hl
-	add	iy, bc
-	ld	a,(hl)
-	inc	hl
-	ld	0 (iy), a
+	ld	a,b
+	add	a, e
+	ld	-2 (ix),a
+	ld	a,#0x00
+	adc	a, d
+	ld	-1 (ix),a
+	ld	a, 0 (iy)
+	inc	iy
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	(hl),a
 ;sys_sms.c:235: buff[u + 3] = 0;
-	ld	a,e
-	add	a, #0x03
-	ld	-5 (ix),a
-	push	hl
-	ld	l,-5 (ix)
+	ld	h,b
+	inc	h
+	inc	h
+	inc	h
+	ld	l,h
 	ld	h,#0x00
-	push	hl
-	pop	iy
-	pop	hl
-	add	iy, bc
-	ld	0 (iy), #0x00
+	add	hl,de
+	ld	(hl),#0x00
 ;sys_sms.c:236: buff[u + 1] = 0;
-	ld	d,e
-	inc	d
-	push	hl
-	ld	l,d
+	ld	h,b
+	inc	h
+	ld	l,h
 	ld	h,#0x00
-	push	hl
-	pop	iy
-	pop	hl
-	add	iy, bc
-	ld	0 (iy), #0x00
+	add	hl,de
+	ld	(hl),#0x00
 ;sys_sms.c:233: for (u = 0; u < 64; u += 4) {
-	inc	e
-	inc	e
-	inc	e
-	inc	e
-	ld	a,e
+	inc	b
+	inc	b
+	inc	b
+	inc	b
+	ld	a,b
 	sub	a, #0x40
 	jr	C,00106$
 ;sys_sms.c:238: g_vram_wr(buff, i + 1024, 64);
-	ld	iy,#0x0400
-	pop	de
-	push	de
-	add	iy, de
-	ld	a,-2 (ix)
-	ld	-4 (ix),a
-	ld	a,-1 (ix)
-	ld	-3 (ix),a
-	push	hl
-	push	bc
-	ld	de,#0x0040
-	push	de
 	push	iy
-	ld	e,-4 (ix)
-	ld	d,-3 (ix)
-	push	de
-	call	_g_vram_wr
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	hl
+	ld	iy,#0x0400
 	pop	bc
+	push	bc
+	add	iy, bc
+	ld	a,-4 (ix)
+	ld	-2 (ix),a
+	ld	a,-3 (ix)
+	ld	-1 (ix),a
+	push	hl
+	push	de
+	ld	bc,#0x0040
+	push	bc
+	push	iy
+	ld	c,-2 (ix)
+	ld	b,-1 (ix)
+	push	bc
+	call	_g_vram_wr
+	pop	af
+	pop	af
+	pop	af
+	pop	de
 	pop	hl
 ;sys_sms.c:232: for (i = 0; i < 4096; i += 64) {
-	ld	a,-71 (ix)
-	add	a, #0x40
-	ld	-71 (ix),a
 	ld	a,-70 (ix)
+	add	a, #0x40
+	ld	-70 (ix),a
+	ld	a,-69 (ix)
 	adc	a, #0x00
-	ld	-70 (ix), a
+	ld	-69 (ix), a
 	and	a, #0xF0
-	jp	Z,00114$
+	jr	Z,00114$
 ;sys_sms.c:241: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
 	ld	hl,#0x4001
 	push	hl
@@ -601,7 +590,6 @@ _gFillRect:
 	ld	ix,#0
 	add	ix,sp
 	push	af
-	push	af
 ;sys_sms.c:257: gSetXY(x, y);
 	ld	h,7 (ix)
 	ld	l,6 (ix)
@@ -609,7 +597,6 @@ _gFillRect:
 	call	_gSetXY
 	pop	af
 ;sys_sms.c:259: for (yy = 0; yy < h; yy++) {
-	ld	bc,#_gfx_buff
 	ld	e,#0x00
 00107$:
 	ld	a,e
@@ -618,9 +605,10 @@ _gFillRect:
 ;sys_sms.c:260: ptr = (u16 *) & gfx_buff[g_ptr];
 	ld	hl,(_g_ptr)
 	add	hl, hl
+	ld	bc,#_gfx_buff
 	add	hl,bc
-	ld	-2 (ix),l
-	ld	-1 (ix),h
+	ld	c, l
+	ld	b, h
 ;sys_sms.c:261: for (xx = 0; xx < w; xx++) {
 	ld	d,#0x00
 00104$:
@@ -631,24 +619,20 @@ _gFillRect:
 	ld	a,4 (ix)
 	ld	hl,#_g_current_pal + 0
 	or	a,(hl)
-	ld	-4 (ix),a
+	ld	-2 (ix),a
 	ld	a,5 (ix)
 	ld	hl,#_g_current_pal + 1
 	or	a,(hl)
-	ld	-3 (ix),a
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
-	ld	a,-4 (ix)
+	ld	-1 (ix),a
+	ld	l, c
+	ld	h, b
+	ld	a,-2 (ix)
 	ld	(hl),a
 	inc	hl
-	ld	a,-3 (ix)
-	ld	(hl),a
-	ld	a,-2 (ix)
-	add	a, #0x02
-	ld	-2 (ix),a
 	ld	a,-1 (ix)
-	adc	a, #0x00
-	ld	-1 (ix),a
+	ld	(hl),a
+	inc	bc
+	inc	bc
 ;sys_sms.c:261: for (xx = 0; xx < w; xx++) {
 	inc	d
 	jr	00104$
@@ -666,7 +650,7 @@ _gFillRect:
 	inc	e
 	jr	00107$
 00109$:
-	ld	sp,ix
+	pop	af
 	pop	ix
 	ret
 _gFillRect_end::
@@ -722,14 +706,14 @@ _gAppendString:
 00103$:
 ;sys_sms.c:277: g_ptr += str_len;
 	ld	d,-3 (ix)
-	ld	b,#0x00
+	ld	e,#0x00
 	ld	hl,#_g_ptr
 	ld	a,(hl)
 	add	a, d
 	ld	(hl),a
 	inc	hl
 	ld	a,(hl)
-	adc	a, b
+	adc	a, e
 	ld	(hl),a
 	ld	sp,ix
 	pop	ix
@@ -743,16 +727,11 @@ _gConsPrint_start::
 _gConsPrint:
 ;sys_sms.c:282: g_ptr = g_ptr / G_SCREEN_W * G_SCREEN_W + G_SCREEN_W;
 	ld	hl,(_g_ptr)
+	ld	b,#0x05
+00103$:
 	srl	h
 	rr	l
-	srl	h
-	rr	l
-	srl	h
-	rr	l
-	srl	h
-	rr	l
-	srl	h
-	rr	l
+	djnz	00103$
 	add	hl, hl
 	add	hl, hl
 	add	hl, hl
@@ -794,7 +773,7 @@ _gSetXY:
 	add	ix,sp
 ;sys_sms.c:289: g_ptr = x + y * G_SCREEN_W;
 	ld	d,4 (ix)
-	ld	b,#0x00
+	ld	e,#0x00
 	ld	l,5 (ix)
 	ld	h,#0x00
 	add	hl, hl
@@ -802,13 +781,13 @@ _gSetXY:
 	add	hl, hl
 	add	hl, hl
 	add	hl, hl
-	ld	e,l
+	ld	b,l
 	ld	c,h
 	ld	a,d
 	ld	hl,#_g_ptr
-	add	a, e
+	add	a, b
 	ld	(hl),a
-	ld	a,b
+	ld	a,e
 	adc	a, c
 	inc	hl
 	ld	(hl),a
@@ -841,14 +820,15 @@ _gMoveXY:
 	add	hl, hl
 	add	hl, hl
 	add	hl,de
-	ex	de,hl
+	ld	d,l
+	ld	e,h
 	ld	hl,#_g_ptr
 	ld	a,(hl)
-	add	a, e
+	add	a, d
 	ld	(hl),a
 	inc	hl
 	ld	a,(hl)
-	adc	a, d
+	adc	a, e
 	ld	(hl),a
 	pop	ix
 	ret
@@ -875,62 +855,44 @@ _gAppendChar:
 	ld	de,#_gfx_buff
 	add	hl,de
 	ld	iy,#_g_current_pal
-	ld	d,0 (iy)
-	ld	e,#0x00
-	ld	c,4 (ix)
-	ld	b,#0x00
-	ld	a,e
-	or	a, c
-	ld	e,a
+	ld	e,0 (iy)
+	ld	d,#0x00
+	ld	b,4 (ix)
+	ld	c,#0x00
 	ld	a,d
 	or	a, b
 	ld	d,a
-	ld	(hl),e
-	inc	hl
+	ld	a,e
+	or	a, c
+	ld	e,a
 	ld	(hl),d
+	inc	hl
+	ld	(hl),e
 	pop	ix
 	ret
 _gAppendChar_end::
-;sys_sms.c:302: void gCopyActiveToRam(u16 *buff) {
-;	---------------------------------
-; Function gCopyActiveToRam
-; ---------------------------------
-_gCopyActiveToRam_start::
-_gCopyActiveToRam:
-;sys_sms.c:303: buff;
-	ret
-_gCopyActiveToRam_end::
-;sys_sms.c:306: void gCopyRamToBack(u16 *buff) {
-;	---------------------------------
-; Function gCopyRamToBack
-; ---------------------------------
-_gCopyRamToBack_start::
-_gCopyRamToBack:
-;sys_sms.c:307: buff;
-	ret
-_gCopyRamToBack_end::
-;sys_sms.c:310: void guiPrintError(u8 code) {
+;sys_sms.c:314: void guiPrintError(u8 code) {
 ;	---------------------------------
 ; Function guiPrintError
 ; ---------------------------------
 _guiPrintError_start::
 _guiPrintError:
-;sys_sms.c:312: gCleanScreen();
+;sys_sms.c:316: gCleanScreen();
 	call	_gCleanScreen
-;sys_sms.c:313: gDrawStringCx("ERROR: 0x00", 10);
+;sys_sms.c:317: gDrawStringCx("ERROR: 0x00", 10);
 	ld	de,#__str_0
 	ld	a,#0x0A
 	push	af
 	inc	sp
 	push	de
 	call	_gDrawStringCx
-;sys_sms.c:314: gMoveXY(-2, 0);
+;sys_sms.c:318: gMoveXY(-2, 0);
 	inc	sp
 	ld	hl,#0x00FE
 	ex	(sp),hl
 	call	_gMoveXY
 	pop	af
-;sys_sms.c:315: gAppendHex8(code);
+;sys_sms.c:319: gAppendHex8(code);
 	ld	hl, #2+0
 	add	hl, sp
 	ld	a, (hl)
@@ -938,13 +900,13 @@ _guiPrintError:
 	inc	sp
 	call	_gAppendHex8
 	inc	sp
-;sys_sms.c:316: if (code == FAT_ERR_FAT16) {
+;sys_sms.c:320: if (code == FAT_ERR_FAT16) {
 	ld	hl, #2+0
 	add	hl, sp
 	ld	a, (hl)
 	sub	a, #0xFB
 	jr	NZ,00102$
-;sys_sms.c:317: gDrawStringCx("FAT16 is not supported", 12);
+;sys_sms.c:321: gDrawStringCx("FAT16 is not supported", 12);
 	ld	de,#__str_1
 	ld	a,#0x0C
 	push	af
@@ -953,7 +915,7 @@ _guiPrintError:
 	call	_gDrawStringCx
 	pop	af
 	inc	sp
-;sys_sms.c:318: gDrawStringCx("Please use FAT32", 14);
+;sys_sms.c:322: gDrawStringCx("Please use FAT32", 14);
 	ld	de,#__str_2
 	ld	a,#0x0E
 	push	af
@@ -963,9 +925,9 @@ _guiPrintError:
 	pop	af
 	inc	sp
 00102$:
-;sys_sms.c:321: gRepaint();
+;sys_sms.c:325: gRepaint();
 	call	_gRepaint
-;sys_sms.c:322: sysJoyWait();
+;sys_sms.c:326: sysJoyWait();
 	jp	_sysJoyWait
 _guiPrintError_end::
 __str_0:
@@ -977,7 +939,7 @@ __str_1:
 __str_2:
 	.ascii "Please use FAT32"
 	.db 0x00
-;sys_sms.c:325: u8 guiDrawBrowser(u8 full_repaint, u16 selector) {
+;sys_sms.c:329: u8 guiDrawBrowser(u8 full_repaint, u16 selector) {
 ;	---------------------------------
 ; Function guiDrawBrowser
 ; ---------------------------------
@@ -986,42 +948,48 @@ _guiDrawBrowser:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-23
+	ld	hl,#-29
 	add	hl,sp
 	ld	sp,hl
-;sys_sms.c:328: u8 gg_cart = bi_is_gg_cart();
+;sys_sms.c:332: u8 gg_cart = bi_is_gg_cart();
 	call	_bi_is_gg_cart
-	ld	b,l
-;sys_sms.c:330: u16 page = selector / SYS_BR_ROWS * SYS_BR_ROWS;
+	ld	e,l
+;sys_sms.c:334: u16 page = selector / SYS_BR_ROWS * SYS_BR_ROWS;
 	ld	hl,#_SYS_BR_ROWS + 0
-	ld	e, (hl)
-	ld	d,#0x00
+	ld	c, (hl)
+	ld	b,#0x00
 	push	bc
 	push	de
-	push	de
+	push	bc
 	ld	l,5 (ix)
 	ld	h,6 (ix)
 	push	hl
 	call	__divuint_rrx_s
 	pop	af
-	ex	(sp),hl
+	pop	af
+	pop	de
+	pop	bc
+	push	de
+	push	bc
+	push	hl
 	call	__mulint_rrx_s
 	pop	af
 	pop	af
-	pop	bc
-	ld	-18 (ix),l
-	ld	-17 (ix),h
-;sys_sms.c:333: u8 y = gg_cart ? 3 : 1;
-	ld	a,b
+	pop	de
+	ld	-24 (ix),l
+	ld	-23 (ix),h
+;sys_sms.c:337: u8 y = gg_cart ? 3 : 1;
+	ld	a,e
 	or	a, a
 	jr	Z,00137$
-	ld	e,#0x03
+	ld	a,#0x03
 	jr	00138$
 00137$:
-	ld	e,#0x01
+	ld	a,#0x01
 00138$:
-;sys_sms.c:334: u8 x = gg_cart ? 6 : 1;
-	ld	a,b
+	ld	-25 (ix),a
+;sys_sms.c:338: u8 x = gg_cart ? 6 : 1;
+	ld	a,e
 	or	a, a
 	jr	Z,00139$
 	ld	a,#0x06
@@ -1029,77 +997,75 @@ _guiDrawBrowser:
 00139$:
 	ld	a,#0x01
 00140$:
-	ld	-19 (ix),a
-;sys_sms.c:335: u8 ful_name_y = y + SYS_BR_ROWS + 3;
-	ld	a,e
+	ld	-28 (ix),a
+;sys_sms.c:339: u8 ful_name_y = y + SYS_BR_ROWS + 3;
+	ld	a,-25 (ix)
 	ld	hl,#_SYS_BR_ROWS
 	add	a, (hl)
 	add	a, #0x03
-	ld	-20 (ix),a
-;sys_sms.c:336: u8 scr_w = gScreenW();
-	push	bc
+	ld	-26 (ix),a
+;sys_sms.c:340: u8 scr_w = gScreenW();
 	push	de
 	call	_gScreenW
 	pop	de
-	pop	bc
 	ld	d,l
-;sys_sms.c:337: u8 max_name_len = gg_cart ? 20 : COVER_X - x - 1;
-	ld	a,b
+;sys_sms.c:341: u8 max_name_len = gg_cart ? 20 : COVER_X - x - 1;
+	ld	a,e
 	or	a, a
 	jr	Z,00141$
 	ld	a,#0x14
 	jr	00142$
 00141$:
 	ld	a,#0x11
-	sub	a, -19 (ix)
+	sub	a, -28 (ix)
 00142$:
-	ld	-22 (ix),a
-;sys_sms.c:340: rec = osMallocRam(sizeof (FatFullRecord));
+	ld	-27 (ix),a
+;sys_sms.c:344: rec = osMallocRam(sizeof (FatFullRecord));
 	push	de
 	ld	hl,#0x00E5
 	push	hl
 	call	_osMallocRam
 	pop	af
 	pop	de
-	ld	-14 (ix),l
-	ld	-13 (ix),h
-;sys_sms.c:343: if (full_repaint) {
+	ld	-19 (ix),l
+	ld	-18 (ix),h
+;sys_sms.c:347: if (full_repaint) {
 	ld	a,4 (ix)
 	or	a, a
 	jr	Z,00102$
-;sys_sms.c:344: gCleanScreen();
+;sys_sms.c:348: gCleanScreen();
 	push	de
 	call	_gCleanScreen
 	pop	de
 00102$:
-;sys_sms.c:346: if (full_repaint == 2) {
+;sys_sms.c:350: if (full_repaint == 2) {
 	ld	a,4 (ix)
 	sub	a, #0x02
 	jr	NZ,00104$
-;sys_sms.c:347: guiResetCoverCache();
+;sys_sms.c:351: guiResetCoverCache();
 	push	de
 	call	_guiResetCoverCache
 	pop	de
 00104$:
-;sys_sms.c:351: gSetPal(1);
+;sys_sms.c:355: gSetPal(1);
 	push	de
 	ld	hl,#0x0001
 	push	hl
 	call	_gSetPal
 	pop	af
 	pop	de
-;sys_sms.c:352: if (full_repaint) {
+;sys_sms.c:356: if (full_repaint) {
 	ld	a,4 (ix)
 	or	a, a
 	jr	Z,00106$
-;sys_sms.c:353: gFillRect(0, 0, y, scr_w, 1);
+;sys_sms.c:357: gFillRect(0, 0, y, scr_w, 1);
 	push	de
 	ld	a,#0x01
 	push	af
 	inc	sp
 	push	de
 	inc	sp
-	ld	a,e
+	ld	a,-25 (ix)
 	push	af
 	inc	sp
 	xor	a, a
@@ -1108,19 +1074,18 @@ _guiDrawBrowser:
 	ld	hl,#0x0000
 	push	hl
 	call	_gFillRect
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 	pop	de
 00106$:
-;sys_sms.c:356: gFillRect(0, 0, ful_name_y, scr_w, 2);
-	push	de
+;sys_sms.c:360: gFillRect(0, 0, ful_name_y, scr_w, 2);
 	ld	a,#0x02
 	push	af
 	inc	sp
 	push	de
 	inc	sp
-	ld	a,-20 (ix)
+	ld	a,-26 (ix)
 	push	af
 	inc	sp
 	xor	a, a
@@ -1129,140 +1094,115 @@ _guiDrawBrowser:
 	ld	hl,#0x0000
 	push	hl
 	call	_gFillRect
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-	pop	de
-;sys_sms.c:359: gDrawString("Pagina ", x, y);
-	ld	bc,#__str_3
+	pop	af
+	pop	af
+	pop	af
+;sys_sms.c:363: gDrawString("Pagina ", x, y);
+	ld	de,#__str_3
+	ld	h,-25 (ix)
+	ld	l,-28 (ix)
+	push	hl
 	push	de
-	ld	a,e
-	push	af
-	inc	sp
-	ld	a,-19 (ix)
-	push	af
-	inc	sp
-	push	bc
 	call	_gDrawString
 	pop	af
 	pop	af
-	pop	de
-;sys_sms.c:360: gAppendNum(page / SYS_BR_ROWS + 1);
+;sys_sms.c:364: gAppendNum(page / SYS_BR_ROWS + 1);
 	ld	iy,#_SYS_BR_ROWS
 	ld	l,0 (iy)
 	ld	h,#0x00
-	push	de
 	push	hl
-	ld	l,-18 (ix)
-	ld	h,-17 (ix)
+	ld	l,-24 (ix)
+	ld	h,-23 (ix)
 	push	hl
 	call	__divuint_rrx_s
 	pop	af
 	pop	af
-	pop	de
-	inc	hl
-	ld	bc,#0x0000
-	push	de
-	push	bc
-	push	hl
-	call	_gAppendNum
-	pop	af
-	pop	af
-	pop	de
-;sys_sms.c:361: gAppendString(" de ");
-	ld	hl,#__str_4
-	push	de
-	push	hl
-	call	_gAppendString
-	pop	af
-	pop	de
-;sys_sms.c:362: i = fat_dir_size / SYS_BR_ROWS;
-	ld	a,(#_SYS_BR_ROWS + 0)
-	ld	-7 (ix),a
+	ld	-4 (ix),h
+	ld	-5 (ix),l
+	inc	-5 (ix)
+	jr	NZ,00216$
+	inc	-4 (ix)
+00216$:
+	ld	a,-5 (ix)
+	ld	-9 (ix),a
+	ld	a,-4 (ix)
+	ld	-8 (ix),a
+	ld	-7 (ix),#0x00
 	ld	-6 (ix),#0x00
-	push	de
 	ld	l,-7 (ix)
 	ld	h,-6 (ix)
 	push	hl
+	ld	l,-9 (ix)
+	ld	h,-8 (ix)
+	push	hl
+	call	_gAppendNum
+	pop	af
+;sys_sms.c:365: gAppendString(" de ");
+	ld	hl, #__str_4
+	ex	(sp),hl
+	call	_gAppendString
+	pop	af
+;sys_sms.c:366: i = fat_dir_size / SYS_BR_ROWS;
+	ld	hl,#_SYS_BR_ROWS + 0
+	ld	c, (hl)
+	ld	b,#0x00
+	push	bc
+	push	bc
 	ld	hl,(_fat_dir_size)
 	push	hl
 	call	__divuint_rrx_s
 	pop	af
 	pop	af
-	pop	de
-;sys_sms.c:363: if (fat_dir_size % SYS_BR_ROWS != 0)i++;
+	pop	bc
+;sys_sms.c:367: if (fat_dir_size % SYS_BR_ROWS != 0)i++;
 	push	hl
-	push	de
-	ld	l,-7 (ix)
-	ld	h,-6 (ix)
-	push	hl
+	push	bc
 	ld	hl,(_fat_dir_size)
 	push	hl
 	call	__moduint_rrx_s
 	pop	af
 	pop	af
 	pop	de
-	pop	bc
 	ld	a,h
 	or	a,l
 	jr	Z,00108$
-	inc	bc
+	inc	de
 00108$:
-;sys_sms.c:364: gAppendNum(i);
+;sys_sms.c:368: gAppendNum(i);
 	ld	hl,#0x0000
-	push	de
 	push	hl
-	push	bc
+	push	de
 	call	_gAppendNum
 	pop	af
 	pop	af
-	pop	de
-;sys_sms.c:365: gDrawString("Instagram: @tavinho.games", 1, y + 1);
-	ld	h,e
-	inc	h
-	ld	bc,#__str_5
-	push	de
-	push	hl
-	inc	sp
-	ld	a,#0x01
-	push	af
-	inc	sp
-	push	bc
-	call	_gDrawString
-	pop	af
-	pop	af
-	pop	de
-;sys_sms.c:366: y += 2;
-	inc	e
-	inc	e
-;sys_sms.c:368: resp = 0;
-	ld	-21 (ix),#0x00
-;sys_sms.c:369: if (fat_dir_size == 0) {
+;sys_sms.c:369: y += 2;
+	inc	-25 (ix)
+	inc	-25 (ix)
+;sys_sms.c:371: resp = 0;
+	ld	-22 (ix),#0x00
+;sys_sms.c:372: if (fat_dir_size == 0) {
 	ld	a,(#_fat_dir_size + 1)
 	ld	hl,#_fat_dir_size + 0
 	or	a,(hl)
 	jr	NZ,00110$
-;sys_sms.c:370: gSetPal(0);
-	push	de
+;sys_sms.c:373: gSetPal(0);
 	ld	hl,#0x0000
 	push	hl
 	call	_gSetPal
 	pop	af
-	pop	de
-;sys_sms.c:371: gDrawStringCx("There are no files", 11);
-	ld	bc,#__str_6
-	push	de
+;sys_sms.c:374: gDrawStringCx("There are no files", 11);
+	ld	de,#__str_5
 	ld	a,#0x0B
 	push	af
 	inc	sp
-	push	bc
+	push	de
 	call	_gDrawStringCx
 	pop	af
 	inc	sp
+;sys_sms.c:375: guiClearCover();
 	call	_guiClearCover
-	pop	de
 00110$:
-;sys_sms.c:374: if (full_repaint && fat_dir_size > 4)gRepaint();
+;sys_sms.c:377: if (full_repaint && fat_dir_size > 4)gRepaint();
 	ld	a,4 (ix)
 	or	a, a
 	jr	Z,00168$
@@ -1273,80 +1213,79 @@ _guiDrawBrowser:
 	ld	iy,#_fat_dir_size
 	sbc	a, 1 (iy)
 	jr	NC,00168$
-	push	de
 	call	_gRepaint
-	pop	de
-;sys_sms.c:376: for (i = page; i < page + SYS_BR_ROWS && i < fat_dir_size; i++, y++) {
+;sys_sms.c:379: for (i = page; i < page + SYS_BR_ROWS && i < fat_dir_size; i++, y++) {
 00168$:
-	ld	a,-14 (ix)
-	add	a, #0xE4
-	ld	-7 (ix),a
-	ld	a,-13 (ix)
-	adc	a, #0x00
-	ld	-6 (ix),a
-	ld	a,-20 (ix)
-	inc	a
-	ld	-11 (ix),a
-	ld	a,-7 (ix)
-	ld	-9 (ix),a
-	ld	a,-6 (ix)
-	ld	-8 (ix),a
 	ld	a,-19 (ix)
-	add	a, #0x02
-	ld	-12 (ix),a
+	add	a, #0xE4
+	ld	-9 (ix),a
 	ld	a,-18 (ix)
-	ld	-16 (ix),a
-	ld	a,-17 (ix)
-	ld	-15 (ix),a
-	ld	-10 (ix),e
+	adc	a, #0x00
+	ld	-8 (ix),a
+	ld	a,-26 (ix)
+	inc	a
+	ld	-5 (ix),a
+	ld	a,-9 (ix)
+	ld	-11 (ix),a
+	ld	a,-8 (ix)
+	ld	-10 (ix),a
+	ld	a,-28 (ix)
+	add	a, #0x02
+	ld	-1 (ix),a
+	ld	a,-24 (ix)
+	ld	-21 (ix),a
+	ld	a,-23 (ix)
+	ld	-20 (ix),a
+	ld	a,-25 (ix)
+	ld	-12 (ix),a
 00134$:
 	ld	iy,#_SYS_BR_ROWS
 	ld	l,0 (iy)
 	ld	h,#0x00
-	ld	e,-18 (ix)
-	ld	d,-17 (ix)
+	ld	e,-24 (ix)
+	ld	d,-23 (ix)
 	add	hl,de
-	ld	a,-16 (ix)
+	ld	a,-21 (ix)
 	sub	a, l
-	ld	a,-15 (ix)
+	ld	a,-20 (ix)
 	sbc	a, h
 	jp	NC,00131$
 	ld	hl,#_fat_dir_size
-	ld	a,-16 (ix)
+	ld	a,-21 (ix)
 	sub	a, (hl)
-	ld	a,-15 (ix)
+	ld	a,-20 (ix)
 	inc	hl
 	sbc	a, (hl)
 	jp	NC,00131$
-;sys_sms.c:378: if (i != selector && i != old_selector && !full_repaint)continue;
+;sys_sms.c:381: if (i != selector && i != old_selector && !full_repaint)continue;
 	ld	a,5 (ix)
-	sub	a, -16 (ix)
-	jr	NZ,00216$
+	sub	a, -21 (ix)
+	jr	NZ,00217$
 	ld	a,6 (ix)
-	sub	a, -15 (ix)
-	jr	NZ,00216$
+	sub	a, -20 (ix)
+	jr	NZ,00217$
 	ld	a,#0x01
-	jr	00217$
-00216$:
-	xor	a,a
+	jr	00218$
 00217$:
-	ld	-1 (ix), a
+	xor	a,a
+00218$:
+	ld	-17 (ix), a
 	or	a, a
 	jr	NZ,00115$
-	ld	a,(#_guiDrawBrowser_old_selector_1_123 + 0)
-	sub	a, -16 (ix)
-	jr	NZ,00218$
-	ld	a,(#_guiDrawBrowser_old_selector_1_123 + 1)
-	sub	a, -15 (ix)
+	ld	a,(#_guiDrawBrowser_old_selector_1_119 + 0)
+	sub	a, -21 (ix)
+	jr	NZ,00219$
+	ld	a,(#_guiDrawBrowser_old_selector_1_119 + 1)
+	sub	a, -20 (ix)
 	jr	Z,00115$
-00218$:
+00219$:
 	ld	a,4 (ix)
 	or	a, a
 	jp	Z,00130$
 00115$:
-;sys_sms.c:379: resp = fat_get_full_record(fat_dir[i], rec);
-	ld	e,-16 (ix)
-	ld	d,-15 (ix)
+;sys_sms.c:382: resp = fat_get_full_record(fat_dir[i], rec);
+	ld	e,-21 (ix)
+	ld	d,-20 (ix)
 	sla	e
 	rl	d
 	sla	e
@@ -1354,110 +1293,110 @@ _guiDrawBrowser:
 	ld	a,(#_fat_dir + 0)
 	add	a, e
 	ld	e,a
-	ld	a,(#_fat_dir + 1)
+	ld	iy,#_fat_dir
+	ld	a,1 (iy)
 	adc	a, d
 	ld	d,a
-	ex	de,hl
-	ld	e,(hl)
-	inc	hl
-	ld	d,(hl)
-	inc	hl
-	inc	hl
-	ld	a,(hl)
-	dec	hl
-	ld	l,(hl)
-	ld	h,a
-	ld	c,-14 (ix)
-	ld	b,-13 (ix)
-	push	bc
+	ld	hl, #0x000D
+	add	hl, sp
+	ex	de, hl
+	ld	bc, #0x0004
+	ldir
+	ld	l,-19 (ix)
+	ld	h,-18 (ix)
 	push	hl
-	push	de
+	ld	l,-14 (ix)
+	ld	h,-13 (ix)
+	push	hl
+	ld	l,-16 (ix)
+	ld	h,-15 (ix)
+	push	hl
 	call	_fat_get_full_record
 	pop	af
 	pop	af
 	pop	af
-;sys_sms.c:380: if (resp)break;
-	ld	-21 (ix), l
+;sys_sms.c:383: if (resp)break;
+	ld	-22 (ix), l
 	ld	a, l
 	or	a, a
 	jp	NZ,00131$
-;sys_sms.c:387: gDrawStringMl(rec->name, x, ful_name_y, max_name_len);
-	ld	a,-22 (ix)
-	ld	-3 (ix),a
-	ld	-2 (ix),#0x00
-;sys_sms.c:383: if (selector == i) {
-	ld	a,-1 (ix)
+;sys_sms.c:390: gDrawStringMl(rec->name, x, ful_name_y, max_name_len);
+	ld	a,-27 (ix)
+	ld	-16 (ix),a
+	ld	-15 (ix),#0x00
+;sys_sms.c:386: if (selector == i) {
+	ld	a,-17 (ix)
 	or	a, a
-	jp	Z,00123$
-;sys_sms.c:385: pal = rec->is_dir ? 4 : 1;
-	ld	l,-7 (ix)
-	ld	h,-6 (ix)
+	jr	Z,00123$
+;sys_sms.c:388: pal = rec->is_dir ? 4 : 1;
+	ld	l,-9 (ix)
+	ld	h,-8 (ix)
 	ld	a,(hl)
 	or	a, a
 	jr	Z,00143$
-	ld	-23 (ix),#0x04
+	ld	-29 (ix),#0x04
 	jr	00144$
 00143$:
-	ld	-23 (ix),#0x01
+	ld	-29 (ix),#0x01
 00144$:
-;sys_sms.c:386: gSetPal(pal);
-	ld	l,-23 (ix)
+;sys_sms.c:389: gSetPal(pal);
+	ld	l,-29 (ix)
 	ld	h,#0x00
 	push	hl
 	call	_gSetPal
 	pop	af
-;sys_sms.c:387: gDrawStringMl(rec->name, x, ful_name_y, max_name_len);
-	ld	l,-3 (ix)
-	ld	h,-2 (ix)
+;sys_sms.c:390: gDrawStringMl(rec->name, x, ful_name_y, max_name_len);
+	ld	l,-16 (ix)
+	ld	h,-15 (ix)
 	push	hl
-	ld	h,-20 (ix)
+	ld	h,-26 (ix)
+	ld	l,-28 (ix)
+	push	hl
 	ld	l,-19 (ix)
-	push	hl
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	h,-18 (ix)
 	push	hl
 	call	_gDrawStringMl
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:389: if (str_length(rec->name) > max_name_len) {
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	pop	af
+	pop	af
+	pop	af
+;sys_sms.c:392: if (str_length(rec->name) > max_name_len) {
+	ld	l,-19 (ix)
+	ld	h,-18 (ix)
 	push	hl
 	call	_str_length
 	pop	af
-	ld	a,-22 (ix)
+	ld	a,-27 (ix)
 	sub	a, l
 	jr	NC,00121$
-;sys_sms.c:390: gDrawStringMl(&rec->name[max_name_len], x, ful_name_y + 1, max_name_len);
-	ld	a,-14 (ix)
-	add	a, -22 (ix)
+;sys_sms.c:393: gDrawStringMl(&rec->name[max_name_len], x, ful_name_y + 1, max_name_len);
+	ld	a,-19 (ix)
+	add	a, -27 (ix)
 	ld	e,a
-	ld	a,-13 (ix)
+	ld	a,-18 (ix)
 	adc	a, #0x00
 	ld	d,a
-	ld	l,-3 (ix)
-	ld	h,-2 (ix)
+	ld	l,-16 (ix)
+	ld	h,-15 (ix)
 	push	hl
-	ld	h,-11 (ix)
-	ld	l,-19 (ix)
+	ld	h,-5 (ix)
+	ld	l,-28 (ix)
 	push	hl
 	push	de
 	call	_gDrawStringMl
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 00121$:
-;sys_sms.c:392: gSetPal(0);
+;sys_sms.c:395: gSetPal(0);
 	ld	hl,#0x0000
 	push	hl
 	call	_gSetPal
 	pop	af
 	jr	00124$
 00123$:
-;sys_sms.c:395: pal = rec->is_dir ? 4 : 2;
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
+;sys_sms.c:398: pal = rec->is_dir ? 4 : 2;
+	ld	l,-11 (ix)
+	ld	h,-10 (ix)
 	ld	a,(hl)
 	or	a, a
 	jr	Z,00145$
@@ -1466,85 +1405,85 @@ _guiDrawBrowser:
 00145$:
 	ld	a,#0x02
 00146$:
-;sys_sms.c:396: gSetPal(pal);
-	ld	-23 (ix), a
+;sys_sms.c:399: gSetPal(pal);
+	ld	-29 (ix), a
 	ld	l, a
 	ld	h,#0x00
 	push	hl
 	call	_gSetPal
 	pop	af
 00124$:
-;sys_sms.c:399: gFillRect(0, x, y, max_name_len, 1);
+;sys_sms.c:402: gFillRect(0, x, y, max_name_len, 1);
 	ld	a,#0x01
 	push	af
 	inc	sp
-	ld	h,-22 (ix)
-	ld	l,-10 (ix)
+	ld	h,-27 (ix)
+	ld	l,-12 (ix)
 	push	hl
-	ld	a,-19 (ix)
+	ld	a,-28 (ix)
 	push	af
 	inc	sp
 	ld	hl,#0x0000
 	push	hl
 	call	_gFillRect
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:400: if (selector == i) {
-	ld	a,-1 (ix)
+	pop	af
+	pop	af
+	pop	af
+;sys_sms.c:403: if (selector == i) {
+	ld	a,-17 (ix)
 	or	a, a
 	jr	Z,00126$
-;sys_sms.c:401: gDrawString(">", x, y);
-	ld	de,#__str_7
-	ld	h,-10 (ix)
-	ld	l,-19 (ix)
+;sys_sms.c:404: gDrawString(">", x, y);
+	ld	de,#__str_6
+	ld	h,-12 (ix)
+	ld	l,-28 (ix)
 	push	hl
 	push	de
 	call	_gDrawString
 	pop	af
 	pop	af
-;sys_sms.c:402: gDrawStringMl(rec->name, x + 2, y, max_name_len - 2);
-	ld	a,-22 (ix)
-	ld	-5 (ix),a
-	ld	-4 (ix),#0x00
-	ld	l,-5 (ix)
-	ld	h,-4 (ix)
+;sys_sms.c:405: gDrawStringMl(rec->name, x + 2, y, max_name_len - 2);
+	ld	a,-27 (ix)
+	ld	-3 (ix),a
+	ld	-2 (ix),#0x00
+	ld	l,-3 (ix)
+	ld	h,-2 (ix)
 	dec	hl
 	dec	hl
-	ld	-5 (ix),l
-	ld	-4 (ix),h
-	ld	l,-5 (ix)
-	ld	h,-4 (ix)
-	push	hl
-	ld	h,-10 (ix)
-	ld	l,-12 (ix)
-	push	hl
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
-	push	hl
-	call	_gDrawStringMl
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-	jr	00127$
-00126$:
-;sys_sms.c:404: gDrawStringMl(rec->name, x, y, max_name_len);
+	ld	-3 (ix),l
+	ld	-2 (ix),h
 	ld	l,-3 (ix)
 	ld	h,-2 (ix)
 	push	hl
-	ld	h,-10 (ix)
-	ld	l,-19 (ix)
+	ld	h,-12 (ix)
+	ld	l,-1 (ix)
 	push	hl
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	l,-19 (ix)
+	ld	h,-18 (ix)
 	push	hl
 	call	_gDrawStringMl
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
+	jr	00127$
+00126$:
+;sys_sms.c:407: gDrawStringMl(rec->name, x, y, max_name_len);
+	ld	l,-16 (ix)
+	ld	h,-15 (ix)
+	push	hl
+	ld	h,-12 (ix)
+	ld	l,-28 (ix)
+	push	hl
+	ld	l,-19 (ix)
+	ld	h,-18 (ix)
+	push	hl
+	call	_gDrawStringMl
+	pop	af
+	pop	af
+	pop	af
 00127$:
-;sys_sms.c:406: if (selector == i)guiDrawCover(rec, selector, full_repaint);
-	ld	a,-1 (ix)
+;sys_sms.c:409: if (selector == i)guiDrawCover(rec, selector, full_repaint);
+	ld	a,-17 (ix)
 	or	a, a
 	jr	Z,00130$
 	ld	a,4 (ix)
@@ -1553,35 +1492,35 @@ _guiDrawBrowser:
 	ld	l,5 (ix)
 	ld	h,6 (ix)
 	push	hl
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
+	ld	l,-19 (ix)
+	ld	h,-18 (ix)
 	push	hl
 	call	_guiDrawCover
 	pop	af
 	pop	af
 	inc	sp
 00130$:
-;sys_sms.c:376: for (i = page; i < page + SYS_BR_ROWS && i < fat_dir_size; i++, y++) {
-	inc	-16 (ix)
-	jr	NZ,00221$
-	inc	-15 (ix)
-00221$:
-	inc	-10 (ix)
+;sys_sms.c:379: for (i = page; i < page + SYS_BR_ROWS && i < fat_dir_size; i++, y++) {
+	inc	-21 (ix)
+	jr	NZ,00222$
+	inc	-20 (ix)
+00222$:
+	inc	-12 (ix)
 	jp	00134$
 00131$:
-;sys_sms.c:412: osReleaseRam(sizeof (FatFullRecord));
+;sys_sms.c:415: osReleaseRam(sizeof (FatFullRecord));
 	ld	hl,#0x00E5
 	push	hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:413: old_selector = selector;
+;sys_sms.c:416: old_selector = selector;
 	ld	l,5 (ix)
 	ld	h,6 (ix)
-	ld	(_guiDrawBrowser_old_selector_1_123),hl
-;sys_sms.c:414: gRepaint();
+	ld	(_guiDrawBrowser_old_selector_1_119),hl
+;sys_sms.c:417: gRepaint();
 	call	_gRepaint
-;sys_sms.c:416: return resp;
-	ld	l,-21 (ix)
+;sys_sms.c:419: return resp;
+	ld	l,-22 (ix)
 	ld	sp,ix
 	pop	ix
 	ret
@@ -1593,15 +1532,12 @@ __str_4:
 	.ascii " de "
 	.db 0x00
 __str_5:
-	.ascii "Instagram: @tavinho.games"
-	.db 0x00
-__str_6:
 	.ascii "There are no files"
 	.db 0x00
-__str_7:
+__str_6:
 	.ascii ">"
 	.db 0x00
-;sys_sms.c:419: void guiDrawCover(FatFullRecord *rec, u16 selector, u8 full_repaint) {
+;sys_sms.c:422: void guiDrawCover(FatFullRecord *rec, u16 selector, u8 full_repaint) {
 ;	---------------------------------
 ; Function guiDrawCover
 ; ---------------------------------
@@ -1610,89 +1546,89 @@ _guiDrawCover:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-5
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:426: if (bi_is_gg_cart())return;
+	push	af
+	push	af
+	dec	sp
+;sys_sms.c:429: if (bi_is_gg_cart())return;
 	call	_bi_is_gg_cart
-	ld	a, l
+	ld	a,l
 	or	a, a
 	jp	NZ,00122$
-;sys_sms.c:427: if (str_extension(".cov", rec->name)) {
+;sys_sms.c:430: if (str_extension(".cov", rec->name)) {
 	ld	a,4 (ix)
-	ld	-2 (ix),a
+	ld	-4 (ix),a
 	ld	a,5 (ix)
-	ld	-1 (ix),a
-	ld	hl,#__str_8
-	ld	c,-2 (ix)
-	ld	b,-1 (ix)
+	ld	-3 (ix),a
+	ld	hl,#__str_7
+	ld	c,-4 (ix)
+	ld	b,-3 (ix)
 	push	bc
 	push	hl
 	call	_str_extension
 	pop	af
 	pop	af
-;sys_sms.c:429: old_selector = selector;
+;sys_sms.c:432: old_selector = selector;
 	ld	a,6 (ix)
-	ld	-4 (ix),a
+	ld	-2 (ix),a
 	ld	a,7 (ix)
-	ld	-3 (ix),a
-;sys_sms.c:427: if (str_extension(".cov", rec->name)) {
+	ld	-1 (ix),a
+;sys_sms.c:430: if (str_extension(".cov", rec->name)) {
 	ld	a,l
 	or	a, a
 	jr	Z,00104$
-;sys_sms.c:428: guiClearCover();
+;sys_sms.c:431: guiClearCover();
 	call	_guiClearCover
-;sys_sms.c:429: old_selector = selector;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(_guiDrawCover_old_selector_1_135),hl
-;sys_sms.c:430: old_found = 0;
-	ld	hl,#_guiDrawCover_old_found_1_135 + 0
-	ld	(hl), #0x00
-;sys_sms.c:431: return;
-	jp	00122$
-00104$:
-;sys_sms.c:433: if (rec->is_dir) {
+;sys_sms.c:432: old_selector = selector;
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
+	ld	(_guiDrawCover_old_selector_1_131),hl
+;sys_sms.c:433: old_found = 0;
+	ld	hl,#_guiDrawCover_old_found_1_131 + 0
+	ld	(hl), #0x00
+;sys_sms.c:434: return;
+	jp	00122$
+00104$:
+;sys_sms.c:436: if (rec->is_dir) {
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	ld	de, #0x00E4
 	add	hl, de
 	ld	a,(hl)
 	or	a, a
 	jr	Z,00106$
-;sys_sms.c:434: guiClearCover();
+;sys_sms.c:437: guiClearCover();
 	call	_guiClearCover
-;sys_sms.c:435: old_selector = selector;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(_guiDrawCover_old_selector_1_135),hl
-;sys_sms.c:436: old_found = 0;
-	ld	hl,#_guiDrawCover_old_found_1_135 + 0
+;sys_sms.c:438: old_selector = selector;
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	(_guiDrawCover_old_selector_1_131),hl
+;sys_sms.c:439: old_found = 0;
+	ld	hl,#_guiDrawCover_old_found_1_131 + 0
 	ld	(hl), #0x00
-;sys_sms.c:437: return;
+;sys_sms.c:440: return;
 	jp	00122$
 00106$:
-;sys_sms.c:439: if (fat_cov_dir_size == 0) {
+;sys_sms.c:442: if (fat_cov_dir_size == 0) {
 	ld	a,(#_fat_cov_dir_size + 1)
 	ld	hl,#_fat_cov_dir_size + 0
 	or	a,(hl)
 	jr	NZ,00108$
-;sys_sms.c:440: guiClearCover();
+;sys_sms.c:443: guiClearCover();
 	call	_guiClearCover
-;sys_sms.c:441: old_selector = selector;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(_guiDrawCover_old_selector_1_135),hl
-;sys_sms.c:442: old_found = 0;
-	ld	hl,#_guiDrawCover_old_found_1_135 + 0
+;sys_sms.c:444: old_selector = selector;
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	(_guiDrawCover_old_selector_1_131),hl
+;sys_sms.c:445: old_found = 0;
+	ld	hl,#_guiDrawCover_old_found_1_131 + 0
 	ld	(hl), #0x00
-;sys_sms.c:443: old_valid = 1;
-	ld	hl,#_guiDrawCover_old_valid_1_135 + 0
+;sys_sms.c:446: old_valid = 1;
+	ld	hl,#_guiDrawCover_old_valid_1_131 + 0
 	ld	(hl), #0x01
-;sys_sms.c:444: return;
+;sys_sms.c:447: return;
 	jp	00122$
 00108$:
-;sys_sms.c:446: if (guiGetCoverMiss(selector)) {
+;sys_sms.c:449: if (guiGetCoverMiss(selector)) {
 	ld	l,6 (ix)
 	ld	h,7 (ix)
 	push	hl
@@ -1701,66 +1637,66 @@ _guiDrawCover:
 	ld	a,l
 	or	a, a
 	jr	Z,00110$
-;sys_sms.c:447: guiClearCover();
+;sys_sms.c:450: guiClearCover();
 	call	_guiClearCover
-;sys_sms.c:448: old_selector = selector;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(_guiDrawCover_old_selector_1_135),hl
-;sys_sms.c:449: old_found = 0;
-	ld	hl,#_guiDrawCover_old_found_1_135 + 0
+;sys_sms.c:451: old_selector = selector;
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	(_guiDrawCover_old_selector_1_131),hl
+;sys_sms.c:452: old_found = 0;
+	ld	hl,#_guiDrawCover_old_found_1_131 + 0
 	ld	(hl), #0x00
-;sys_sms.c:450: old_valid = 1;
-	ld	hl,#_guiDrawCover_old_valid_1_135 + 0
+;sys_sms.c:453: old_valid = 1;
+	ld	hl,#_guiDrawCover_old_valid_1_131 + 0
 	ld	(hl), #0x01
-;sys_sms.c:451: return;
+;sys_sms.c:454: return;
 	jp	00122$
 00110$:
-;sys_sms.c:453: if (old_valid && !full_repaint && selector == old_selector) {
-	ld	a,(#_guiDrawCover_old_valid_1_135 + 0)
+;sys_sms.c:456: if (old_valid && !full_repaint && selector == old_selector) {
+	ld	a,(#_guiDrawCover_old_valid_1_131 + 0)
 	or	a, a
 	jr	Z,00114$
 	ld	a,8 (ix)
 	or	a, a
 	jr	NZ,00114$
 	ld	a,6 (ix)
-	ld	iy,#_guiDrawCover_old_selector_1_135
+	ld	iy,#_guiDrawCover_old_selector_1_131
 	sub	a, 0 (iy)
 	jr	NZ,00114$
 	ld	a,7 (ix)
-	ld	iy,#_guiDrawCover_old_selector_1_135
+	ld	iy,#_guiDrawCover_old_selector_1_131
 	sub	a, 1 (iy)
 	jr	NZ,00114$
-;sys_sms.c:454: if (old_found)guiPutCoverMap();
-	ld	a,(#_guiDrawCover_old_found_1_135 + 0)
+;sys_sms.c:457: if (old_found)guiPutCoverMap();
+	ld	a,(#_guiDrawCover_old_found_1_131 + 0)
 	or	a, a
 	jr	Z,00122$
 	call	_guiPutCoverMap
-;sys_sms.c:455: return;
+;sys_sms.c:458: return;
 	jr	00122$
 00114$:
-;sys_sms.c:458: guiClearCover();
+;sys_sms.c:461: guiClearCover();
 	call	_guiClearCover
-;sys_sms.c:459: old_selector = selector;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(_guiDrawCover_old_selector_1_135),hl
-;sys_sms.c:460: old_valid = 1;
-	ld	hl,#_guiDrawCover_old_valid_1_135 + 0
-	ld	(hl), #0x01
-;sys_sms.c:461: old_found = 0;
-	ld	hl,#_guiDrawCover_old_found_1_135 + 0
-	ld	(hl), #0x00
-;sys_sms.c:463: guiMakeCoverName(rec->name, cover_name);
-	ld	hl,#_cover_name
-	push	hl
+;sys_sms.c:462: old_selector = selector;
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
+	ld	(_guiDrawCover_old_selector_1_131),hl
+;sys_sms.c:463: old_valid = 1;
+	ld	hl,#_guiDrawCover_old_valid_1_131 + 0
+	ld	(hl), #0x01
+;sys_sms.c:464: old_found = 0;
+	ld	hl,#_guiDrawCover_old_found_1_131 + 0
+	ld	(hl), #0x00
+;sys_sms.c:466: guiMakeCoverName(rec->name, cover_name);
+	ld	hl,#_cover_name
+	push	hl
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	push	hl
 	call	_guiMakeCoverName
 	pop	af
 	pop	af
-;sys_sms.c:464: resp = guiFindCover(cover_name, rec);
+;sys_sms.c:467: resp = guiFindCover(cover_name, rec);
 	ld	hl,#_cover_name
 	ld	c,4 (ix)
 	ld	b,5 (ix)
@@ -1769,32 +1705,32 @@ _guiDrawCover:
 	call	_guiFindCover
 	pop	af
 	pop	af
-;sys_sms.c:465: if (!resp) {
+;sys_sms.c:468: if (!resp) {
 	ld	-5 (ix), l
 	ld	a, l
 	or	a, a
 	jr	NZ,00120$
-;sys_sms.c:466: resp = guiLoadCover(rec);
-	ld	l,-2 (ix)
-	ld	h,-1 (ix)
+;sys_sms.c:469: resp = guiLoadCover(rec);
+	ld	l,-4 (ix)
+	ld	h,-3 (ix)
 	push	hl
 	call	_guiLoadCover
 	pop	af
-;sys_sms.c:467: if (!resp) {
+;sys_sms.c:470: if (!resp) {
 	ld	-5 (ix), l
 	ld	a, l
 	or	a, a
 	jr	NZ,00122$
-;sys_sms.c:468: old_found = 1;
-	ld	hl,#_guiDrawCover_old_found_1_135 + 0
+;sys_sms.c:471: old_found = 1;
+	ld	hl,#_guiDrawCover_old_found_1_131 + 0
 	ld	(hl), #0x01
-;sys_sms.c:469: guiPutCoverMap();
+;sys_sms.c:472: guiPutCoverMap();
 	call	_guiPutCoverMap
 	jr	00122$
 00120$:
-;sys_sms.c:472: guiSetCoverMiss(selector);
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
+;sys_sms.c:475: guiSetCoverMiss(selector);
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	push	hl
 	call	_guiSetCoverMiss
 	pop	af
@@ -1803,10 +1739,10 @@ _guiDrawCover:
 	pop	ix
 	ret
 _guiDrawCover_end::
-__str_8:
+__str_7:
 	.ascii ".cov"
 	.db 0x00
-;sys_sms.c:476: void guiMakeCoverName(u8 *src, u8 *dst) {
+;sys_sms.c:479: void guiMakeCoverName(u8 *src, u8 *dst) {
 ;	---------------------------------
 ; Function guiMakeCoverName
 ; ---------------------------------
@@ -1815,18 +1751,14 @@ _guiMakeCoverName:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-6
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:478: u8 *dot = 0;
-	ld	-4 (ix),#0x00
-	ld	-3 (ix),#0x00
-;sys_sms.c:481: ptr = dst;
-	ld	a,6 (ix)
-	ld	-6 (ix),a
-	ld	a,7 (ix)
-	ld	-5 (ix),a
-;sys_sms.c:482: while (*src != 0) {
+	push	af
+	dec	sp
+;sys_sms.c:481: u8 *dot = 0;
+	ld	de,#0x0000
+;sys_sms.c:484: ptr = dst;
+	ld	c,6 (ix)
+	ld	b,7 (ix)
+;sys_sms.c:485: while (*src != 0) {
 	ld	a,4 (ix)
 	ld	-2 (ix),a
 	ld	a,5 (ix)
@@ -1834,82 +1766,58 @@ _guiMakeCoverName:
 00103$:
 	ld	l,-2 (ix)
 	ld	h,-1 (ix)
-	ld	d,(hl)
-	ld	a,d
+	ld	a,(hl)
+	ld	-3 (ix), a
 	or	a, a
 	jr	Z,00105$
-;sys_sms.c:483: if (*src == (u8) '.')dot = ptr;
-	ld	a,d
+;sys_sms.c:486: if (*src == (u8) '.')dot = ptr;
+	ld	a,-3 (ix)
 	sub	a, #0x2E
 	jr	NZ,00102$
-	ld	a,-6 (ix)
-	ld	-4 (ix),a
-	ld	a,-5 (ix)
-	ld	-3 (ix),a
+	ld	e, c
+	ld	d, b
 00102$:
-;sys_sms.c:484: *ptr++ = *src++;
+;sys_sms.c:487: *ptr++ = *src++;
 	inc	-2 (ix)
 	jr	NZ,00125$
 	inc	-1 (ix)
 00125$:
-	pop	hl
-	push	hl
-	ld	(hl),d
-	inc	-6 (ix)
-	jr	NZ,00103$
-	inc	-5 (ix)
+	ld	a,-3 (ix)
+	ld	(bc),a
+	inc	bc
 	jr	00103$
 00105$:
-;sys_sms.c:487: if (dot == 0)dot = ptr;
-	ld	a,-3 (ix)
-	or	a,-4 (ix)
+;sys_sms.c:490: if (dot == 0)dot = ptr;
+	ld	a,d
+	or	a,e
 	jr	NZ,00107$
-	ld	a,-6 (ix)
-	ld	-4 (ix),a
-	ld	a,-5 (ix)
-	ld	-3 (ix),a
+	ld	e, c
+	ld	d, b
 00107$:
-;sys_sms.c:488: *dot++ = '.';
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(hl),#0x2E
-	inc	-4 (ix)
-	jr	NZ,00127$
-	inc	-3 (ix)
-00127$:
-;sys_sms.c:489: *dot++ = 'c';
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(hl),#0x63
-	inc	-4 (ix)
-	jr	NZ,00128$
-	inc	-3 (ix)
-00128$:
-;sys_sms.c:490: *dot++ = 'o';
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(hl),#0x6F
-	inc	-4 (ix)
-	jr	NZ,00129$
-	inc	-3 (ix)
-00129$:
-;sys_sms.c:491: *dot++ = 'v';
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(hl),#0x76
-	inc	-4 (ix)
-	jr	NZ,00130$
-	inc	-3 (ix)
-00130$:
-;sys_sms.c:492: *dot = 0;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(hl),#0x00
+;sys_sms.c:491: *dot++ = '.';
+	ld	a,#0x2E
+	ld	(de),a
+	inc	de
+;sys_sms.c:492: *dot++ = 'c';
+	ld	a,#0x63
+	ld	(de),a
+	inc	de
+;sys_sms.c:493: *dot++ = 'o';
+	ld	a,#0x6F
+	ld	(de),a
+	inc	de
+;sys_sms.c:494: *dot++ = 'v';
+	ld	a,#0x76
+	ld	(de),a
+	inc	de
+;sys_sms.c:495: *dot = 0;
+	xor	a, a
+	ld	(de),a
 	ld	sp,ix
 	pop	ix
 	ret
 _guiMakeCoverName_end::
-;sys_sms.c:495: u8 guiFindCover(u8 *name, FatFullRecord *rec) {
+;sys_sms.c:498: u8 guiFindCover(u8 *name, FatFullRecord *rec) {
 ;	---------------------------------
 ; Function guiFindCover
 ; ---------------------------------
@@ -1920,31 +1828,34 @@ _guiFindCover:
 	add	ix,sp
 	push	af
 	push	af
-;sys_sms.c:500: for (i = 0; i < fat_cov_dir_size; i++) {
-	ld	bc,#0x0000
+;sys_sms.c:503: for (i = 0; i < fat_cov_dir_size; i++) {
+	ld	de,#0x0000
 00107$:
 	ld	hl,#_fat_cov_dir_size
-	ld	a,c
+	ld	a,e
 	sub	a, (hl)
-	ld	a,b
+	ld	a,d
 	inc	hl
 	sbc	a, (hl)
 	jr	NC,00105$
-;sys_sms.c:501: resp = fat_get_full_record(fat_cov_dir[i], rec);
-	ld	e, c
-	ld	d, b
-	sla	e
-	rl	d
-	sla	e
-	rl	d
-	ld	a,(#_fat_cov_dir + 0)
-	add	a, e
-	ld	e,a
-	ld	iy,#_fat_cov_dir
-	ld	a,1 (iy)
-	adc	a, d
-	ld	d,a
-	push	bc
+;sys_sms.c:504: resp = fat_get_full_record(fat_cov_dir[i], rec);
+	ld	b,e
+	ld	c,d
+	sla	b
+	rl	c
+	sla	b
+	rl	c
+	ld	a,b
+	ld	hl,#_fat_cov_dir
+	add	a, (hl)
+	ld	b,a
+	ld	a,c
+	inc	hl
+	adc	a, (hl)
+	ld	c,a
+	push	de
+	ld	e, b
+	ld	d, c
 	ld	hl, #0x0002
 	add	hl, sp
 	ex	de, hl
@@ -1963,15 +1874,15 @@ _guiFindCover:
 	pop	af
 	pop	af
 	pop	af
-	pop	bc
-;sys_sms.c:502: if (resp)return resp;
+	pop	de
+;sys_sms.c:505: if (resp)return resp;
 	ld	a,l
 	or	a, a
 	jr	NZ,00109$
-;sys_sms.c:503: if (str_eq_ncase(name, rec->name))return 0;
+;sys_sms.c:506: if (str_eq_ncase(name, rec->name))return 0;
 	ld	l,6 (ix)
 	ld	h,7 (ix)
-	push	bc
+	push	de
 	push	hl
 	ld	l,4 (ix)
 	ld	h,5 (ix)
@@ -1980,24 +1891,24 @@ _guiFindCover:
 	pop	af
 	pop	af
 	ld	a,l
-	pop	bc
+	pop	de
 	or	a, a
 	jr	Z,00108$
 	ld	l,#0x00
 	jr	00109$
 00108$:
-;sys_sms.c:500: for (i = 0; i < fat_cov_dir_size; i++) {
-	inc	bc
+;sys_sms.c:503: for (i = 0; i < fat_cov_dir_size; i++) {
+	inc	de
 	jr	00107$
 00105$:
-;sys_sms.c:506: return 1;
+;sys_sms.c:509: return 1;
 	ld	l,#0x01
 00109$:
 	ld	sp,ix
 	pop	ix
 	ret
 _guiFindCover_end::
-;sys_sms.c:509: u8 guiLoadCover(FatFullRecord *rec) {
+;sys_sms.c:512: u8 guiLoadCover(FatFullRecord *rec) {
 ;	---------------------------------
 ; Function guiLoadCover
 ; ---------------------------------
@@ -2006,17 +1917,15 @@ _guiLoadCover:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-18
+	ld	hl,#-12
 	add	hl,sp
 	ld	sp,hl
-;sys_sms.c:520: buff = osMallocRam(512);
+;sys_sms.c:523: buff = osMallocRam(512);
 	ld	hl,#0x0200
 	push	hl
 	call	_osMallocRam
-	pop	af
-	ld	-11 (ix),l
-	ld	-10 (ix),h
-;sys_sms.c:521: resp = fat_open_file(rec, 0);
+;sys_sms.c:524: resp = fat_open_file(rec, 0);
+	ex	(sp),hl
 	ld	hl,#0x0000
 	push	hl
 	ld	l,4 (ix)
@@ -2025,437 +1934,426 @@ _guiLoadCover:
 	call	_fat_open_file
 	pop	af
 	pop	af
-;sys_sms.c:522: if (resp) {
-	ld	-14 (ix), l
+	pop	bc
+;sys_sms.c:525: if (resp) {
+	ld	-8 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00102$
-;sys_sms.c:523: osReleaseRam(512);
+;sys_sms.c:526: osReleaseRam(512);
 	ld	hl,#0x0200
 	push	hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:524: return resp;
-	ld	l,-14 (ix)
+;sys_sms.c:527: return resp;
+	ld	l,-8 (ix)
 	jp	00141$
 00102$:
-;sys_sms.c:526: if (file.sec_available == 0) {
-	ld	hl, #(_file + 0x000c) + 0
-	ld	a,(hl)
-	ld	-3 (ix),a
-	inc	hl
-	ld	a,(hl)
-	ld	-2 (ix), a
-	or	a,-3 (ix)
+;sys_sms.c:529: if (file.sec_available == 0) {
+	ld	hl, (#(_file + 0x000c) + 0)
+	ld	a,h
+	or	a,l
 	jr	NZ,00104$
-;sys_sms.c:527: osReleaseRam(512);
+;sys_sms.c:530: osReleaseRam(512);
 	ld	hl,#0x0200
 	push	hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:528: return 1;
+;sys_sms.c:531: return 1;
 	ld	l,#0x01
 	jp	00141$
 00104$:
-;sys_sms.c:531: resp = fat_read(buff, 1, RAM);
+;sys_sms.c:534: resp = fat_read(buff, 1, RAM);
+	push	bc
 	ld	a,#0x01
 	push	af
 	inc	sp
 	ld	hl,#0x0001
 	push	hl
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	push	hl
+	push	bc
 	call	_fat_read
 	pop	af
 	pop	af
 	inc	sp
-;sys_sms.c:532: if (resp) {
-	ld	-14 (ix), l
+	pop	bc
+;sys_sms.c:535: if (resp) {
+	ld	-8 (ix), l
 	ld	a, l
 	or	a, a
 	jr	Z,00106$
-;sys_sms.c:533: osReleaseRam(512);
+;sys_sms.c:536: osReleaseRam(512);
 	ld	hl,#0x0200
 	push	hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:534: return resp;
-	ld	l,-14 (ix)
+;sys_sms.c:537: return resp;
+	ld	l,-8 (ix)
 	jp	00141$
 00106$:
-;sys_sms.c:537: if (buff[0] != COVER_MAGIC_0)resp = 1;
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	ld	a,(hl)
+;sys_sms.c:540: if (buff[0] != COVER_MAGIC_0)resp = 1;
+	ld	a,(bc)
 	sub	a, #0x43
 	jr	Z,00108$
-	ld	-14 (ix),#0x01
+	ld	-8 (ix),#0x01
 00108$:
-;sys_sms.c:538: if (buff[1] != COVER_MAGIC_1)resp = 1;
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
+;sys_sms.c:541: if (buff[1] != COVER_MAGIC_1)resp = 1;
+	ld	l, c
+	ld	h, b
 	inc	hl
 	ld	a,(hl)
 	sub	a, #0x4F
 	jr	Z,00110$
-	ld	-14 (ix),#0x01
+	ld	-8 (ix),#0x01
 00110$:
-;sys_sms.c:539: if (buff[2] != COVER_MAGIC_2)resp = 1;
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
+;sys_sms.c:542: if (buff[2] != COVER_MAGIC_2)resp = 1;
+	ld	l, c
+	ld	h, b
 	inc	hl
 	inc	hl
 	ld	a,(hl)
 	sub	a, #0x56
 	jr	Z,00112$
-	ld	-14 (ix),#0x01
+	ld	-8 (ix),#0x01
 00112$:
-;sys_sms.c:540: if (buff[3] != COVER_MAGIC_3)resp = 1;
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	inc	hl
-	inc	hl
-	inc	hl
-	ld	a,(hl)
+;sys_sms.c:543: if (buff[3] != COVER_MAGIC_3)resp = 1;
+	push	bc
+	pop	iy
+	ld	a,3 (iy)
 	sub	a, #0x31
 	jr	Z,00114$
-	ld	-14 (ix),#0x01
+	ld	-8 (ix),#0x01
 00114$:
-;sys_sms.c:541: if (buff[4] == 0 || buff[4] > COVER_MAX_W)resp = 1;
-	ld	c,-11 (ix)
-	ld	b,-10 (ix)
+;sys_sms.c:544: if (buff[4] == 0 || buff[4] > COVER_MAX_W)resp = 1;
 	push	bc
 	pop	iy
 	ld	a,4 (iy)
-	ld	-3 (ix), a
+	ld	-5 (ix), a
 	or	a, a
 	jr	Z,00115$
 	ld	a,#0x0E
-	sub	a, -3 (ix)
+	sub	a, -5 (ix)
 	jr	NC,00116$
 00115$:
-	ld	-14 (ix),#0x01
+	ld	-8 (ix),#0x01
 00116$:
-;sys_sms.c:542: if (buff[5] == 0 || buff[5] > COVER_MAX_H)resp = 1;
-	ld	iy,#0x0005
-	ld	e,-11 (ix)
-	ld	d,-10 (ix)
-	add	iy, de
-	ld	a, 0 (iy)
-	ld	-1 (ix), a
+;sys_sms.c:545: if (buff[5] == 0 || buff[5] > COVER_MAX_H)resp = 1;
+	ld	hl,#0x0005
+	add	hl,bc
+	ld	e,(hl)
+	ld	a,e
 	or	a, a
 	jr	Z,00118$
 	ld	a,#0x12
-	sub	a, -1 (ix)
+	sub	a, e
 	jr	NC,00119$
 00118$:
-	ld	-14 (ix),#0x01
+	ld	-8 (ix),#0x01
 00119$:
-;sys_sms.c:543: if (resp) {
-	ld	a,-14 (ix)
+;sys_sms.c:546: if (resp) {
+	ld	a,-8 (ix)
 	or	a, a
 	jr	Z,00122$
-;sys_sms.c:544: osReleaseRam(512);
+;sys_sms.c:547: osReleaseRam(512);
 	ld	hl,#0x0200
 	push	hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:545: return resp;
-	ld	l,-14 (ix)
+;sys_sms.c:548: return resp;
+	ld	l,-8 (ix)
 	jp	00141$
 00122$:
-;sys_sms.c:548: cover_loaded_w = buff[4];
-	ld	a,-3 (ix)
+;sys_sms.c:551: cover_loaded_w = buff[4];
+	ld	a,-5 (ix)
 	ld	(#_cover_loaded_w + 0),a
-;sys_sms.c:549: cover_loaded_h = buff[5];
-	ld	a,-1 (ix)
-	ld	(#_cover_loaded_h + 0),a
-;sys_sms.c:550: tile_bytes = (u16) cover_loaded_w * cover_loaded_h * 32;
+;sys_sms.c:552: cover_loaded_h = buff[5];
+	ld	hl,#_cover_loaded_h + 0
+	ld	(hl), e
+;sys_sms.c:553: tile_bytes = (u16) cover_loaded_w * cover_loaded_h * 32;
 	ld	hl,#_cover_loaded_w + 0
 	ld	e, (hl)
 	ld	d,#0x00
 	ld	iy,#_cover_loaded_h
 	ld	l,0 (iy)
 	ld	h,#0x00
+	push	bc
 	push	hl
 	push	de
 	call	__mulint_rrx_s
 	pop	af
 	pop	af
+	pop	bc
 	add	hl, hl
 	add	hl, hl
 	add	hl, hl
 	add	hl, hl
 	add	hl, hl
-	ex	(sp), hl
-;sys_sms.c:551: bytes_left = tile_bytes;
-	ld	a,-18 (ix)
-	ld	-13 (ix),a
-	ld	a,-17 (ix)
-	ld	-12 (ix),a
-;sys_sms.c:555: g_set_vdp_reg(VDP_REG_MODE2, 0);
+;sys_sms.c:554: bytes_left = tile_bytes;
+	ld	-7 (ix),l
+	ld	-6 (ix),h
+;sys_sms.c:558: g_set_vdp_reg(VDP_REG_MODE2, 0);
+	push	bc
+	push	hl
 	ld	hl,#0x0001
 	push	hl
 	call	_g_set_vdp_reg
 	pop	af
-;sys_sms.c:557: chunk = 512 - src;
-	ld	-9 (ix),#0xF0
-	ld	-8 (ix),#0x01
-;sys_sms.c:558: if (chunk > bytes_left)chunk = bytes_left;
-	ld	a,-13 (ix)
+	pop	de
+	pop	bc
+;sys_sms.c:560: chunk = 512 - src;
+	ld	hl,#0x01F0
+	ex	(sp), hl
+;sys_sms.c:561: if (chunk > bytes_left)chunk = bytes_left;
+	ld	a,e
 	sub	a, #0xF0
-	ld	a,-12 (ix)
+	ld	a,d
 	sbc	a, #0x01
 	jr	NC,00124$
-	ld	a,-13 (ix)
-	ld	-9 (ix),a
-	ld	a,-12 (ix)
-	ld	-8 (ix),a
+	inc	sp
+	inc	sp
+	push	de
 00124$:
-;sys_sms.c:559: g_vram_wr(&buff[src], dst, chunk);
-	ld	a,-11 (ix)
-	add	a, #0x10
-	ld	l,a
-	ld	a,-10 (ix)
-	adc	a, #0x00
-	ld	h,a
-	ld	c,-9 (ix)
-	ld	b,-8 (ix)
+;sys_sms.c:562: g_vram_wr(&buff[src], dst, chunk);
+	ld	iy,#0x0010
+	add	iy, bc
 	push	bc
-	ld	bc,#0x1400
-	push	bc
+	push	de
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
 	push	hl
+	ld	hl,#0x1400
+	push	hl
+	push	iy
 	call	_g_vram_wr
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:560: bytes_left -= chunk;
-	ld	a,-13 (ix)
-	sub	a, -9 (ix)
-	ld	-13 (ix),a
+	pop	af
+	pop	af
+	pop	af
+	pop	de
+	pop	bc
+;sys_sms.c:563: bytes_left -= chunk;
+	ld	a,e
+	sub	a, -12 (ix)
+	ld	e,a
+	ld	a,d
+	sbc	a, -11 (ix)
+	ld	d,a
+;sys_sms.c:564: dst += chunk;
 	ld	a,-12 (ix)
-	sbc	a, -8 (ix)
-	ld	-12 (ix),a
-;sys_sms.c:561: dst += chunk;
-	ld	a,-9 (ix)
 	add	a, #0x00
-	ld	-16 (ix),a
-	ld	a,-8 (ix)
+	ld	-10 (ix),a
+	ld	a,-11 (ix)
 	adc	a, #0x14
-	ld	-15 (ix),a
-;sys_sms.c:563: while (bytes_left) {
+	ld	-9 (ix),a
+;sys_sms.c:566: while (bytes_left) {
 00129$:
-	ld	a,-12 (ix)
-	or	a,-13 (ix)
+	ld	a,d
+	or	a,e
 	jp	Z,00131$
-;sys_sms.c:564: if (file.sec_available == 0) {
+;sys_sms.c:567: if (file.sec_available == 0) {
 	ld	hl, (#(_file + 0x000c) + 0)
 	ld	a,h
 	or	a,l
 	jr	NZ,00126$
-;sys_sms.c:565: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
+;sys_sms.c:568: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
 	ld	hl,#0x4001
 	push	hl
 	call	_g_set_vdp_reg
-;sys_sms.c:566: osReleaseRam(512);
+;sys_sms.c:569: osReleaseRam(512);
 	ld	hl, #0x0200
 	ex	(sp),hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:567: return 1;
+;sys_sms.c:570: return 1;
 	ld	l,#0x01
 	jp	00141$
 00126$:
-;sys_sms.c:569: resp = fat_read(buff, 1, RAM);
-	ld	a,#0x01
-	push	af
-	inc	sp
-	ld	hl,#0x0001
-	push	hl
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	push	hl
-	call	_fat_read
-	pop	af
-	pop	af
-	inc	sp
-;sys_sms.c:570: if (resp) {
-	ld	-14 (ix), l
-	ld	a, l
-	or	a, a
-	jr	Z,00128$
-;sys_sms.c:571: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
-	ld	hl,#0x4001
-	push	hl
-	call	_g_set_vdp_reg
-;sys_sms.c:572: osReleaseRam(512);
-	ld	hl, #0x0200
-	ex	(sp),hl
-	call	_osReleaseRam
-	pop	af
-;sys_sms.c:573: return resp;
-	ld	l,-14 (ix)
-	jp	00141$
-00128$:
-;sys_sms.c:575: chunk = bytes_left > 512 ? 512 : bytes_left;
-	xor	a, a
-	cp	a, -13 (ix)
-	ld	a,#0x02
-	sbc	a, -12 (ix)
-	jr	NC,00143$
-	ld	-3 (ix),#0x00
-	ld	-2 (ix),#0x02
-	jr	00144$
-00143$:
-	ld	a,-13 (ix)
-	ld	-3 (ix),a
-	ld	a,-12 (ix)
-	ld	-2 (ix),a
-00144$:
-	ld	a,-3 (ix)
-	ld	-9 (ix),a
-	ld	a,-2 (ix)
-	ld	-8 (ix),a
-;sys_sms.c:576: g_vram_wr(buff, dst, chunk);
-	ld	a,-11 (ix)
-	ld	-3 (ix),a
-	ld	a,-10 (ix)
-	ld	-2 (ix),a
-	ld	l,-9 (ix)
-	ld	h,-8 (ix)
-	push	hl
-	ld	l,-16 (ix)
-	ld	h,-15 (ix)
-	push	hl
-	ld	l,-3 (ix)
-	ld	h,-2 (ix)
-	push	hl
-	call	_g_vram_wr
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:577: bytes_left -= chunk;
-	ld	a,-13 (ix)
-	sub	a, -9 (ix)
-	ld	-13 (ix),a
-	ld	a,-12 (ix)
-	sbc	a, -8 (ix)
-	ld	-12 (ix),a
-;sys_sms.c:578: dst += chunk;
-	ld	a,-16 (ix)
-	add	a, -9 (ix)
-	ld	-16 (ix),a
-	ld	a,-15 (ix)
-	adc	a, -8 (ix)
-	ld	-15 (ix),a
-	jp	00129$
-00131$:
-;sys_sms.c:581: if (rec->size >= (u32) COVER_HDR_SIZE + tile_bytes + COVER_PAL_SIZE) {
-	ld	l,4 (ix)
-	ld	h,5 (ix)
-	ld	de, #0x00E0
-	add	hl, de
-	ld	e,(hl)
-	inc	hl
-	ld	d,(hl)
-	inc	hl
-	ld	c,(hl)
-	inc	hl
-	ld	b,(hl)
-	ld	a,-18 (ix)
-	ld	-7 (ix),a
-	ld	a,-17 (ix)
-	ld	-6 (ix),a
-	ld	-5 (ix),#0x00
-	ld	-4 (ix),#0x00
-	ld	a,-7 (ix)
-	add	a, #0x20
-	ld	-7 (ix),a
-	ld	a,-6 (ix)
-	adc	a, #0x00
-	ld	-6 (ix),a
-	ld	a,-5 (ix)
-	adc	a, #0x00
-	ld	-5 (ix),a
-	ld	a,-4 (ix)
-	adc	a, #0x00
-	ld	-4 (ix),a
-	ld	a,e
-	sub	a, -7 (ix)
-	ld	a,d
-	sbc	a, -6 (ix)
-	ld	a,c
-	sbc	a, -5 (ix)
-	ld	a,b
-	sbc	a, -4 (ix)
-	jr	C,00139$
-;sys_sms.c:582: pal_pos = (COVER_HDR_SIZE + tile_bytes) & 511;
-	ld	a,-18 (ix)
-	add	a, #0x10
-	ld	e,a
-	ld	a,-17 (ix)
-	adc	a, #0x00
-	and	a, #0x01
-;sys_sms.c:583: if (pal_pos == 0) {
-	ld	d,a
-	or	a,e
-	jr	NZ,00137$
-;sys_sms.c:584: if (file.sec_available == 0) {
-	ld	hl, (#(_file + 0x000c) + 0)
-	ld	a,h
-	or	a,l
-	jr	NZ,00133$
-;sys_sms.c:585: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
-	ld	hl,#0x4001
-	push	hl
-	call	_g_set_vdp_reg
-;sys_sms.c:586: osReleaseRam(512);
-	ld	hl, #0x0200
-	ex	(sp),hl
-	call	_osReleaseRam
-	pop	af
-;sys_sms.c:587: return 1;
-	ld	l,#0x01
-	jr	00141$
-00133$:
-;sys_sms.c:589: resp = fat_read(buff, 1, RAM);
+;sys_sms.c:572: resp = fat_read(buff, 1, RAM);
+	push	bc
 	push	de
 	ld	a,#0x01
 	push	af
 	inc	sp
 	ld	hl,#0x0001
 	push	hl
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	push	hl
+	push	bc
 	call	_fat_read
 	pop	af
 	pop	af
 	inc	sp
 	pop	de
-;sys_sms.c:590: if (resp) {
-	ld	-14 (ix), l
+	pop	bc
+;sys_sms.c:573: if (resp) {
+	ld	-8 (ix), l
 	ld	a, l
 	or	a, a
-	jr	Z,00137$
-;sys_sms.c:591: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
+	jr	Z,00128$
+;sys_sms.c:574: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
 	ld	hl,#0x4001
 	push	hl
 	call	_g_set_vdp_reg
-;sys_sms.c:592: osReleaseRam(512);
+;sys_sms.c:575: osReleaseRam(512);
 	ld	hl, #0x0200
 	ex	(sp),hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:593: return resp;
-	ld	l,-14 (ix)
+;sys_sms.c:576: return resp;
+	ld	l,-8 (ix)
+	jp	00141$
+00128$:
+;sys_sms.c:578: chunk = bytes_left > 512 ? 512 : bytes_left;
+	xor	a, a
+	cp	a, e
+	ld	a,#0x02
+	sbc	a, d
+	jr	NC,00143$
+	ld	hl,#0x0200
+	jr	00144$
+00143$:
+	ld	l, e
+	ld	h, d
+00144$:
+	inc	sp
+	inc	sp
+	push	hl
+;sys_sms.c:579: g_vram_wr(buff, dst, chunk);
+	push	bc
+	pop	iy
+	push	bc
+	push	de
+	ld	l,-12 (ix)
+	ld	h,-11 (ix)
+	push	hl
+	ld	l,-10 (ix)
+	ld	h,-9 (ix)
+	push	hl
+	push	iy
+	call	_g_vram_wr
+	pop	af
+	pop	af
+	pop	af
+	pop	de
+	pop	bc
+;sys_sms.c:580: bytes_left -= chunk;
+	ld	a,e
+	sub	a, -12 (ix)
+	ld	e,a
+	ld	a,d
+	sbc	a, -11 (ix)
+	ld	d,a
+;sys_sms.c:581: dst += chunk;
+	ld	a,-10 (ix)
+	add	a, -12 (ix)
+	ld	-10 (ix),a
+	ld	a,-9 (ix)
+	adc	a, -11 (ix)
+	ld	-9 (ix),a
+	jp	00129$
+00131$:
+;sys_sms.c:584: if (rec->size >= (u32) COVER_HDR_SIZE + tile_bytes + COVER_PAL_SIZE) {
+	ld	l,4 (ix)
+	ld	h,5 (ix)
+	ld	de, #0x00E0
+	add	hl, de
+	ld	a,(hl)
+	ld	-4 (ix),a
+	inc	hl
+	ld	a,(hl)
+	ld	-3 (ix),a
+	inc	hl
+	ld	a,(hl)
+	ld	-2 (ix),a
+	inc	hl
+	ld	a,(hl)
+	ld	-1 (ix),a
+	ld	h,-7 (ix)
+	ld	l,-6 (ix)
+	ld	de,#0x0000
+	ld	a,h
+	add	a, #0x20
+	ld	h,a
+	ld	a,l
+	adc	a, #0x00
+	ld	l,a
+	ld	a,d
+	adc	a, #0x00
+	ld	d,a
+	ld	a,e
+	adc	a, #0x00
+	ld	e,a
+	ld	a,-4 (ix)
+	sub	a, h
+	ld	a,-3 (ix)
+	sbc	a, l
+	ld	a,-2 (ix)
+	sbc	a, d
+	ld	a,-1 (ix)
+	sbc	a, e
+	jr	C,00139$
+;sys_sms.c:585: pal_pos = (COVER_HDR_SIZE + tile_bytes) & 511;
+	ld	a,-7 (ix)
+	add	a, #0x10
+	ld	d,a
+	ld	a,-6 (ix)
+	adc	a, #0x00
+	and	a, #0x01
+;sys_sms.c:586: if (pal_pos == 0) {
+	ld	e,a
+	or	a,d
+	jr	NZ,00137$
+;sys_sms.c:587: if (file.sec_available == 0) {
+	ld	hl, (#(_file + 0x000c) + 0)
+	ld	a,h
+	or	a,l
+	jr	NZ,00133$
+;sys_sms.c:588: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
+	ld	hl,#0x4001
+	push	hl
+	call	_g_set_vdp_reg
+;sys_sms.c:589: osReleaseRam(512);
+	ld	hl, #0x0200
+	ex	(sp),hl
+	call	_osReleaseRam
+	pop	af
+;sys_sms.c:590: return 1;
+	ld	l,#0x01
+	jr	00141$
+00133$:
+;sys_sms.c:592: resp = fat_read(buff, 1, RAM);
+	push	bc
+	push	de
+	ld	a,#0x01
+	push	af
+	inc	sp
+	ld	hl,#0x0001
+	push	hl
+	push	bc
+	call	_fat_read
+	pop	af
+	pop	af
+	inc	sp
+	pop	de
+	pop	bc
+;sys_sms.c:593: if (resp) {
+	ld	-8 (ix), l
+	ld	a, l
+	or	a, a
+	jr	Z,00137$
+;sys_sms.c:594: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
+	ld	hl,#0x4001
+	push	hl
+	call	_g_set_vdp_reg
+;sys_sms.c:595: osReleaseRam(512);
+	ld	hl, #0x0200
+	ex	(sp),hl
+	call	_osReleaseRam
+	pop	af
+;sys_sms.c:596: return resp;
+	ld	l,-8 (ix)
 	jr	00141$
 00137$:
-;sys_sms.c:596: g_set_pal(&buff[pal_pos], 0, COVER_PAL_SIZE);
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
-	add	hl,de
+;sys_sms.c:599: g_set_pal(&buff[pal_pos], 0, COVER_PAL_SIZE);
+	ld	l, d
+	ld	h, e
+	add	hl,bc
 	ex	de,hl
 	ld	hl,#0x1000
 	push	hl
@@ -2465,7 +2363,7 @@ _guiLoadCover:
 	pop	af
 	jr	00140$
 00139$:
-;sys_sms.c:598: g_set_pal(pal_sms, 0, COVER_PAL_SIZE);
+;sys_sms.c:601: g_set_pal(pal_sms, 0, COVER_PAL_SIZE);
 	ld	de,#_pal_sms
 	ld	hl,#0x1000
 	push	hl
@@ -2474,33 +2372,33 @@ _guiLoadCover:
 	pop	af
 	pop	af
 00140$:
-;sys_sms.c:601: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
+;sys_sms.c:604: g_set_vdp_reg(VDP_REG_MODE2, VDP_MOD2_BLK);
 	ld	hl,#0x4001
 	push	hl
 	call	_g_set_vdp_reg
-;sys_sms.c:602: osReleaseRam(512);
+;sys_sms.c:605: osReleaseRam(512);
 	ld	hl, #0x0200
 	ex	(sp),hl
 	call	_osReleaseRam
 	pop	af
-;sys_sms.c:603: return 0;
+;sys_sms.c:606: return 0;
 	ld	l,#0x00
 00141$:
 	ld	sp,ix
 	pop	ix
 	ret
 _guiLoadCover_end::
-;sys_sms.c:606: void guiClearCover() {
+;sys_sms.c:609: void guiClearCover() {
 ;	---------------------------------
 ; Function guiClearCover
 ; ---------------------------------
 _guiClearCover_start::
 _guiClearCover:
-;sys_sms.c:608: gSetPal(0);
+;sys_sms.c:611: gSetPal(0);
 	ld	hl,#0x0000
 	push	hl
 	call	_gSetPal
-;sys_sms.c:609: gFillRect(0, COVER_X, COVER_Y, COVER_MAX_W, COVER_MAX_H);
+;sys_sms.c:612: gFillRect(0, COVER_X, COVER_Y, COVER_MAX_W, COVER_MAX_H);
 	ld	hl, #0x120E
 	ex	(sp),hl
 	ld	hl,#0x0312
@@ -2508,18 +2406,18 @@ _guiClearCover:
 	ld	hl,#0x0000
 	push	hl
 	call	_gFillRect
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:610: cover_loaded_w = 0;
+	pop	af
+	pop	af
+	pop	af
+;sys_sms.c:613: cover_loaded_w = 0;
 	ld	hl,#_cover_loaded_w + 0
 	ld	(hl), #0x00
-;sys_sms.c:611: cover_loaded_h = 0;
+;sys_sms.c:614: cover_loaded_h = 0;
 	ld	hl,#_cover_loaded_h + 0
 	ld	(hl), #0x00
 	ret
 _guiClearCover_end::
-;sys_sms.c:614: void guiPutCoverMap() {
+;sys_sms.c:617: void guiPutCoverMap() {
 ;	---------------------------------
 ; Function guiPutCoverMap
 ; ---------------------------------
@@ -2528,103 +2426,95 @@ _guiPutCoverMap:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-5
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:621: if (cover_loaded_w == 0 || cover_loaded_h == 0)return;
+	push	af
+	push	af
+;sys_sms.c:624: if (cover_loaded_w == 0 || cover_loaded_h == 0)return;
 	ld	a,(#_cover_loaded_w + 0)
 	or	a, a
 	jp	Z,00112$
 	ld	a,(#_cover_loaded_h + 0)
 	or	a, a
-	jp	Z,00112$
-;sys_sms.c:623: gSetPal(0);
+	jr	Z,00112$
+;sys_sms.c:626: gSetPal(0);
 	ld	hl,#0x0000
 	push	hl
 	call	_gSetPal
 	pop	af
-;sys_sms.c:624: tile = COVER_TILE_BASE;
-	ld	bc,#0x00A0
-;sys_sms.c:625: for (y = 0; y < cover_loaded_h; y++) {
-	ld	-5 (ix),#0x00
+;sys_sms.c:627: tile = COVER_TILE_BASE;
+	ld	de,#0x00A0
+;sys_sms.c:628: for (y = 0; y < cover_loaded_h; y++) {
+	ld	-4 (ix),#0x00
 00110$:
 	ld	hl,#_cover_loaded_h
-	ld	a,-5 (ix)
+	ld	a,-4 (ix)
 	sub	a, (hl)
 	jr	NC,00112$
-;sys_sms.c:626: gSetXY(COVER_X, COVER_Y + y);
-	ld	a,-5 (ix)
+;sys_sms.c:629: gSetXY(COVER_X, COVER_Y + y);
+	ld	a,-4 (ix)
 	add	a, #0x03
-	push	bc
+	push	de
 	ld	d,a
 	ld	e,#0x12
 	push	de
 	call	_gSetXY
 	pop	af
-	pop	bc
-;sys_sms.c:627: ptr = (u16 *) & gfx_buff[g_ptr];
+	pop	de
+;sys_sms.c:630: ptr = (u16 *) & gfx_buff[g_ptr];
 	ld	hl,(_g_ptr)
 	add	hl, hl
-	ld	de,#_gfx_buff
-	add	hl,de
-	ld	-4 (ix),l
-	ld	-3 (ix),h
-;sys_sms.c:628: for (x = 0; x < cover_loaded_w; x++) {
-	ld	-2 (ix),c
-	ld	-1 (ix),b
-	ld	d,#0x00
+	ld	bc,#_gfx_buff
+	add	hl,bc
+	ld	-2 (ix),l
+	ld	-1 (ix),h
+;sys_sms.c:631: for (x = 0; x < cover_loaded_w; x++) {
+	ld	-3 (ix),#0x00
 00107$:
 	ld	hl,#_cover_loaded_w
-	ld	a,d
+	ld	a,-3 (ix)
 	sub	a, (hl)
 	jr	NC,00119$
-;sys_sms.c:629: *ptr++ = tile++ | g_current_pal;
-	ld	e,-2 (ix)
-	ld	b,-1 (ix)
-	inc	-2 (ix)
-	jr	NZ,00131$
-	inc	-1 (ix)
-00131$:
-	ld	a,e
+;sys_sms.c:632: *ptr++ = tile++ | g_current_pal;
+	ld	b,e
+	ld	c,d
+	inc	de
+	ld	a,b
 	ld	hl,#_g_current_pal + 0
 	or	a,(hl)
-	ld	e,a
-	ld	a,b
+	ld	b,a
+	ld	a,c
 	ld	hl,#_g_current_pal + 1
 	or	a,(hl)
-	ld	b,a
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	(hl),e
-	inc	hl
+	ld	c,a
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
 	ld	(hl),b
-	ld	a,-4 (ix)
+	inc	hl
+	ld	(hl),c
+	ld	a,-2 (ix)
 	add	a, #0x02
-	ld	-4 (ix),a
-	ld	a,-3 (ix)
+	ld	-2 (ix),a
+	ld	a,-1 (ix)
 	adc	a, #0x00
-	ld	-3 (ix),a
-;sys_sms.c:628: for (x = 0; x < cover_loaded_w; x++) {
-	inc	d
+	ld	-1 (ix),a
+;sys_sms.c:631: for (x = 0; x < cover_loaded_w; x++) {
+	inc	-3 (ix)
 	jr	00107$
 00119$:
-	ld	c,-2 (ix)
-	ld	b,-1 (ix)
-;sys_sms.c:625: for (y = 0; y < cover_loaded_h; y++) {
-	inc	-5 (ix)
+;sys_sms.c:628: for (y = 0; y < cover_loaded_h; y++) {
+	inc	-4 (ix)
 	jr	00110$
 00112$:
 	ld	sp,ix
 	pop	ix
 	ret
 _guiPutCoverMap_end::
-;sys_sms.c:634: void guiResetCoverCache() {
+;sys_sms.c:637: void guiResetCoverCache() {
 ;	---------------------------------
 ; Function guiResetCoverCache
 ; ---------------------------------
 _guiResetCoverCache_start::
 _guiResetCoverCache:
-;sys_sms.c:636: sysMemSet(cover_miss, 0, (OS_MAX_DIR_SIZE + 7) / 8);
+;sys_sms.c:639: sysMemSet(cover_miss, 0, (OS_MAX_DIR_SIZE + 7) / 8);
 	ld	de,#_cover_miss
 	ld	hl,#0x0040
 	push	hl
@@ -2638,7 +2528,7 @@ _guiResetCoverCache:
 	inc	sp
 	ret
 _guiResetCoverCache_end::
-;sys_sms.c:639: u8 guiGetCoverMiss(u16 selector) {
+;sys_sms.c:642: u8 guiGetCoverMiss(u16 selector) {
 ;	---------------------------------
 ; Function guiGetCoverMiss
 ; ---------------------------------
@@ -2647,45 +2537,44 @@ _guiGetCoverMiss:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-;sys_sms.c:641: if (selector >= OS_MAX_DIR_SIZE)return 0;
+;sys_sms.c:644: if (selector >= OS_MAX_DIR_SIZE)return 0;
 	ld	a,5 (ix)
 	and	a, #0xFE
 	jr	Z,00102$
 	ld	l,#0x00
 	jr	00103$
 00102$:
-;sys_sms.c:642: return cover_miss[selector >> 3] & (1 << (selector & 7));
+;sys_sms.c:645: return cover_miss[selector >> 3] & (1 << (selector & 7));
 	ld	hl,#_cover_miss
 	ld	e,4 (ix)
 	ld	d,5 (ix)
+	ld	b,#0x03
+00109$:
 	srl	d
 	rr	e
-	srl	d
-	rr	e
-	srl	d
-	rr	e
+	djnz	00109$
 	add	hl,de
-	ld	e,(hl)
+	ld	d,(hl)
 	ld	a,4 (ix)
 	and	a, #0x07
-	ld	b, a
+	ld	b,a
 	push	af
 	ld	hl,#0x0001
 	pop	af
 	inc	b
-	jr	00110$
-00109$:
-	add	hl, hl
+	jr	00111$
 00110$:
-	djnz	00109$
+	add	hl, hl
+00111$:
+	djnz	00110$
 	ld	a,l
-	and	a, e
+	and	a, d
 	ld	l,a
 00103$:
 	pop	ix
 	ret
 _guiGetCoverMiss_end::
-;sys_sms.c:645: void guiSetCoverMiss(u16 selector) {
+;sys_sms.c:648: void guiSetCoverMiss(u16 selector) {
 ;	---------------------------------
 ; Function guiSetCoverMiss
 ; ---------------------------------
@@ -2694,44 +2583,43 @@ _guiSetCoverMiss:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-;sys_sms.c:647: if (selector >= OS_MAX_DIR_SIZE)return;
+;sys_sms.c:650: if (selector >= OS_MAX_DIR_SIZE)return;
 	ld	a,5 (ix)
 	and	a, #0xFE
 	jr	NZ,00103$
-;sys_sms.c:648: cover_miss[selector >> 3] |= 1 << (selector & 7);
+;sys_sms.c:651: cover_miss[selector >> 3] |= 1 << (selector & 7);
 	ld	l,4 (ix)
 	ld	h,5 (ix)
+	ld	b,#0x03
+00109$:
 	srl	h
 	rr	l
-	srl	h
-	rr	l
-	srl	h
-	rr	l
+	djnz	00109$
 	ld	de,#_cover_miss
 	add	hl,de
-	ld	e,(hl)
+	ld	d,(hl)
 	ld	a,4 (ix)
 	and	a, #0x07
 	ld	b,a
 	push	af
-	ld	c,#0x01
-	ld	d,#0x00
+	ld	e,#0x01
+	ld	c,#0x00
 	pop	af
 	inc	b
-	jr	00110$
-00109$:
-	sla	c
-	rl	d
+	jr	00111$
 00110$:
-	djnz	00109$
-	ld	a,c
-	or	a, e
+	sla	e
+	rl	c
+00111$:
+	djnz	00110$
+	ld	a,e
+	or	a, d
 	ld	(hl),a
 00103$:
 	pop	ix
 	ret
 _guiSetCoverMiss_end::
-;sys_sms.c:651: u8 guiDrawMenu(u8 *str[], u16 def_select) {
+;sys_sms.c:654: u8 guiDrawMenu(u8 *str[], u16 def_select) {
 ;	---------------------------------
 ; Function guiDrawMenu
 ; ---------------------------------
@@ -2740,15 +2628,17 @@ _guiDrawMenu:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-21
+	ld	hl,#-22
 	add	hl,sp
 	ld	sp,hl
-;sys_sms.c:658: u16 selector = def_select;
+;sys_sms.c:661: u16 selector = def_select;
 	ld	a,6 (ix)
-	ld	-17 (ix),a
+	ld	-22 (ix),a
 	ld	a,7 (ix)
-	ld	-16 (ix),a
-;sys_sms.c:661: while (str[items] != 0)items++;
+	ld	-21 (ix),a
+;sys_sms.c:663: u8 passo = 2;
+	ld	-20 (ix),#0x02
+;sys_sms.c:665: while (str[items] != 0)items++;
 	ld	bc,#0x0000
 00101$:
 	ld	l, c
@@ -2765,301 +2655,338 @@ _guiDrawMenu:
 	inc	bc
 	jr	00101$
 00103$:
-;sys_sms.c:662: items--;
+;sys_sms.c:666: items--;
 	ld	a,c
 	add	a,#0xFF
-	ld	-19 (ix),a
+	ld	-17 (ix),a
 	ld	a,b
 	adc	a,#0xFF
-	ld	-18 (ix),a
-;sys_sms.c:664: w = 0;
-	ld	-15 (ix),#0x00
-	ld	-14 (ix),#0x00
-;sys_sms.c:665: for (i = 0; i < items + 1; i++) {
-	ld	a,-19 (ix)
-	add	a, #0x01
-	ld	-6 (ix),a
-	ld	a,-18 (ix)
-	adc	a, #0x00
-	ld	-5 (ix),a
+	ld	-16 (ix),a
+;sys_sms.c:668: w = 0;
 	ld	-13 (ix),#0x00
 	ld	-12 (ix),#0x00
-00121$:
-	ld	a,-13 (ix)
-	sub	a, -6 (ix)
-	ld	a,-12 (ix)
-	sbc	a, -5 (ix)
+;sys_sms.c:669: for (i = 0; i < items + 1; i++) {
+	ld	a,-17 (ix)
+	add	a, #0x01
+	ld	-7 (ix),a
+	ld	a,-16 (ix)
+	adc	a, #0x00
+	ld	-6 (ix),a
+	ld	-11 (ix),#0x00
+	ld	-10 (ix),#0x00
+00124$:
+	ld	a,-11 (ix)
+	sub	a, -7 (ix)
+	ld	a,-10 (ix)
+	sbc	a, -6 (ix)
 	jr	NC,00106$
-;sys_sms.c:667: h = str_length(str[i]);
-	ld	l,-13 (ix)
-	ld	h,-12 (ix)
-	add	hl, hl
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	add	hl,de
+;sys_sms.c:671: h = str_length(str[i]);
+	ld	a,-11 (ix)
+	ld	-9 (ix),a
+	ld	a,-10 (ix)
+	ld	-8 (ix),a
+	sla	-9 (ix)
+	rl	-8 (ix)
+	ld	a,4 (ix)
+	add	a, -9 (ix)
+	ld	-9 (ix),a
+	ld	a,5 (ix)
+	adc	a, -8 (ix)
+	ld	-8 (ix),a
+	ld	l,-9 (ix)
+	ld	h,-8 (ix)
 	ld	e,(hl)
 	inc	hl
 	ld	d,(hl)
 	push	de
 	call	_str_length
 	pop	af
-	ld	-21 (ix),l
-	ld	-20 (ix),#0x00
-;sys_sms.c:668: if (h > w)w = h;
-	ld	a,-15 (ix)
-	sub	a, -21 (ix)
-	ld	a,-14 (ix)
-	sbc	a, -20 (ix)
-	jr	NC,00122$
-	ld	a,-21 (ix)
-	ld	-15 (ix),a
-	ld	a,-20 (ix)
-	ld	-14 (ix),a
-00122$:
-;sys_sms.c:665: for (i = 0; i < items + 1; i++) {
-	inc	-13 (ix)
-	jr	NZ,00121$
-	inc	-12 (ix)
-	jr	00121$
-00106$:
-;sys_sms.c:671: h = items * 2 + 1;
-	pop	bc
-	pop	hl
-	push	hl
-	push	bc
-	add	hl, hl
-	inc	hl
-	ex	(sp), hl
-;sys_sms.c:672: x = (gScreenW() - w) / 2;
-	call	_gScreenW
-	ld	h,#0x00
-	ld	a,l
-	sub	a, -15 (ix)
-	ld	e,a
-	ld	a,h
-	sbc	a, -14 (ix)
-	ld	d,a
-	srl	d
-	rr	e
-;sys_sms.c:673: y = (gScreenH() - h) / 2 - 1;
-	push	de
-	call	_gScreenH
-	pop	de
-	ld	h,#0x00
-	ld	a,l
-	sub	a, -21 (ix)
-	ld	l,a
-	ld	a,h
-	sbc	a, -20 (ix)
-	ld	h,a
-	srl	h
-	rr	l
-	dec	hl
-;sys_sms.c:675: guiDrawForm(x, y, w, h);
-	push	hl
-	ld	c,-21 (ix)
-	ld	b,-20 (ix)
-	push	bc
-	ld	c,-15 (ix)
-	ld	b,-14 (ix)
-	push	bc
-	push	hl
-	push	de
-	call	_guiDrawForm
-	ld	hl,#0x0008
-	add	hl,sp
-	ld	sp,hl
-	ld	bc,#0x0003
-	push	bc
-	call	_gSetPal
-	pop	af
-	pop	hl
-;sys_sms.c:679: gDrawStringCx(str[0], y - 1);
-	ld	-6 (ix), l
-	ld	d, l
-	dec	d
-	ld	a,4 (ix)
-	ld	-4 (ix),a
-	ld	a,5 (ix)
-	ld	-3 (ix),a
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	c,(hl)
-	inc	hl
-	ld	b,(hl)
-	push	de
-	inc	sp
-	push	bc
-	call	_gDrawStringCx
-	pop	af
-	inc	sp
-	ld	a,-19 (ix)
-	add	a,#0xFF
-	ld	-2 (ix),a
-	ld	a,-18 (ix)
-	adc	a,#0xFF
-	ld	-1 (ix),a
-00126$:
-;sys_sms.c:683: for (i = 0; i < items; i++) {
-	ld	-13 (ix),#0x00
-	ld	-12 (ix),#0x00
-00124$:
+	ld	-19 (ix),l
+	ld	-18 (ix),#0x00
+;sys_sms.c:672: if (h > w)w = h;
 	ld	a,-13 (ix)
 	sub	a, -19 (ix)
 	ld	a,-12 (ix)
 	sbc	a, -18 (ix)
-	jp	NC,00110$
-;sys_sms.c:685: if (selector == i) {
+	jr	NC,00125$
+	ld	a,-19 (ix)
+	ld	-13 (ix),a
+	ld	a,-18 (ix)
+	ld	-12 (ix),a
+00125$:
+;sys_sms.c:669: for (i = 0; i < items + 1; i++) {
+	inc	-11 (ix)
+	jr	NZ,00124$
+	inc	-10 (ix)
+	jr	00124$
+00106$:
+;sys_sms.c:675: h = items;
 	ld	a,-17 (ix)
-	sub	a, -13 (ix)
-	jr	NZ,00108$
+	ld	-19 (ix),a
 	ld	a,-16 (ix)
-	sub	a, -12 (ix)
-	jr	NZ,00108$
-;sys_sms.c:686: gSetPal(2);
+	ld	-18 (ix),a
+;sys_sms.c:676: if (h > 9) {
+	ld	a,#0x09
+	cp	a, -17 (ix)
+	ld	a,#0x00
+	sbc	a, -16 (ix)
+	jr	NC,00108$
+;sys_sms.c:677: passo = 1; //lista grande: sem linha vazia entre os itens, cabem 18
+	ld	-20 (ix),#0x01
+	jr	00109$
+00108$:
+;sys_sms.c:679: h += h;
+	ld	a,-17 (ix)
+	ld	-19 (ix),a
+	ld	a,-16 (ix)
+	ld	-18 (ix),a
+	sla	-19 (ix)
+	rl	-18 (ix)
+00109$:
+;sys_sms.c:681: h++;
+	inc	-19 (ix)
+	jr	NZ,00192$
+	inc	-18 (ix)
+00192$:
+;sys_sms.c:682: x = (gScreenW() - w) / 2;
+	call	_gScreenW
+	ld	h,#0x00
+	ld	a,l
+	sub	a, -13 (ix)
+	ld	e,a
+	ld	a,h
+	sbc	a, -12 (ix)
+	ld	d,a
+	srl	d
+	rr	e
+;sys_sms.c:683: y = (gScreenH() - h) / 2 - 1;
+	push	de
+	call	_gScreenH
+	pop	de
+	ld	b,#0x00
+	ld	a,l
+	sub	a, -19 (ix)
+	ld	h,a
+	ld	a,b
+	sbc	a, -18 (ix)
+	ld	l,a
+	srl	l
+	rr	h
+	ld	a,h
+	add	a,#0xFF
+	ld	-15 (ix),a
+	ld	a,l
+	adc	a,#0xFF
+	ld	-14 (ix),a
+;sys_sms.c:685: guiDrawForm(x, y, w, h);
+	ld	l,-19 (ix)
+	ld	h,-18 (ix)
+	push	hl
+	ld	l,-13 (ix)
+	ld	h,-12 (ix)
+	push	hl
+	ld	l,-15 (ix)
+	ld	h,-14 (ix)
+	push	hl
+	push	de
+	call	_guiDrawForm
+	pop	af
+	pop	af
+	pop	af
+;sys_sms.c:688: gSetPal(3);
+	ld	hl, #0x0003
+	ex	(sp),hl
+	call	_gSetPal
+	pop	af
+;sys_sms.c:689: gDrawStringCx(str[0], y - 1);
+	ld	b,-15 (ix)
+	dec	b
+	ld	a,4 (ix)
+	ld	-9 (ix),a
+	ld	a,5 (ix)
+	ld	-8 (ix),a
+	ld	l,-9 (ix)
+	ld	h,-8 (ix)
+	ld	e,(hl)
+	inc	hl
+	ld	d,(hl)
+	push	bc
+	inc	sp
+	push	de
+	call	_gDrawStringCx
+	pop	af
+	inc	sp
+;sys_sms.c:691: y += 2;
+	ld	a,-15 (ix)
+	add	a, #0x02
+	ld	-15 (ix),a
+	ld	a,-14 (ix)
+	adc	a, #0x00
+	ld	-14 (ix),a
+	ld	a,-17 (ix)
+	add	a,#0xFF
+	ld	-7 (ix),a
+	ld	a,-16 (ix)
+	adc	a,#0xFF
+	ld	-6 (ix),a
+00129$:
+;sys_sms.c:694: w = y;
+	ld	a,-15 (ix)
+	ld	-13 (ix),a
+	ld	a,-14 (ix)
+	ld	-12 (ix),a
+;sys_sms.c:695: for (i = 0; i < items; i++) {
+	ld	-11 (ix),#0x00
+	ld	-10 (ix),#0x00
+00127$:
+	ld	a,-11 (ix)
+	sub	a, -17 (ix)
+	ld	a,-10 (ix)
+	sbc	a, -16 (ix)
+	jp	NC,00113$
+;sys_sms.c:697: if (selector == i) {
+	ld	a,-22 (ix)
+	sub	a, -11 (ix)
+	jr	NZ,00111$
+	ld	a,-21 (ix)
+	sub	a, -10 (ix)
+	jr	NZ,00111$
+;sys_sms.c:698: gSetPal(2);
 	ld	hl,#0x0002
 	push	hl
 	call	_gSetPal
 	pop	af
-	jr	00109$
-00108$:
-;sys_sms.c:688: gSetPal(0);
+	jr	00112$
+00111$:
+;sys_sms.c:700: gSetPal(0);
 	ld	hl,#0x0000
 	push	hl
 	call	_gSetPal
 	pop	af
-00109$:
-;sys_sms.c:690: gDrawStringCx(str[i + 1], i * 2 + 2 + y);
+00112$:
+;sys_sms.c:702: gDrawStringCx(str[i + 1], w);
 	ld	a,-13 (ix)
-	add	a, a
-	ld	h,a
-	inc	h
-	inc	h
-	ld	a,h
-	add	a, -6 (ix)
-	ld	-7 (ix),a
-	ld	a,-13 (ix)
+	ld	-3 (ix),a
+	ld	a,-11 (ix)
 	add	a, #0x01
-	ld	-9 (ix),a
-	ld	a,-12 (ix)
+	ld	-2 (ix),a
+	ld	a,-10 (ix)
 	adc	a, #0x00
-	ld	-8 (ix),a
+	ld	-1 (ix),a
+	ld	a,-2 (ix)
+	ld	-5 (ix),a
+	ld	a,-1 (ix)
+	ld	-4 (ix),a
+	sla	-5 (ix)
+	rl	-4 (ix)
 	ld	a,-9 (ix)
-	ld	-11 (ix),a
+	add	a, -5 (ix)
+	ld	-5 (ix),a
 	ld	a,-8 (ix)
-	ld	-10 (ix),a
-	sla	-11 (ix)
-	rl	-10 (ix)
-	ld	a,-4 (ix)
-	add	a, -11 (ix)
-	ld	-11 (ix),a
-	ld	a,-3 (ix)
-	adc	a, -10 (ix)
-	ld	-10 (ix),a
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
+	adc	a, -4 (ix)
+	ld	-4 (ix),a
+	ld	l,-5 (ix)
+	ld	h,-4 (ix)
 	ld	a,(hl)
-	ld	-11 (ix),a
+	ld	-5 (ix),a
 	inc	hl
 	ld	a,(hl)
-	ld	-10 (ix),a
-	ld	a,-7 (ix)
+	ld	-4 (ix),a
+	ld	a,-3 (ix)
 	push	af
 	inc	sp
-	ld	l,-11 (ix)
-	ld	h,-10 (ix)
+	ld	l,-5 (ix)
+	ld	h,-4 (ix)
 	push	hl
 	call	_gDrawStringCx
 	pop	af
 	inc	sp
-;sys_sms.c:683: for (i = 0; i < items; i++) {
-	ld	h,-9 (ix)
-	ld	l,-8 (ix)
-	ld	-13 (ix),h
-	ld	-12 (ix),l
-	jp	00124$
-00110$:
-;sys_sms.c:693: gRepaint();
+;sys_sms.c:703: w += passo;
+	ld	h,-20 (ix)
+	ld	l,#0x00
+	ld	a,-13 (ix)
+	add	a, h
+	ld	-13 (ix),a
+	ld	a,-12 (ix)
+	adc	a, l
+	ld	-12 (ix),a
+;sys_sms.c:695: for (i = 0; i < items; i++) {
+	ld	h,-2 (ix)
+	ld	l,-1 (ix)
+	ld	-11 (ix),h
+	ld	-10 (ix),l
+	jp	00127$
+00113$:
+;sys_sms.c:706: gRepaint();
 	call	_gRepaint
-;sys_sms.c:695: sysJoyWait();
+;sys_sms.c:708: sysJoyWait();
 	call	_sysJoyWait
-;sys_sms.c:697: if (joy & JOY_U) {
+;sys_sms.c:710: if (joy & JOY_U) {
 	ld	hl,#_joy+0
 	bit	0, (hl)
-	jr	Z,00112$
-;sys_sms.c:698: selector = selector == 0 ? items - 1 : selector - 1;
-	ld	a,-16 (ix)
-	or	a, -17 (ix)
+	jr	Z,00115$
+;sys_sms.c:711: selector = selector == 0 ? items - 1 : selector - 1;
+	ld	a,-21 (ix)
+	or	a, -22 (ix)
 	sub	a,#0x01
 	ld	a,#0x00
 	rla
 	or	a, a
-	jr	Z,00130$
-	ld	a,-2 (ix)
-	ld	-11 (ix),a
-	ld	a,-1 (ix)
-	ld	-10 (ix),a
-	jr	00131$
-00130$:
-	ld	a,-17 (ix)
-	add	a,#0xFF
-	ld	-11 (ix),a
-	ld	a,-16 (ix)
-	adc	a,#0xFF
-	ld	-10 (ix),a
-00131$:
-	ld	a,-11 (ix)
-	ld	-17 (ix),a
-	ld	a,-10 (ix)
-	ld	-16 (ix),a
-00112$:
-;sys_sms.c:701: if (joy & JOY_D) {
+	jr	Z,00133$
+	ld	l,-7 (ix)
+	ld	h,-6 (ix)
+	jr	00134$
+00133$:
+	ld	l,-22 (ix)
+	ld	h,-21 (ix)
+	dec	hl
+00134$:
+	inc	sp
+	inc	sp
+	push	hl
+00115$:
+;sys_sms.c:714: if (joy & JOY_D) {
 	ld	hl,#_joy+0
 	bit	1, (hl)
-	jr	Z,00114$
-;sys_sms.c:702: selector = selector == items - 1 ? 0 : selector + 1;
-	ld	a,-2 (ix)
-	sub	a, -17 (ix)
-	jr	NZ,00132$
-	ld	a,-1 (ix)
-	sub	a, -16 (ix)
-	jr	NZ,00132$
-	ld	-11 (ix),#0x00
-	ld	-10 (ix),#0x00
-	jr	00133$
-00132$:
-	ld	a,-17 (ix)
-	add	a, #0x01
-	ld	-11 (ix),a
-	ld	a,-16 (ix)
-	adc	a, #0x00
-	ld	-10 (ix),a
-00133$:
-	ld	a,-11 (ix)
-	ld	-17 (ix),a
-	ld	a,-10 (ix)
-	ld	-16 (ix),a
-00114$:
-;sys_sms.c:705: if ((joy & JOY_A)) {
+	jr	Z,00117$
+;sys_sms.c:715: selector = selector == items - 1 ? 0 : selector + 1;
+	ld	a,-22 (ix)
+	sub	a, -7 (ix)
+	jr	NZ,00135$
+	ld	a,-21 (ix)
+	sub	a, -6 (ix)
+	jr	NZ,00135$
+	ld	hl,#0x0000
+	jr	00136$
+00135$:
+	pop	hl
+	push	hl
+	inc	hl
+00136$:
+	inc	sp
+	inc	sp
+	push	hl
+00117$:
+;sys_sms.c:718: if ((joy & JOY_A)) {
 	ld	hl,#_joy+0
 	bit	5, (hl)
-	jr	Z,00116$
-;sys_sms.c:706: return 0xff;
+	jr	Z,00119$
+;sys_sms.c:719: return 0xff;
 	ld	l,#0xFF
-	jr	00128$
-00116$:
-;sys_sms.c:709: if ((joy & JOY_B)) {
+	jr	00131$
+00119$:
+;sys_sms.c:722: if ((joy & JOY_B)) {
 	ld	hl,#_joy+0
 	bit	4, (hl)
-	jp	Z,00126$
-;sys_sms.c:710: return selector;
-	ld	l,-17 (ix)
-00128$:
+	jp	Z,00129$
+;sys_sms.c:723: return selector;
+	ld	l,-22 (ix)
+00131$:
 	ld	sp,ix
 	pop	ix
 	ret
 _guiDrawMenu_end::
-;sys_sms.c:717: void guiDrawForm(u16 x, u16 y, u16 w, u16 h) {
+;sys_sms.c:730: void guiDrawForm(u16 x, u16 y, u16 w, u16 h) {
 ;	---------------------------------
 ; Function guiDrawForm
 ; ---------------------------------
@@ -3068,28 +2995,26 @@ _guiDrawForm:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	dec	sp
-;sys_sms.c:719: gSetPal(1);
+;sys_sms.c:732: gSetPal(1);
 	ld	hl,#0x0001
 	push	hl
 	call	_gSetPal
 	pop	af
-;sys_sms.c:720: gFillRect(2, x - 1, y - 1, w + 2, h + 2);
-	ld	a,10 (ix)
-	add	a, #0x02
-	ld	-1 (ix),a
+;sys_sms.c:733: gFillRect(2, x - 1, y - 1, w + 2, h + 2);
+	ld	h,10 (ix)
+	inc	h
+	inc	h
 	ld	b,8 (ix)
 	inc	b
 	inc	b
 	ld	e,6 (ix)
 	ld	c,e
 	dec	c
-	ld	d, 4 (ix)
+	ld	d,4 (ix)
 	dec	d
 	push	bc
 	push	de
-	ld	a,-1 (ix)
-	push	af
+	push	hl
 	inc	sp
 	push	bc
 	push	de
@@ -3097,12 +3022,12 @@ _guiDrawForm:
 	ld	hl,#0x0002
 	push	hl
 	call	_gFillRect
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
+	pop	af
+	pop	af
+	pop	af
 	pop	de
 	pop	bc
-;sys_sms.c:723: gFillRect('-', x - 1, y, w + 2, 1);
+;sys_sms.c:736: gFillRect('-', x - 1, y, w + 2, 1);
 	ld	a,#0x01
 	push	af
 	inc	sp
@@ -3116,747 +3041,50 @@ _guiDrawForm:
 	ld	hl,#0x002D
 	push	hl
 	call	_gFillRect
-	ld	hl,#0x0006
-	add	hl,sp
-	ld	sp,hl
-	inc	sp
+	pop	af
+	pop	af
+	pop	af
 	pop	ix
 	ret
 _guiDrawForm_end::
-;sys_sms.c:727: u8 guiHexView(FatFullRecord *rec) {
-;	---------------------------------
-; Function guiHexView
-; ---------------------------------
-_guiHexView_start::
-_guiHexView:
-	push	ix
-	ld	ix,#0
-	add	ix,sp
-	ld	hl,#-583
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:733: u32 ptr = 0;
-	xor	a, a
-	ld	iy,#8
-	add	iy,sp
-	ld	0 (iy),a
-	ld	1 (iy),a
-	ld	2 (iy),a
-	ld	3 (iy),a
-;sys_sms.c:741: u32 old_sec = 0;
-	xor	a, a
-	ld	-53 (ix),a
-	ld	-52 (ix),a
-	ld	-51 (ix),a
-	ld	-50 (ix),a
-;sys_sms.c:742: u16 repaint = 1;
-	ld	bc,#0x0001
-;sys_sms.c:744: u16 timer = 0;
-	ld	hl,#0x0000
-	ex	(sp), hl
-;sys_sms.c:748: gCleanScreen();
-	push	bc
-	call	_gCleanScreen
-	ld	hl,#0x0000
-	push	hl
-	call	_gSetPal
-	pop	af
-	pop	bc
-;sys_sms.c:753: sector = fat_cluster_to_sector(rec->data_clsut);
-	ld	a,4 (ix)
-	ld	-14 (ix),a
-	ld	a,5 (ix)
-	ld	-13 (ix),a
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
-	ld	de, #0x00DC
-	add	hl, de
-	ld	e,(hl)
-	inc	hl
-	ld	d,(hl)
-	inc	hl
-	inc	hl
-	ld	a,(hl)
-	dec	hl
-	ld	l,(hl)
-	ld	h,a
-	push	bc
-	push	hl
-	push	de
-	call	_fat_cluster_to_sector
-	pop	af
-	pop	af
-	pop	bc
-	ld	iy,#12
-	add	iy,sp
-	ld	0 (iy),l
-	ld	1 (iy),h
-	ld	2 (iy),e
-	ld	3 (iy),d
-;sys_sms.c:754: size = rec->size;
-	ld	l,-14 (ix)
-	ld	h,-13 (ix)
-	ld	de, #0x00E0
-	add	hl, de
-	ld	a,(hl)
-	ld	iy,#4
-	add	iy,sp
-	ld	0 (iy),a
-	inc	hl
-	ld	a,(hl)
-	ld	1 (iy),a
-	inc	hl
-	ld	a,(hl)
-	ld	2 (iy),a
-	inc	hl
-	ld	a,(hl)
-	ld	3 (iy),a
-;sys_sms.c:755: str_buff[32] = 0;
-	ld	hl,#0x0216
-	add	hl,sp
-	ld	-14 (ix),l
-	ld	-13 (ix),h
-	ld	a,-14 (ix)
-	add	a, #0x20
-	ld	e,a
-	ld	a,-13 (ix)
-	adc	a, #0x00
-	ld	d,a
-	xor	a, a
-	ld	(de),a
-;sys_sms.c:757: if (size % 512 != 0)size = size / 512 * 512 + 512;
-	ld	a,0 (iy)
-	or	a, a
-	jr	NZ,00227$
-	ld	a,1 (iy)
-	rrca
-	jr	NC,00169$
-00227$:
-	push	af
-	ld	iy,#6
-	add	iy,sp
-	ld	l,0 (iy)
-	ld	h,1 (iy)
-	ld	e,2 (iy)
-	ld	d,3 (iy)
-	pop	af
-	ld	a,#0x09
-00228$:
-	srl	d
-	rr	e
-	rr	h
-	rr	l
-	dec	a
-	jr	NZ,00228$
-	push	af
-	ld	-8 (ix),l
-	ld	-7 (ix),h
-	ld	-6 (ix),e
-	ld	-5 (ix),d
-	pop	af
-	ld	a,#0x09
-00230$:
-	sla	-8 (ix)
-	rl	-7 (ix)
-	rl	-6 (ix)
-	rl	-5 (ix)
-	dec	a
-	jr	NZ,00230$
-	ld	a,-8 (ix)
-	ld	hl,#4
-	add	hl,sp
-	add	a, #0x00
-	ld	(hl),a
-	ld	a,-7 (ix)
-	adc	a, #0x02
-	inc	hl
-	ld	(hl),a
-	ld	a,-6 (ix)
-	adc	a, #0x00
-	inc	hl
-	ld	(hl),a
-	ld	a,-5 (ix)
-	adc	a, #0x00
-	inc	hl
-	ld	(hl),a
-00169$:
-	ld	hl,#0x0010
-	add	hl,sp
-	ld	-8 (ix),l
-	ld	-7 (ix),h
-	ld	a,-14 (ix)
-	ld	-16 (ix),a
-	ld	a,-13 (ix)
-	ld	-15 (ix),a
-	ld	iy,#4
-	add	iy,sp
-	ld	a,0 (iy)
-	add	a,#0x00
-	ld	-12 (ix),a
-	ld	a,1 (iy)
-	adc	a,#0xFF
-	ld	-11 (ix),a
-	ld	a,2 (iy)
-	adc	a,#0xFF
-	ld	-10 (ix),a
-	ld	a,3 (iy)
-	adc	a,#0xFF
-	ld	-9 (ix),a
-00139$:
-;sys_sms.c:761: if (old_sec != sector + ptr / 512) {
-	push	af
-	ld	iy,#10
-	add	iy,sp
-	ld	a,0 (iy)
-	ld	-4 (ix),a
-	ld	a,1 (iy)
-	ld	-3 (ix),a
-	ld	a,2 (iy)
-	ld	-2 (ix),a
-	ld	a,3 (iy)
-	ld	-1 (ix),a
-	pop	af
-	ld	a,#0x09
-00232$:
-	srl	-1 (ix)
-	rr	-2 (ix)
-	rr	-3 (ix)
-	rr	-4 (ix)
-	dec	a
-	jr	NZ,00232$
-	ld	iy,#12
-	add	iy,sp
-	ld	a,0 (iy)
-	add	a, -4 (ix)
-	ld	-4 (ix),a
-	ld	a,1 (iy)
-	adc	a, -3 (ix)
-	ld	-3 (ix),a
-	ld	a,2 (iy)
-	adc	a, -2 (ix)
-	ld	-2 (ix),a
-	ld	a,3 (iy)
-	adc	a, -1 (ix)
-	ld	-1 (ix),a
-	ld	a,-53 (ix)
-	sub	a, -4 (ix)
-	jr	NZ,00234$
-	ld	a,-52 (ix)
-	sub	a, -3 (ix)
-	jr	NZ,00234$
-	ld	a,-51 (ix)
-	sub	a, -2 (ix)
-	jr	NZ,00234$
-	ld	a,-50 (ix)
-	sub	a, -1 (ix)
-	jr	Z,00106$
-00234$:
-;sys_sms.c:762: old_sec = sector + ptr / 512;
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	e,-2 (ix)
-	ld	d,-1 (ix)
-	ld	-53 (ix),l
-	ld	-52 (ix),h
-	ld	-51 (ix),e
-	ld	-50 (ix),d
-;sys_sms.c:763: resp = diskReadToRam(old_sec, buff, 1);
-	ld	l,-8 (ix)
-	ld	h,-7 (ix)
-	push	bc
-	ld	de,#0x0001
-	push	de
-	push	hl
-	ld	l,-51 (ix)
-	ld	h,-50 (ix)
-	push	hl
-	ld	l,-53 (ix)
-	ld	h,-52 (ix)
-	push	hl
-	call	_diskReadToRam
-	pop	af
-	pop	af
-	pop	af
-	pop	af
-	pop	bc
-;sys_sms.c:765: if (resp)return resp;
-	ld	a, #0x00
-	or	a,l
-	jp	NZ,00141$
-00106$:
-;sys_sms.c:769: if (repaint) {
-	ld	a,b
-	or	a,c
-	jp	Z,00114$
-;sys_sms.c:771: gSetPal(4);
-	ld	hl,#0x0004
-	push	hl
-	call	_gSetPal
-	pop	af
-;sys_sms.c:772: gDrawString("Offset: ", x, y - 1);
-	ld	de,#__str_9
-	ld	hl,#0x0100
-	push	hl
-	push	de
-	call	_gDrawString
-	pop	af
-	pop	af
-;sys_sms.c:773: gAppendHex32(ptr);
-	ld	iy,#8
-	add	iy,sp
-	ld	l,2 (iy)
-	ld	h,3 (iy)
-	push	hl
-	ld	l,0 (iy)
-	ld	h,1 (iy)
-	push	hl
-	call	_gAppendHex32
-	pop	af
-	pop	af
-;sys_sms.c:775: ptr16 = (u16*) & buff[ptr % 512];
-	ld	iy,#8
-	add	iy,sp
-	ld	d,0 (iy)
-	ld	a,1 (iy)
-	and	a, #0x01
-	ld	e,a
-	ld	a,-8 (ix)
-	add	a, d
-	ld	-4 (ix),a
-	ld	a,-7 (ix)
-	adc	a, e
-	ld	-3 (ix),a
-	ld	c,-4 (ix)
-	ld	b,-3 (ix)
-;sys_sms.c:776: for (i = 0; i < 16; i++) {
-	ld	de,#0x0000
-00133$:
-;sys_sms.c:782: gSetXY(x, y + i);
-	ld	h,e
-	inc	h
-	inc	h
-	push	bc
-	push	de
-	push	hl
-	inc	sp
-	xor	a, a
-	push	af
-	inc	sp
-	call	_gSetXY
-	pop	af
-	pop	de
-	pop	bc
-;sys_sms.c:783: for (u = 0; u < 4; u++) {
-	ld	hl, #2
-	add	hl, sp
-	xor	a, a
-	ld	(hl), a
-	inc	hl
-	ld	(hl), a
-00131$:
-;sys_sms.c:784: gSetPal(2);
-	push	bc
-	push	de
-	ld	hl,#0x0002
-	push	hl
-	call	_gSetPal
-	pop	af
-	pop	de
-	pop	bc
-;sys_sms.c:785: gAppendHex16SW(*ptr16++);
-	ld	l, c
-	ld	h, b
-	ld	a, (hl)
-	inc	hl
-	ld	h,(hl)
-	ld	l,a
-	inc	bc
-	inc	bc
-	push	bc
-	push	de
-	push	hl
-	call	_gAppendHex16SW
-	ld	hl, #0x0000
-	ex	(sp),hl
-	call	_gSetPal
-	pop	af
-	pop	de
-	pop	bc
-;sys_sms.c:787: gAppendHex16SW(*ptr16++);
-	ld	l, c
-	ld	h, b
-	ld	a, (hl)
-	inc	hl
-	ld	h,(hl)
-	ld	l,a
-	inc	bc
-	inc	bc
-	push	bc
-	push	de
-	push	hl
-	call	_gAppendHex16SW
-	pop	af
-	pop	de
-	pop	bc
-;sys_sms.c:783: for (u = 0; u < 4; u++) {
-	ld	iy,#2
-	add	iy,sp
-	inc	0 (iy)
-	jr	NZ,00235$
-	inc	1 (iy)
-00235$:
-	ld	a,0 (iy)
-	sub	a, #0x04
-	ld	a,1 (iy)
-	sbc	a, #0x00
-	jr	C,00131$
-;sys_sms.c:776: for (i = 0; i < 16; i++) {
-	inc	de
-	ld	a,e
-	sub	a, #0x10
-	ld	a,d
-	sbc	a, #0x00
-	jr	C,00133$
-;sys_sms.c:793: gSetPal(0);
-	ld	hl,#0x0000
-	push	hl
-	call	_gSetPal
-	pop	af
-;sys_sms.c:794: gDrawString("--------------------------------", x, y + 16);
-	ld	de,#__str_10
-	ld	hl,#0x1200
-	push	hl
-	push	de
-	call	_gDrawString
-	pop	af
-	pop	af
-;sys_sms.c:796: ptr8 = (u8*) & buff[ptr % 512];
-	ld	c,-4 (ix)
-	ld	b,-3 (ix)
-;sys_sms.c:797: for (i = 0; i < 8; i++) {
-	ld	-55 (ix),#0x00
-	ld	-54 (ix),#0x00
-00137$:
-;sys_sms.c:799: gSetPal(0);
-	push	bc
-	ld	hl,#0x0000
-	push	hl
-	call	_gSetPal
-	pop	af
-	pop	bc
-;sys_sms.c:800: for (u = 0; u < 32; u++) {
-	ld	hl, #2
-	add	hl, sp
-	xor	a, a
-	ld	(hl), a
-	inc	hl
-	ld	(hl), a
-	ld	-4 (ix),c
-	ld	-3 (ix),b
-00135$:
-;sys_sms.c:801: str_buff[u] = *ptr8++;
-	ld	a,-14 (ix)
-	ld	hl,#2
-	add	hl,sp
-	add	a, (hl)
-	ld	e,a
-	ld	a,-13 (ix)
-	inc	hl
-	adc	a, (hl)
-	ld	d,a
-	ld	l,-4 (ix)
-	ld	h,-3 (ix)
-	ld	a,(hl)
-	inc	-4 (ix)
-	jr	NZ,00236$
-	inc	-3 (ix)
-00236$:
-	ld	(de),a
-;sys_sms.c:802: if (str_buff[u] == 0)str_buff[u] = ' ';
-	or	a, a
-	jr	NZ,00136$
-	ld	a,#0x20
-	ld	(de),a
-00136$:
-;sys_sms.c:800: for (u = 0; u < 32; u++) {
-	ld	iy,#2
-	add	iy,sp
-	inc	0 (iy)
-	jr	NZ,00237$
-	inc	1 (iy)
-00237$:
-	ld	a,0 (iy)
-	sub	a, #0x20
-	ld	a,1 (iy)
-	sbc	a, #0x00
-	jr	C,00135$
-;sys_sms.c:805: gDrawString(str_buff, x, y + i + 17);
-	ld	c,-4 (ix)
-	ld	b,-3 (ix)
-	ld	a, -55 (ix)
-	add	a, #0x02
-	add	a, #0x11
-	ld	h,a
-	ld	e,-16 (ix)
-	ld	d,-15 (ix)
-	push	bc
-	push	hl
-	inc	sp
-	xor	a, a
-	push	af
-	inc	sp
-	push	de
-	call	_gDrawString
-	pop	af
-	pop	af
-	pop	bc
-;sys_sms.c:797: for (i = 0; i < 8; i++) {
-	inc	-55 (ix)
-	jr	NZ,00238$
-	inc	-54 (ix)
-00238$:
-	ld	a,-55 (ix)
-	sub	a, #0x08
-	ld	a,-54 (ix)
-	sbc	a, #0x00
-	jp	C,00137$
-;sys_sms.c:809: repaint = 0;
-	ld	bc,#0x0000
-00114$:
-;sys_sms.c:815: gRepaint();
-	push	bc
-	call	_gRepaint
-	call	_sysJoyRead
-	pop	bc
-;sys_sms.c:818: while (joy != 0 && timer < 40) {
-	pop	de
-	push	de
-00116$:
-	ld	a,(#_joy + 1)
-	ld	hl,#_joy + 0
-	or	a,(hl)
-	jr	Z,00174$
-	ld	a,e
-	sub	a, #0x28
-	ld	a,d
-	sbc	a, #0x00
-	jr	NC,00174$
-;sys_sms.c:819: timer++;
-	inc	de
-;sys_sms.c:820: sysJoyRead();
-	push	bc
-	push	de
-	call	_sysJoyRead
-	pop	de
-	pop	bc
-	jr	00116$
-;sys_sms.c:822: while (joy == 0) {
-00174$:
-	inc	sp
-	inc	sp
-	push	de
-00119$:
-	ld	a,(#_joy + 1)
-	ld	iy,#_joy
-	or	a,0 (iy)
-	jr	NZ,00121$
-;sys_sms.c:823: timer = 0;
-	ld	hl,#0x0000
-	ex	(sp), hl
-;sys_sms.c:824: sysJoyRead();
-	push	bc
-	call	_sysJoyRead
-	pop	bc
-	jr	00119$
-00121$:
-;sys_sms.c:827: if (timer >= 20)timer -= 3;
-	ld	iy,#0
-	add	iy,sp
-	ld	a,0 (iy)
-	sub	a, #0x14
-	ld	a,1 (iy)
-	sbc	a, #0x00
-	jr	C,00123$
-	ld	hl,#0
-	add	hl,sp
-	ld	a,(hl)
-	add	a,#0xFD
-	ld	(hl),a
-	inc	hl
-	ld	a,(hl)
-	adc	a,#0xFF
-	ld	(hl),a
-00123$:
-;sys_sms.c:829: if ((joy & JOY_A))return 0;
-	ld	hl,#_joy+0
-	bit	5, (hl)
-	jr	Z,00125$
-	ld	l,#0x00
-	jp	00141$
-00125$:
-;sys_sms.c:831: if ((joy & JOY_U)) {
-	ld	hl,#_joy+0
-	bit	0, (hl)
-	jr	Z,00127$
-;sys_sms.c:832: ptr = ptr == 0 ? size - 256 : ptr - 256;
-	ld	iy,#8
-	add	iy,sp
-	ld	a,3 (iy)
-	or	a, 2 (iy)
-	or	a, 1 (iy)
-	or	a, 0 (iy)
-	sub	a,#0x01
-	ld	a,#0x00
-	rla
-	ld	c,a
-	or	a, a
-	jr	Z,00143$
-	ld	hl, #579
-	add	hl, sp
-	ex	de, hl
-	ld	hl, #571
-	add	hl, sp
-	ld	bc, #4
-	ldir
-	jr	00144$
-00143$:
-	ld	iy,#8
-	add	iy,sp
-	ld	a,0 (iy)
-	add	a,#0x00
-	ld	-4 (ix),a
-	ld	a,1 (iy)
-	adc	a,#0xFF
-	ld	-3 (ix),a
-	ld	a,2 (iy)
-	adc	a,#0xFF
-	ld	-2 (ix),a
-	ld	a,3 (iy)
-	adc	a,#0xFF
-	ld	-1 (ix),a
-00144$:
-	ld	hl, #8
-	add	hl, sp
-	ex	de, hl
-	ld	hl, #579
-	add	hl, sp
-	ld	bc, #4
-	ldir
-;sys_sms.c:833: repaint = 1;
-	ld	bc,#0x0001
-00127$:
-;sys_sms.c:836: if ((joy & JOY_D)) {
-	ld	hl,#_joy+0
-	bit	1, (hl)
-	jp	Z,00139$
-;sys_sms.c:837: ptr = ptr + 256 >= size ? 0 : ptr + 256;
-	ld	iy,#8
-	add	iy,sp
-	ld	a,0 (iy)
-	add	a, #0x00
-	ld	c,a
-	ld	a,1 (iy)
-	adc	a, #0x01
-	ld	b,a
-	ld	a,2 (iy)
-	adc	a, #0x00
-	ld	e,a
-	ld	a,3 (iy)
-	adc	a, #0x00
-	ld	d,a
-	ld	hl,#4
-	add	hl,sp
-	ld	a,c
-	sub	a, (hl)
-	ld	a,b
-	inc	hl
-	sbc	a, (hl)
-	ld	a,e
-	inc	hl
-	sbc	a, (hl)
-	ld	a,d
-	inc	hl
-	sbc	a, (hl)
-	ld	a,#0x00
-	rla
-	ld	-4 (ix), a
-	sub	a,#0x01
-	ld	a,#0x00
-	rla
-	ld	-4 (ix), a
-	or	a, a
-	jr	Z,00145$
-	ld	bc,#0x0000
-	ld	de,#0x0000
-00145$:
-	ld	iy,#8
-	add	iy,sp
-	ld	0 (iy),c
-	ld	1 (iy),b
-	ld	2 (iy),e
-	ld	3 (iy),d
-;sys_sms.c:838: repaint = 1;
-	ld	bc,#0x0001
-	jp	00139$
-00141$:
-	ld	sp,ix
-	pop	ix
-	ret
-_guiHexView_end::
-__str_9:
-	.ascii "Offset: "
-	.db 0x00
-__str_10:
-	.ascii "--------------------------------"
-	.db 0x00
-;sys_sms.c:847: u8 guiGetMaxRows() {
+;sys_sms.c:741: u8 guiGetMaxRows() {
 ;	---------------------------------
 ; Function guiGetMaxRows
 ; ---------------------------------
 _guiGetMaxRows_start::
 _guiGetMaxRows:
-;sys_sms.c:848: return SYS_BR_ROWS;
+;sys_sms.c:742: return SYS_BR_ROWS;
 	ld	iy,#_SYS_BR_ROWS
 	ld	l,0 (iy)
 	ret
 _guiGetMaxRows_end::
-;sys_sms.c:851: u8 sysGetRomRegion(u8 *rom_hdr) {
-;	---------------------------------
-; Function sysGetRomRegion
-; ---------------------------------
-_sysGetRomRegion_start::
-_sysGetRomRegion:
-;sys_sms.c:853: return 0;
-	ld	l,#0x00
-	ret
-_sysGetRomRegion_end::
-;sys_sms.c:856: u8 gScreenW() {
+;sys_sms.c:752: u8 gScreenW() {
 ;	---------------------------------
 ; Function gScreenW
 ; ---------------------------------
 _gScreenW_start::
 _gScreenW:
-;sys_sms.c:857: return G_SCREEN_W;
+;sys_sms.c:753: return G_SCREEN_W;
 	ld	l,#0x20
 	ret
 _gScreenW_end::
-;sys_sms.c:860: u8 gScreenH() {
+;sys_sms.c:756: u8 gScreenH() {
 ;	---------------------------------
 ; Function gScreenH
 ; ---------------------------------
 _gScreenH_start::
 _gScreenH:
-;sys_sms.c:861: return G_SCREEN_H;
+;sys_sms.c:757: return G_SCREEN_H;
 	ld	l,#0x1C
 	ret
 _gScreenH_end::
-;sys_sms.c:864: void gSetPal(u16 pal) {
+;sys_sms.c:760: void gSetPal(u16 pal) {
 ;	---------------------------------
 ; Function gSetPal
 ; ---------------------------------
 _gSetPal_start::
 _gSetPal:
-;sys_sms.c:866: if (pal == 2 || pal == 4) {
+;sys_sms.c:762: if (pal == 2 || pal == 4) {
 	ld	iy,#2
 	add	iy,sp
 	ld	a,0 (iy)
@@ -3873,21 +3101,21 @@ _gSetPal:
 	or	a, a
 	jr	NZ,00102$
 00101$:
-;sys_sms.c:867: g_current_pal = 1 << 11;
+;sys_sms.c:763: g_current_pal = 1 << 11;
 	ld	hl,#_g_current_pal + 0
 	ld	(hl), #0x00
 	ld	hl,#_g_current_pal + 1
 	ld	(hl), #0x08
 	ret
 00102$:
-;sys_sms.c:869: g_current_pal = 0;
+;sys_sms.c:765: g_current_pal = 0;
 	ld	hl,#_g_current_pal + 0
 	ld	(hl), #0x00
 	ld	hl,#_g_current_pal + 1
 	ld	(hl), #0x00
 	ret
 _gSetPal_end::
-;sys_sms.c:874: void gAppendStringMl(u8 *str, u16 len) {
+;sys_sms.c:770: void gAppendStringMl(u8 *str, u16 len) {
 ;	---------------------------------
 ; Function gAppendStringMl
 ; ---------------------------------
@@ -3896,66 +3124,65 @@ _gAppendStringMl:
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl,#-6
-	add	hl,sp
-	ld	sp,hl
-;sys_sms.c:877: u16 *ptr = (u16 *) & gfx_buff[g_ptr];
+	push	af
+	push	af
+	dec	sp
+;sys_sms.c:773: u16 *ptr = (u16 *) & gfx_buff[g_ptr];
 	ld	hl,(_g_ptr)
 	add	hl, hl
 	ld	de,#_gfx_buff
 	add	hl,de
-	ld	c, l
-	ld	b, h
-;sys_sms.c:880: while (*str != 0 && len != 0) {
-	ld	e,4 (ix)
-	ld	d,5 (ix)
-	ld	-6 (ix),#0x00
-	ld	a,6 (ix)
-	ld	-5 (ix),a
-	ld	a,7 (ix)
-	ld	-4 (ix),a
+	ex	de,hl
+;sys_sms.c:776: while (*str != 0 && len != 0) {
+	ld	a,4 (ix)
+	ld	-2 (ix),a
+	ld	a,5 (ix)
+	ld	-1 (ix),a
+	ld	-5 (ix),#0x00
+	ld	c,6 (ix)
+	ld	b,7 (ix)
 00102$:
-	ld	a,(de)
-	ld	-3 (ix), a
+	ld	l,-2 (ix)
+	ld	h,-1 (ix)
+	ld	l,(hl)
+	ld	a,l
 	or	a, a
 	jr	Z,00104$
-	ld	a,-4 (ix)
-	or	a,-5 (ix)
+	ld	a,b
+	or	a,c
 	jr	Z,00104$
-;sys_sms.c:881: *ptr++ = *str++ | g_current_pal;
-	ld	a,-3 (ix)
-	inc	de
-	ld	-2 (ix),a
-	ld	-1 (ix),#0x00
-	ld	a,-2 (ix)
+;sys_sms.c:777: *ptr++ = *str++ | g_current_pal;
+	inc	-2 (ix)
+	jr	NZ,00117$
+	inc	-1 (ix)
+00117$:
+	ld	-4 (ix),l
+	ld	-3 (ix),#0x00
+	ld	a,-4 (ix)
 	ld	hl,#_g_current_pal + 0
 	or	a,(hl)
-	ld	-2 (ix),a
-	ld	a,-1 (ix)
+	ld	-4 (ix),a
+	ld	a,-3 (ix)
 	ld	hl,#_g_current_pal + 1
 	or	a,(hl)
-	ld	-1 (ix),a
-	ld	l, c
-	ld	h, b
-	ld	a,-2 (ix)
+	ld	-3 (ix),a
+	ld	l, e
+	ld	h, d
+	ld	a,-4 (ix)
 	ld	(hl),a
 	inc	hl
-	ld	a,-1 (ix)
+	ld	a,-3 (ix)
 	ld	(hl),a
-	inc	bc
-	inc	bc
-;sys_sms.c:882: str_len++;
-	inc	-6 (ix)
-;sys_sms.c:883: len--;
-	ld	l,-5 (ix)
-	ld	h,-4 (ix)
-	dec	hl
-	ld	-5 (ix),l
-	ld	-4 (ix),h
+	inc	de
+	inc	de
+;sys_sms.c:778: str_len++;
+	inc	-5 (ix)
+;sys_sms.c:779: len--;
+	dec	bc
 	jr	00102$
 00104$:
-;sys_sms.c:885: g_ptr += str_len;
-	ld	d,-6 (ix)
+;sys_sms.c:781: g_ptr += str_len;
+	ld	d,-5 (ix)
 	ld	e,#0x00
 	ld	hl,#_g_ptr
 	ld	a,(hl)
