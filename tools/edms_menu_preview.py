@@ -63,7 +63,6 @@ def render_menu(entries: list[tuple[str, bool]], index: int, cover: Image.Image 
     pages = max(1, (total + ROWS - 1) // ROWS)
     page = (index // ROWS) * ROWS if total else 0
     _text(img, f"Pagina {page // ROWS + 1} de {pages}", LIST_X, LIST_Y, WHITE)
-    _text(img, "Instagram: @tavinho.games", 1, LIST_Y + 1, WHITE)
     y = LIST_Y + 2
     if total == 0:
         _text(img, "There are no files", 7, 11, WHITE)

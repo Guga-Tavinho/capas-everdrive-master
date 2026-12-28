@@ -36,7 +36,7 @@ import ms_cov
 from edms_lang import LANGUAGES, TEXT
 
 APP_NAME = "EDMS Cover Tools"
-APP_VERSION = "1.0"
+APP_VERSION = "1.1"
 LINKS = [
     ("Instagram", "https://instagram.com/tavinho.games"),
     ("YouTube", "https://youtube.com/@tavinho-games"),
@@ -805,8 +805,19 @@ class App:
         FlatButton(actions, self.t("fw_check"), lambda: self.fw_load(force=True), pady=self.s(9)).pack(side="left", padx=(self.s(8), 0))
         FlatButton(actions, self.t("fw_open_page"), lambda: self.open_url(self.fw.page if self.fw and self.fw.page else fwm.RELEASES_URL), pady=self.s(9)).pack(side="left", padx=(self.s(8), 0))
 
-        steps = self._section(content, self.t("fw_sec_after"))
+        below = tk.Frame(content, bg=Theme.PageBack)
+        below.pack(fill="x")
+        below.grid_columnconfigure(0, weight=1)
+        left, right = tk.Frame(below, bg=Theme.PageBack), tk.Frame(below, bg=Theme.PageBack)
+        left.grid(row=0, column=0, sticky="new", padx=(0, self.s(14)))
+        right.grid(row=0, column=1, sticky="ne")
+        steps = self._section(left, self.t("fw_sec_after"))
         self._wrap_label(steps, self.t("fw_steps")).pack(fill="x")
+        commands = self._section(right, self.t("fw_sec_commands"))
+        for row, line in enumerate(self.t("fw_commands").split("\n")):
+            keys, _, action = line.partition("|")
+            tk.Label(commands, text=keys, bg=Theme.Card, fg=Theme.Text, font=self.f_bold, anchor="w", bd=0, pady=0).grid(row=row, column=0, sticky="w", padx=(0, self.s(16)))
+            tk.Label(commands, text=action, bg=Theme.Card, fg=Theme.Text, anchor="w", bd=0, pady=0).grid(row=row, column=1, sticky="w")
         self._fw_refresh()
 
     def _fw_date(self, f: fwm.Firmware) -> str:
@@ -838,6 +849,10 @@ class App:
 
         threading.Thread(target=work, daemon=True).start()
 
+    def fw_card_root(self) -> Path | None:
+        root = self.rom_root()
+        return fwm.card_root(root) if root else None
+
     def _fw_refresh(self) -> None:
         try:
             if not self.fw_info.winfo_exists():
@@ -850,12 +865,12 @@ class App:
         elif f is None:
             info, color = (self.fw_error, Theme.Error) if self.fw_error else ("", Theme.Muted)
         else:
-            info = self.t("fw_info", release=f.release or f.tag, file=f.file, kb=max(1, (f.size + 1023) // 1024), date=self._fw_date(f))
-            if self.fw_source == "cache":
-                info += "\n" + self.t("fw_from_cache")
+            info = self.t("fw_info", release=f.release or f.tag, file=f.names, kb=max(1, (f.total_size + 1023) // 1024), date=self._fw_date(f))
+            if self.fw_source in ("cache", "bundled"):
+                info += "\n" + self.t("fw_from_" + self.fw_source)
             color = Theme.Text
         self.fw_info.configure(text=info, fg=color)
-        sd = self.rom_root()
+        sd = self.fw_card_root()
         self.fw_card.configure(text=str(sd) if sd else self.t("fw_no_card"), fg=Theme.Text if sd else Theme.Muted)
         state, scolor = "", Theme.Muted
         if f is not None and sd is not None:
@@ -869,11 +884,11 @@ class App:
         f = self.fw
         if f is None or not self._guard():
             return
-        sd = self.rom_root()
+        sd = self.fw_card_root()
         if sd is None:
             messagebox.showwarning(APP_NAME, self.t("games_empty"))
             return
-        if not messagebox.askyesno(APP_NAME, self.t("fw_confirm", file=f.file, dir=sd)):
+        if not messagebox.askyesno(APP_NAME, self.t("fw_confirm", file="\n".join(f.names.split(", ")), dir=sd)):
             return
         self._set_busy(True)
         self.show_banner(self.t("fw_downloading", file=f.file), 0)
@@ -881,11 +896,13 @@ class App:
         def progress(done: int, total: int) -> None:
             self.post(self.show_banner, self.t("fw_downloading", file=f.file), round(done * 100 / total) if total else None)
 
+        reports = self.report_root()
+
         def work() -> None:
             try:
                 local = fwm.download(f, eng.app_data_dir(), progress)
                 self.post(self.show_banner, self.t("fw_copying"), None)
-                self.post(done, fwm.install(local, sd), None)
+                self.post(done, fwm.install(f, local, sd, reports), None)
             except Exception as exc:  # noqa: BLE001
                 self.post(done, None, exc)
 
@@ -897,8 +914,13 @@ class App:
                 self.log(text, "error")
                 messagebox.showerror(APP_NAME, text)
                 return
-            self.log(self.t("fw_log", file=f.file, dir=sd, sha=result["sha256"][:12]), "ok")
-            messagebox.showinfo(APP_NAME, self.t("fw_done_same" if result["status"] == "same" else "fw_done", file=f.file, dir=sd))
+            self.log(self.t("fw_log", file=f.names, dir=sd, sha=result["sha256"][:12]), "ok")
+            text = self.t("fw_done_same" if result["status"] == "same" else "fw_done", file=f.file, dir=sd)
+            if result["backup"] is not None:
+                saved = self.t("fw_backup", dir=result["backup"])
+                self.log(saved)
+                text += "\n\n" + saved
+            messagebox.showinfo(APP_NAME, text)
 
         threading.Thread(target=work, daemon=True).start()
 

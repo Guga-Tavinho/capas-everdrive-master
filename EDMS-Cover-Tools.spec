@@ -6,7 +6,12 @@ a = Analysis(
     ['tools/edms_cover_tools_gui.py'],
     pathex=['tools'],
     binaries=[],
-    datas=[('tools/app.ico', '.'), ('tools/font_sms.bin', '.')],
+    datas=[
+        ('tools/app.ico', '.'), ('tools/font_sms.bin', '.'),
+        # copia da firmware para instalar sem internet (ver tools/edms_firmware.py)
+        ('Firmware/MSOS.mso', 'firmware'),
+        ('Firmware/SAVE/save-states.dat', 'firmware/SAVE'), ('Firmware/SAVE/cheats-jogos.dat', 'firmware/SAVE'),
+    ],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
